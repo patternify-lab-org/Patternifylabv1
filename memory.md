@@ -44,3 +44,8 @@ starting sequence for beginner placement preparation.
 - [x] Add seven topics, eight visual lessons, and 21 questions. Linear search, bubble sort, and cyclic sort use original traces.
 - [x] Build the Pattern Guide at /pattern-guide with eight worked comparisons, 27 pattern entries, links to lessons and checked topic IDs.
 - [x] Verify navigation, question lists, all eight new visual lessons, and mobile overflow in the production browser. Build and all 22 automated tests passed.
+
+## Learn sidebar
+
+- [x] Expand stages in the sidebar, one at a time. Keep a stage overview link and highlight the current topic.
+- [x] Verify all six Foundations topic links, keyboard operation, a direct topic selection, mobile width, and reduced motion.

@@ -3,6 +3,7 @@ import { questionsFor, stages } from "@/lib/roadmap";
 import AnimationViewer from "./AnimationViewer";
 import OriginalTrace from "./OriginalTrace";
 import traces from "./original-traces.json";
+import { LearnSidebar } from "./LearnSidebar";
 import { StageProgress } from "./StageProgress";
 import { Questions } from "./Questions";
 import "./studio.css";
@@ -15,7 +16,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
   const scene = topic?.scenes.find(id => id === query.scene) ?? topic?.scenes[0];
   const items = topic ? questionsFor(topic.id) : [];
   return <div className="studio"><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
-    <nav aria-label="Learning stages">{stages.map(s => <Link key={s.id} href={"/?stage=" + s.id} aria-current={s === stage ? "page" : undefined}>{s.title}</Link>)}</nav>
+    <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}/>
     <a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Striver’s A2Z sheet ↗</a>
     <a className="ref" href="https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns">Striver’s interview patterns ↗</a>
     </aside><div className="studioMain">
