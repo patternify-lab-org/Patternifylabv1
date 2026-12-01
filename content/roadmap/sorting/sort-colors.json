@@ -1,0 +1,7 @@
+{
+  "title": "Sort Colors",
+  "order": 2,
+  "task": "Group zeros, ones and twos in order in place.",
+  "picture": "Keep three coloured zones and shrink the unknown strip between them.",
+  "url": "https://leetcode.com/problems/sort-colors/"
+}

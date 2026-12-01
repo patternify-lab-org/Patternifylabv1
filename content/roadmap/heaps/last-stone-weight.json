@@ -1,0 +1,7 @@
+{
+  "title": "Last Stone Weight",
+  "order": 2,
+  "task": "Repeatedly smash the two heaviest stones and keep their difference.",
+  "picture": "Draw the tallest two bars, erase both, then draw their height difference.",
+  "url": "https://leetcode.com/problems/last-stone-weight/"
+}

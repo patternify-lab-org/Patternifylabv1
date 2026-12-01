@@ -1,0 +1,7 @@
+{
+  "title": "Middle of the Linked List",
+  "order": 1,
+  "task": "Find the middle node, choosing the second middle when the length is even.",
+  "picture": "Imagine two walkers starting together. One advances two nodes for every one the other walks. When the fast walker finishes, the slow one is at the middle.",
+  "url": "https://leetcode.com/problems/middle-of-the-linked-list/"
+}

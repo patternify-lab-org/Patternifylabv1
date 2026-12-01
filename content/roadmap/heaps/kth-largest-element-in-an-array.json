@@ -1,0 +1,7 @@
+{
+  "title": "Kth Largest Element in an Array",
+  "order": 1,
+  "task": "Find the value at rank k from the largest end.",
+  "picture": "Keep k winners in a basket with the weakest winner visible.",
+  "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+}

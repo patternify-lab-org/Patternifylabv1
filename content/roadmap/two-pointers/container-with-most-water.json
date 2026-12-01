@@ -1,0 +1,7 @@
+{
+  "title": "Container With Most Water",
+  "order": 3,
+  "task": "Choose two vertical lines that can hold the most water between them.",
+  "picture": "Picture two walls on a flat floor. Their gap gives the width, but water spills over the shorter wall. Move that end inward to look for a taller wall.",
+  "url": "https://leetcode.com/problems/container-with-most-water/"
+}

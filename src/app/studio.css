@@ -47,3 +47,18 @@
 @media (max-width: 860px) {
   .lessonStageLayout { grid-template-columns: minmax(0, 1fr); }
 }
+.topicGrid {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;}
+.topicTile {display:flex; flex-direction:column; padding:1.35rem; background:#fff; border:1px solid #cad8db; border-radius:12px;}
+a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
+.topicTile h2 {font:normal 1.65rem/1.15 Georgia,serif;margin:.5rem 0;}
+.topicIndex {color:#437667;font:600 .83rem/1.3 monospace;}
+.topicTile p {color:#4e6263; margin:.25rem 0 1.25rem;}
+.topicFoot {margin-top:auto;padding-top:.8rem;border-top:1px solid #dde6e4;font-size:.85rem;}
+.topicFoot b {float:right;color:#11644e;}
+.stageProgress {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.8rem 0;font-size:.9rem;}
+.stageProgress progress {width:8rem;height:.6rem;accent-color:#146a53;}
+.stageProgress a,.sceneTabs a[aria-current] {color:#155d4d;font-weight:650;}
+.sceneTabs {display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem;}
+.sceneTabs a,.completionButton {padding:.5rem .95rem;border-radius:8px;border:1px solid #bccbc7;background:white;}
+.sceneTabs a[aria-current],.completionButton[aria-pressed=true] {background:#dff1e9;border-color:#317761;}
+.completionButton {cursor:pointer;color:#155d4d;font-weight:650;}

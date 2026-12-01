@@ -1,0 +1,7 @@
+{
+  "title": "Maximum Average Subarray I",
+  "order": 1,
+  "task": "Find the highest average among groups of exactly k neighbors.",
+  "picture": "Slide a frame across [2, 5, 1] with room for two numbers. When [2, 5] becomes [5, 1], the 5 stays inside. Only 2 leaves and 1 enters.",
+  "url": "https://leetcode.com/problems/maximum-average-subarray-i/"
+}

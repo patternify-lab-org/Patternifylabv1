@@ -1,0 +1,7 @@
+{
+  "title": "Binary Tree Inorder Traversal",
+  "order": 2,
+  "task": "Visit the nodes in left-root-right order.",
+  "picture": "At each fork, finish the entire left branch before recording the fork.",
+  "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/"
+}

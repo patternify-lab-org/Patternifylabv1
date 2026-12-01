@@ -1,0 +1,7 @@
+{
+  "title": "House Robber",
+  "order": 2,
+  "task": "Maximize the sum taken from nonadjacent houses.",
+  "picture": "At each door compare skipping it with taking its money plus the best sum two doors back.",
+  "url": "https://leetcode.com/problems/house-robber/"
+}

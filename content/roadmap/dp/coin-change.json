@@ -1,0 +1,7 @@
+{
+  "title": "Coin Change",
+  "order": 3,
+  "task": "Find the fewest coins needed to make an amount.",
+  "picture": "Label each total using one more coin than the cheapest reachable predecessor.",
+  "url": "https://leetcode.com/problems/coin-change/"
+}

@@ -18,6 +18,7 @@
 
 ## Checkpoints
 
-- [x] Pin the player and its assets locally. Keep source transitions and solid side faces. Import the step cards used by the roadmap.
-- [ ] Commit the roadmap, practice, progress and contribution screens.
+- [x] Pin the local player and import the 48 selected lesson cards.
+- [x] Build the four-stage Learn view with topic navigation, three starter questions per topic, and browser-local completion and resume controls.
+- [ ] Commit the standalone Practice, Progress, and Contribute pages and content checks.
 - [ ] Verify the integrated build and push the branch.

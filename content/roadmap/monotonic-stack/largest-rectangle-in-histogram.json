@@ -1,0 +1,7 @@
+{
+  "title": "Largest Rectangle in Histogram",
+  "order": 3,
+  "task": "Find the largest rectangle that fits beneath neighboring bars.",
+  "picture": "Imagine a shelf at the top of each bar. It can stretch sideways until a shorter bar blocks it. A drop in height tells you which shelves have reached their right edge.",
+  "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Running Sum of 1d Array",
+  "order": 1,
+  "task": "At each position, report the sum of all numbers up to that point.",
+  "picture": "Picture a checkout display as items costing 2, 3, and 4 are scanned. The totals you write down are 2, 5, and 9.",
+  "url": "https://leetcode.com/problems/running-sum-of-1d-array/"
+}

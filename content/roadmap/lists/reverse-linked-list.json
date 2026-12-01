@@ -1,0 +1,7 @@
+{
+  "title": "Reverse Linked List",
+  "order": 1,
+  "task": "Reverse the direction of every link.",
+  "picture": "Hold the next bead before turning the current bead’s arrow backward.",
+  "url": "https://leetcode.com/problems/reverse-linked-list/"
+}

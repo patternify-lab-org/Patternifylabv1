@@ -1,0 +1,7 @@
+{
+  "title": "Build Array from Permutation",
+  "order": 1,
+  "task": "Follow each array value as an index to build the answer.",
+  "picture": "Draw an arrow from each slot to another slot. Read the number where each arrow lands.",
+  "url": "https://leetcode.com/problems/build-array-from-permutation/"
+}

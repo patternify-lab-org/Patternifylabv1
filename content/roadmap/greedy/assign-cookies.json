@@ -1,0 +1,7 @@
+{
+  "title": "Assign Cookies",
+  "order": 1,
+  "task": "Give cookies to as many children as possible.",
+  "picture": "Line up appetites and cookies by size. Give the smallest fitting cookie first.",
+  "url": "https://leetcode.com/problems/assign-cookies/"
+}

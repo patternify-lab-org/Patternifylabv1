@@ -1,0 +1,7 @@
+{
+  "title": "Maximum Depth of Binary Tree",
+  "order": 1,
+  "task": "Find the longest root-to-leaf node count.",
+  "picture": "Label each fork one plus the taller child’s height.",
+  "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+}

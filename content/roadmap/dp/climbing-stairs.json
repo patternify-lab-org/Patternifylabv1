@@ -1,0 +1,7 @@
+{
+  "title": "Climbing Stairs",
+  "order": 1,
+  "task": "Count the ways to climb using one or two steps at a time.",
+  "picture": "Write on each stair the sum of the counts on the two stairs below.",
+  "url": "https://leetcode.com/problems/climbing-stairs/"
+}

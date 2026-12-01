@@ -1,0 +1,7 @@
+{
+  "title": "Richest Customer Wealth",
+  "order": 2,
+  "task": "Find the customer with the largest total balance.",
+  "picture": "Add across each row of bank accounts, then circle the largest row total.",
+  "url": "https://leetcode.com/problems/richest-customer-wealth/"
+}

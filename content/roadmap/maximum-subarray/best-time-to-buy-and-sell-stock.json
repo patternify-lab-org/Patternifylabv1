@@ -1,0 +1,7 @@
+{
+  "title": "Best Time to Buy and Sell Stock",
+  "order": 3,
+  "task": "Choose a buy day and a later sell day for the largest profit.",
+  "picture": "Carry a tag showing the cheapest price behind you as you scan prices.",
+  "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+}

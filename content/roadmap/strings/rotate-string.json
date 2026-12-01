@@ -1,0 +1,7 @@
+{
+  "title": "Rotate String",
+  "order": 3,
+  "task": "Check whether shifting the first string can produce the second.",
+  "picture": "Write the first word twice around a ring and look for the second word across the seam.",
+  "url": "https://leetcode.com/problems/rotate-string/"
+}

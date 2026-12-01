@@ -1,0 +1,7 @@
+{
+  "title": "Implement Queue using Stacks",
+  "order": 2,
+  "task": "Build a first-in-first-out queue using stacks.",
+  "picture": "Pour one pile into another to put the oldest plate on top.",
+  "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
+}

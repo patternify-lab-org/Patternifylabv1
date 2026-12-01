@@ -1,0 +1,7 @@
+{
+  "title": "Contains Duplicate",
+  "order": 1,
+  "task": "Detect whether a value appears more than once.",
+  "picture": "Drop each number into a labelled cubby. An occupied cubby signals a repeat.",
+  "url": "https://leetcode.com/problems/contains-duplicate/"
+}

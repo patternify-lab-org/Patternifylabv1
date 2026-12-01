@@ -1,0 +1,7 @@
+{
+  "title": "Longest Substring Without Repeating Characters",
+  "order": 3,
+  "task": "Find the longest unbroken stretch of letters with no repeats.",
+  "picture": "Stretch a band around a b c. When another b enters on the right, slide the left edge past the old b. The band now holds c b.",
+  "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+}

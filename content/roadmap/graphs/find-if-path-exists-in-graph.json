@@ -1,0 +1,7 @@
+{
+  "title": "Find if Path Exists in Graph",
+  "order": 3,
+  "task": "Decide whether two vertices are connected.",
+  "picture": "Send a ripple from the start and see whether it reaches the destination.",
+  "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+}

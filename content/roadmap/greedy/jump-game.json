@@ -1,0 +1,7 @@
+{
+  "title": "Jump Game",
+  "order": 2,
+  "task": "Decide whether a sequence of jumps can reach the last index.",
+  "picture": "Move a flag marking the farthest reachable tile whenever a jump extends it.",
+  "url": "https://leetcode.com/problems/jump-game/"
+}

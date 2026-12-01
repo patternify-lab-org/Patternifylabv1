@@ -1,0 +1,7 @@
+{
+  "title": "Range Sum Query - Immutable",
+  "order": 2,
+  "task": "Answer repeated questions about the sum between two positions in a fixed list.",
+  "picture": "Imagine a receipt with a running total on every line. Subtract the total just before your first item from the total beside your last item.",
+  "url": "https://leetcode.com/problems/range-sum-query-immutable/"
+}

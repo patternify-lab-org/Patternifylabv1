@@ -1,0 +1,7 @@
+{
+  "title": "Linked List Cycle",
+  "order": 2,
+  "task": "Decide whether following the links eventually brings you back to a node.",
+  "picture": "Picture two runners on a path. If it turns into a loop, the faster runner eventually catches the slower one. If the path ends, there is no loop.",
+  "url": "https://leetcode.com/problems/linked-list-cycle/"
+}

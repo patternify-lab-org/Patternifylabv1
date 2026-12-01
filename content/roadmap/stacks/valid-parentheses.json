@@ -1,0 +1,7 @@
+{
+  "title": "Valid Parentheses",
+  "order": 1,
+  "task": "Check that brackets close in the correct nesting order.",
+  "picture": "Stack open lids. A closing bracket must fit the most recent lid.",
+  "url": "https://leetcode.com/problems/valid-parentheses/"
+}

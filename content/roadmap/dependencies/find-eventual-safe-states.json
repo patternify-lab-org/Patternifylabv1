@@ -1,0 +1,7 @@
+{
+  "title": "Find Eventual Safe States",
+  "order": 3,
+  "task": "Find nodes whose every path eventually ends.",
+  "picture": "Work backward from dead ends, clearing a node once all its exits are safe.",
+  "url": "https://leetcode.com/problems/find-eventual-safe-states/"
+}

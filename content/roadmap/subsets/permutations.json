@@ -1,0 +1,7 @@
+{
+  "title": "Permutations",
+  "order": 2,
+  "task": "List every possible ordering of distinct items.",
+  "picture": "Fill three chairs one at a time. After trying one seating, stand the last person back up and try another available person in that chair.",
+  "url": "https://leetcode.com/problems/permutations/"
+}

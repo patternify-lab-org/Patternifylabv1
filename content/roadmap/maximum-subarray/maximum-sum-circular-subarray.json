@@ -1,0 +1,7 @@
+{
+  "title": "Maximum Sum Circular Subarray",
+  "order": 2,
+  "task": "Find the best contiguous sum when the array wraps around.",
+  "picture": "Bend the row into a ring. A wrapping winner leaves one uninterrupted losing stretch outside.",
+  "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Maximum Subarray",
+  "order": 1,
+  "task": "Find the greatest sum of a nonempty contiguous range.",
+  "picture": "At each number, keep carrying your bag only if its previous total helps.",
+  "url": "https://leetcode.com/problems/maximum-subarray/"
+}

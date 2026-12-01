@@ -1,0 +1,7 @@
+{
+  "title": "Merge Intervals",
+  "order": 1,
+  "task": "Combine overlapping ranges into single ranges.",
+  "picture": "Draw meetings from 1 to 4 and 3 to 6 on a timeline. Their ink overlaps, so one stroke from 1 to 6 covers both.",
+  "url": "https://leetcode.com/problems/merge-intervals/"
+}

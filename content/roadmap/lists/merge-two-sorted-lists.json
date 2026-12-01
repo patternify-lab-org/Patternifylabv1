@@ -1,0 +1,7 @@
+{
+  "title": "Merge Two Sorted Lists",
+  "order": 2,
+  "task": "Combine two sorted chains into one sorted chain.",
+  "picture": "Compare the first loose bead of each chain and attach the smaller one.",
+  "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Non-overlapping Intervals",
+  "order": 3,
+  "task": "Remove as few ranges as possible so the rest do not overlap.",
+  "picture": "Imagine choosing meetings for one room. Keeping the one that finishes earliest leaves the room free for the next meeting.",
+  "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Remove Element",
+  "order": 3,
+  "task": "Compact the values you want to keep at the start of the array.",
+  "picture": "A reader visits every box while a writer moves forward only after saving a value.",
+  "url": "https://leetcode.com/problems/remove-element/"
+}

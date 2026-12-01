@@ -1,0 +1,7 @@
+{
+  "title": "Repeated Substring Pattern",
+  "order": 2,
+  "task": "Decide whether copies of a shorter piece form the whole string.",
+  "picture": "Tile the word with equal strips. Every strip must carry the same letters.",
+  "url": "https://leetcode.com/problems/repeated-substring-pattern/"
+}
