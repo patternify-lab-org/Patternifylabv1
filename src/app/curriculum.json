@@ -14,6 +14,13 @@
         ]
       },
       {
+        "id": "linear-search",
+        "title": "Linear search",
+        "scenes": [
+          "linear-search"
+        ]
+      },
+      {
         "id": "strings",
         "title": "Strings & matching",
         "scenes": [
@@ -35,8 +42,16 @@
         "title": "Sorting",
         "scenes": [
           "simple-sorts",
+          "bubble-sort",
           "merge-sort",
           "quick-sort"
+        ]
+      },
+      {
+        "id": "recursion",
+        "title": "Recursion",
+        "scenes": [
+          "recursion"
         ]
       }
     ]
@@ -87,6 +102,13 @@
         "title": "Maximum subarray",
         "scenes": [
           "maximum-subarray"
+        ]
+      },
+      {
+        "id": "cyclic-sort",
+        "title": "Cyclic sort",
+        "scenes": [
+          "cyclic-sort"
         ]
       }
     ]
@@ -139,12 +161,26 @@
         ]
       },
       {
+        "id": "two-heaps",
+        "title": "Two heaps",
+        "scenes": [
+          "median-of-a-stream"
+        ]
+      },
+      {
         "id": "trees",
         "title": "Tree traversal",
         "scenes": [
           "binary-trees",
           "tree-traversals",
           "binary-search-trees"
+        ]
+      },
+      {
+        "id": "tries",
+        "title": "Trie",
+        "scenes": [
+          "tries"
         ]
       }
     ]
@@ -161,6 +197,20 @@
           "breadth-first-search",
           "depth-first-search",
           "connected-components"
+        ]
+      },
+      {
+        "id": "union-find",
+        "title": "Union-Find",
+        "scenes": [
+          "union-find"
+        ]
+      },
+      {
+        "id": "shortest-paths",
+        "title": "Weighted shortest paths",
+        "scenes": [
+          "shortest-paths"
         ]
       },
       {

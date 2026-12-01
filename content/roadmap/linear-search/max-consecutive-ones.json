@@ -1,0 +1,7 @@
+{
+  "title": "Maximum Consecutive Ones",
+  "order": 2,
+  "task": "Find the longest uninterrupted run of ones.",
+  "picture": "Keep a running tally of ones and reset it when a zero breaks the run.",
+  "url": "https://leetcode.com/problems/max-consecutive-ones/"
+}

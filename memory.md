@@ -41,5 +41,5 @@ Audit references: Striver’s A2Z sheet and MIT 6.006. The ordering is a recomme
 starting sequence for beginner placement preparation.
 
 - [x] Audit coverage and prioritize the expansion.
-- [ ] Add missing lessons and their questions.
+- [x] Add seven topics, eight visual lessons, and 21 questions. Linear search, bubble sort, and cyclic sort use original traces.
 - [ ] Build the comparison guide and verify the full journey.

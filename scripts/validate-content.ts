@@ -1,5 +1,6 @@
 import { questionsFor, stages } from "../src/lib/roadmap";
 import scenes from "../src/app/lesson-cards.json";
+import traces from "../src/app/original-traces.json";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { validateContentRecords, validateProblemLesson } from "../src/lib/content/validation";
@@ -46,7 +47,7 @@ function main(): void {
       if (topicIds.has(topic.id)) throw new Error("Duplicate topic: " + topic.id);
       topicIds.add(topic.id);
       for (const scene of topic.scenes) {
-        const lesson = scenes[scene as keyof typeof scenes];
+        const lesson = scenes[scene as keyof typeof scenes] ?? traces[scene as keyof typeof traces];
         if (!lesson?.steps.length || !lesson.code.some(Boolean)) throw new Error("Missing lesson: " + scene);
       }
       const questions = questionsFor(topic.id);

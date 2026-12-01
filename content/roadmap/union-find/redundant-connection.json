@@ -1,0 +1,7 @@
+{
+  "title": "Redundant Connection",
+  "order": 2,
+  "task": "Find the extra edge that closes an undirected cycle.",
+  "picture": "If two endpoints already carry the same component label, a new edge gives them a second route.",
+  "url": "https://leetcode.com/problems/redundant-connection/"
+}

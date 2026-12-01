@@ -1,0 +1,7 @@
+{
+  "title": "IPO",
+  "order": 3,
+  "task": "Choose up to k projects to maximize your capital.",
+  "picture": "Move affordable projects from a cost queue into a profit queue, then pick the largest profit. This uses two heaps with a different invariant from a running median.",
+  "url": "https://leetcode.com/problems/ipo/"
+}

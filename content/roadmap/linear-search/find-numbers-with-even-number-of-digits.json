@@ -1,0 +1,7 @@
+{
+  "title": "Find Numbers with Even Number of Digits",
+  "order": 1,
+  "task": "Count values with an even number of decimal digits.",
+  "picture": "Walk along the array and tally one mark for each value with an even digit count.",
+  "url": "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/"
+}

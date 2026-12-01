@@ -1,0 +1,191 @@
+{
+  "linear-search": {
+    "code": [
+      "search(a, target):",
+      "    for i from 0 through length(a) - 1:",
+      "        if a[i] == target: return i",
+      "    return -1"
+    ],
+    "steps": [
+      {
+        "title": "Start at index 0",
+        "values": [
+          7,
+          3,
+          9,
+          2
+        ],
+        "active": 0,
+        "explanation": "Look for 9. The first value, 7, is different.",
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Advance one slot",
+        "values": [
+          7,
+          3,
+          9,
+          2
+        ],
+        "active": 1,
+        "explanation": "3 is different too. The values are unsorted, so neither comparison rules out any later slot.",
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Return the matching index",
+        "values": [
+          7,
+          3,
+          9,
+          2
+        ],
+        "active": 2,
+        "explanation": "9 is at index 2. Return immediately. If the scan reached the end without a match, return −1.",
+        "lines": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "bubble-sort": {
+    "code": [
+      "bubble_sort(a):",
+      "    for end from length(a) - 1 down to 1:",
+      "        for i from 0 through end - 1:",
+      "            if a[i] > a[i + 1]: swap a[i], a[i + 1]"
+    ],
+    "steps": [
+      {
+        "title": "Compare neighbors",
+        "values": [
+          4,
+          2,
+          1
+        ],
+        "active": 0,
+        "explanation": "4 exceeds the 2 beside it. Swap them.",
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Move the larger value right",
+        "values": [
+          2,
+          4,
+          1
+        ],
+        "active": 1,
+        "explanation": "4 now exceeds 1. Swap them so 4 finishes its pass at the right edge.",
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Repeat on the unsorted prefix",
+        "values": [
+          2,
+          1,
+          4
+        ],
+        "active": 0,
+        "explanation": "4 is in its final slot. Compare the remaining pair 2 and 1.",
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Finish the last swap",
+        "values": [
+          1,
+          2,
+          4
+        ],
+        "active": null,
+        "explanation": "Every pair is in order. The basic algorithm takes O(n²) time and O(1) extra space.",
+        "lines": [
+          4
+        ]
+      }
+    ]
+  },
+  "cyclic-sort": {
+    "code": [
+      "i = 0",
+      "while i < length(a):",
+      "    home = a[i] - 1",
+      "    if a[i] != a[home]: swap a[i], a[home]",
+      "    else: i += 1"
+    ],
+    "steps": [
+      {
+        "title": "Give each value a home",
+        "values": [
+          3,
+          1,
+          2,
+          2
+        ],
+        "active": 0,
+        "explanation": "The values are in 1…n. The home of 3 is index 2. Swap it there.",
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Stay at the same index",
+        "values": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "active": 0,
+        "explanation": "Index 0 now holds 2. Swap it with the value in index 1, its home.",
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Advance past placed values",
+        "values": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "active": 1,
+        "explanation": "The first three values are home. Keep advancing until the extra 2.",
+        "lines": [
+          5
+        ]
+      },
+      {
+        "title": "Spot duplicates and gaps",
+        "values": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "active": 3,
+        "explanation": "The home of 2 already holds 2, so advance to avoid a swap loop. The final slot is missing 4.",
+        "lines": [
+          3,
+          5
+        ]
+      }
+    ]
+  }
+}

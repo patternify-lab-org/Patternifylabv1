@@ -1,0 +1,7 @@
+{
+  "title": "Sliding Window Median",
+  "order": 2,
+  "task": "Report the median for every fixed-size window.",
+  "picture": "Balance two heaps as the frame moves. Tag expired values and discard them when they reach a heap top.",
+  "url": "https://leetcode.com/problems/sliding-window-median/"
+}

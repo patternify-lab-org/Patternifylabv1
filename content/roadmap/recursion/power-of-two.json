@@ -1,0 +1,7 @@
+{
+  "title": "Power of Two",
+  "order": 2,
+  "task": "Decide whether a number is a power of two.",
+  "picture": "Keep halving a positive even value. A power of two reaches 1 without an odd value in between.",
+  "url": "https://leetcode.com/problems/power-of-two/"
+}

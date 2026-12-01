@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { questionsFor, stages } from "@/lib/roadmap";
 import AnimationViewer from "./AnimationViewer";
+import OriginalTrace from "./OriginalTrace";
+import traces from "./original-traces.json";
 import { StageProgress } from "./StageProgress";
 import { Questions } from "./Questions";
 import "./studio.css";
@@ -22,7 +24,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
     {topic && scene ? <>
       {topic.scenes.length > 1 && <nav className="sceneTabs" aria-label="Choose animation">{topic.scenes.map(id =>
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
-      <AnimationViewer key={scene} lesson={scene} title={sceneName(scene)}/>
+      {Object.hasOwn(traces, scene) ? <OriginalTrace key={scene} scene={scene as keyof typeof traces}/> : <AnimationViewer key={scene} lesson={scene} title={sceneName(scene)}/>}
       <section className="studioCard"><div className="studioBar"><h2>Practise this topic</h2><span>{items.length} problems</span></div><Questions items={items}/></section>
       <StageProgress stageId={stage.id} topic={topic.id}/>
     </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id}>

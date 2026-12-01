@@ -1,0 +1,7 @@
+{
+  "title": "Reverse String",
+  "order": 3,
+  "task": "Reverse the characters in place.",
+  "picture": "Swap the outer characters, then ask the same question about the smaller strip inside.",
+  "url": "https://leetcode.com/problems/reverse-string/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Number of Provinces",
+  "order": 1,
+  "task": "Count groups of cities connected directly or indirectly.",
+  "picture": "Start with a flag per city. Whenever two flags belong to newly joined groups, keep one flag for the combined group.",
+  "url": "https://leetcode.com/problems/number-of-provinces/"
+}

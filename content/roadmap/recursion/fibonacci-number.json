@@ -1,0 +1,7 @@
+{
+  "title": "Fibonacci Number",
+  "order": 1,
+  "task": "Compute the nth Fibonacci value.",
+  "picture": "Imagine each call branching into two earlier calls until it reaches 0 or 1. Notice where branches repeat.",
+  "url": "https://leetcode.com/problems/fibonacci-number/"
+}

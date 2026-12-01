@@ -62,3 +62,9 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 .sceneTabs a,.completionButton {padding:.5rem .95rem;border-radius:8px;border:1px solid #bccbc7;background:white;}
 .sceneTabs a[aria-current],.completionButton[aria-pressed=true] {background:#dff1e9;border-color:#317761;}
 .completionButton {cursor:pointer;color:#155d4d;font-weight:650;}
+
+.traceCells {display:flex;justify-content:center;gap:.65rem;margin:0;padding:2rem .5rem;list-style:none;background:#eef3fb;border-radius:10px}
+.traceCells li {display:grid;justify-items:center;min-width:3.2rem;padding:.55rem .35rem;border:1px solid #9bb0d7;border-radius:8px;background:white}
+.traceCells li[data-active="true"] {background:#214dd2;color:white}
+.traceCells strong {font-size:1.35rem}
+.traceCells span {font-size:.72rem}

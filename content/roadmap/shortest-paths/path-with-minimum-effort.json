@@ -1,0 +1,7 @@
+{
+  "title": "Path With Minimum Effort",
+  "order": 2,
+  "task": "Minimize the largest height change on a grid path.",
+  "picture": "Label a path by its steepest jump so far. Extend the path with the smallest current label first.",
+  "url": "https://leetcode.com/problems/path-with-minimum-effort/"
+}

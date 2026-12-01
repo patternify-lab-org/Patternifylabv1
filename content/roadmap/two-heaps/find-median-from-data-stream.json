@@ -1,0 +1,7 @@
+{
+  "title": "Find Median from Data Stream",
+  "order": 1,
+  "task": "Report the median as numbers arrive.",
+  "picture": "Split the stream into two halves. Keep the largest value on the lower side and the smallest on the upper side within reach.",
+  "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+}
