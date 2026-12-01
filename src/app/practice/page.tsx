@@ -1,40 +1,13 @@
-import type { Metadata } from "next";
-import { ProblemCard } from "@/components/problem-card";
-import { Eyebrow } from "@/components/section-heading";
-import { getProblems } from "@/lib/content/loader";
-
-export const metadata: Metadata = {
-  title: "Problem Practice",
-  description: "Browse curated problems and continue to the original coding platform."
-};
-
-export default function PracticePage() {
-  const problems = getProblems();
-
-  return (
-    <div className="pageWrap">
-      <section className="pageIntro">
-        <Eyebrow>Apply the idea</Eyebrow>
-        <h1 className="pageTitle">Problem Practice</h1>
-        <p>
-          Read original learning notes, inspect examples, and follow the link to solve the full
-          problem on its source platform. Suggested learning order stays optional.
-        </p>
-      </section>
-      <section className="pageSectionTight">
-        {problems.length > 0 ? (
-          <div className="problemList">
-            {problems.map((problem) => (
-              <ProblemCard key={problem.id} problem={problem} />
-            ))}
-          </div>
-        ) : (
-          <div className="emptyState">
-            <strong>No problems have been added yet.</strong>
-            New entries are discovered from content folders after validation.
-          </div>
-        )}
-      </section>
-    </div>
-  );
+import Link from "next/link";
+import { stages, questionsFor } from "@/lib/roadmap";
+import { Questions } from "../Questions";
+import "../studio.css";
+export default async function Practice({searchParams}: { searchParams: Promise<{stage?: string}> }) {
+  const query = await searchParams;
+  const stage = stages.find(s => s.id === query.stage);
+  const items = (stage ? [stage] : stages).flatMap(s => s.topics.flatMap(t => questionsFor(t.id))).sort((a,b) => a.title.localeCompare(b.title));
+  return <div className="pageWrap"><header className="pageIntro"><h1 className="pageTitle">Practice</h1><p>Pick a question and try to recognize the pattern before opening the hint.</p></header>
+    <nav className="sceneTabs" aria-label="Practice stages"><Link aria-current={!stage ? "page" : undefined} href="/practice">Mixed practice</Link>
+    {stages.map(s => <Link key={s.id} aria-current={s === stage ? "page" : undefined} href={"/practice?stage="+s.id}>{s.title}</Link>)}</nav>
+    <section className="studioCard"><div className="studioBar"><h2>{stage?.title ?? "All stages"}</h2><span>{items.length} questions</span></div><Questions items={items}/></section></div>;
 }

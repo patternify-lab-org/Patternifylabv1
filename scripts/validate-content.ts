@@ -1,3 +1,5 @@
+import { questionsFor, stages } from "../src/lib/roadmap";
+import scenes from "../src/app/lesson-cards.json";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { validateContentRecords, validateProblemLesson } from "../src/lib/content/validation";
@@ -37,6 +39,27 @@ function referencedFiles(patterns: PatternContent[], problems: ProblemContent[])
 }
 
 function main(): void {
+  const topicIds = new Set<string>();
+  let questionCount = 0;
+  for (const stage of stages) {
+    for (const topic of stage.topics) {
+      if (topicIds.has(topic.id)) throw new Error("Duplicate topic: " + topic.id);
+      topicIds.add(topic.id);
+      for (const scene of topic.scenes) {
+        const lesson = scenes[scene as keyof typeof scenes];
+        if (!lesson?.steps.length || !lesson.code.some(Boolean)) throw new Error("Missing lesson: " + scene);
+      }
+      const questions = questionsFor(topic.id);
+      if (!questions.length || new Set(questions.map(q => q.url)).size !== questions.length) {
+        throw new Error("Missing or repeated practice questions: " + topic.id);
+      }
+      questionCount += questions.length;
+    }
+  }
+  for (const entry of readdirSync(resolve(root, "content", "roadmap"))) {
+    if (!topicIds.has(entry)) throw new Error("Unknown roadmap topic: " + entry);
+  }
+  console.log("Validated", topicIds.size, "roadmap topics and", questionCount, "questions.");
   const result = validateContentRecords(
     readContentDirectories("patterns", "pattern.json"),
     readContentDirectories("problems", "problem.json")

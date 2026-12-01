@@ -9,7 +9,7 @@ export function SiteFooter() {
           <span> · Open learning, built together.</span>
         </div>
         <nav className="footerLinks" aria-label="Footer navigation">
-          <Link href="/patterns">Patterns</Link>
+          <Link href="/">Learning roadmap</Link>
           <Link href="/about">Contribute</Link>
         </nav>
       </div>

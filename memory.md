@@ -20,5 +20,5 @@
 
 - [x] Pin the local player and import the 48 selected lesson cards.
 - [x] Build the four-stage Learn view with topic navigation, three starter questions per topic, and browser-local completion and resume controls.
-- [ ] Commit the standalone Practice, Progress, and Contribute pages and content checks.
+- [x] Add the standalone Practice, Progress, and Contribute pages and validate roadmap files in existing CI.
 - [ ] Verify the integrated build and push the branch.
