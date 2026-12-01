@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { questionNotes } from "./question-notes";
 import "./studio.css";
 
 const tracks = [
@@ -17,5 +18,18 @@ export default async function Home({ searchParams }: {searchParams: Promise<{pat
  const query = await searchParams;
  const index = Math.max(0,lessons.indexOf(query.pattern ?? ""));
  const [title,summary,items] = tracks[index];
- return <div className="studio"><aside><p className="studioLabel">Learning path</p><h2>Pattern atlas</h2><nav aria-label="Choose a pattern">{tracks.map(([name],i)=><Link key={name} href={'/?pattern='+lessons[i]} aria-current={index===i?"page":undefined}>{name}</Link>)}</nav><a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Explore Striver’s A2Z sheet ↗</a></aside><div className="studioMain"><header><p className="studioLabel">Visual DSA / Pattern studio</p><h1>{title}</h1><p>{summary}</p><a href="#practice-list">Practice this pattern ↓</a></header><section className="studioCard"><div className="studioBar"><h2>Visual lesson</h2><a href={'/atlas-lessons/'+lessons[index]+'.html'} target="_blank" rel="noreferrer">Open lesson ↗</a></div><iframe key={title} title={title+" animated lesson"} src={'/atlas-lessons/'+lessons[index]+'.html'}/></section><section id="practice-list" className="studioCard"><div className="studioBar"><h2>Practice sheet</h2><span>3 problems</span></div>{items.split("|").map((name,i)=><div className="problemRow" key={name}><span className="rowNum">0{i+1}</span><div><a href={"https://leetcode.com/problems/"+slug(name)+"/"} target="_blank" rel="noreferrer">{name} ↗</a><details><summary>Solution</summary><p>The written walkthrough will appear here.</p></details></div>{index===0&&i<2?<Link href={"/problems/"+slug(name)}>Learning notes</Link>:null}</div>)}</section></div></div>
+ return <div className="studio"><aside><p className="studioLabel">Learning path</p><h2>Pattern atlas</h2><nav aria-label="Choose a pattern">{tracks.map(([name],i)=><Link key={name} href={'/?pattern='+lessons[i]} aria-current={index===i?"page":undefined}>{name}</Link>)}</nav><a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Explore Striver’s A2Z sheet ↗</a></aside><div className="studioMain"><header><p className="studioLabel">Visual DSA / Pattern studio</p><h1>{title}</h1><p>{summary}</p><a href="#practice-list">Practice this pattern ↓</a></header><section className="studioCard"><div className="studioBar"><h2>Visual lesson</h2><a href={'/atlas-lessons/'+lessons[index]+'.html'} target="_blank" rel="noreferrer">Open lesson ↗</a></div><iframe key={title} title={title+" animated lesson"} src={'/atlas-lessons/'+lessons[index]+'.html'}/></section><section id="practice-list" className="studioCard"><div className="studioBar"><h2>Practice sheet</h2><span>3 problems</span></div>{items.split("|").map((name, i) => {
+  const [task, picture] = questionNotes[name];
+  return <details className="questionEntry" key={name}>
+    <summary><span className="rowNum">0{i + 1}</span> {name}</summary>
+    <div className="questionBody">
+      <p>{task}</p>
+      <p><strong>Picture it</strong> {picture}</p>
+      <a href={"https://leetcode.com/problems/" + slug(name) + "/"} target="_blank" rel="noreferrer">Practise on LeetCode ↗</a>
+      {index === 0 && i < 2 && <Link href={"/problems/" + slug(name)}>Learning notes</Link>}
+      <details><summary>Solution</summary><p>The written walkthrough will appear here.</p></details>
+    </div>
+  </details>;
+})}</section></div></div>
 }
+
