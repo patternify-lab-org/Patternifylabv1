@@ -61,28 +61,7 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
 
   return (
     <section className="animationViewer" aria-label={title + " animation"}>
-      <div className="animationViewport" data-pattern={lesson} ref={viewport}>
-        <iframe
-          title={title + " animation, step " + step}
-          src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
-          onLoad={(event) => setPlayerDocument(event.currentTarget.contentDocument)}
-          tabIndex={-1}
-          scrolling="no"
-          style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
-        />
-      </div>
-      <div className="animationSteps" role="group" aria-label="Animation steps">
-        {content.steps.map((item, index) => {
-          const number = index + 1;
-          return (
-            <button key={number} type="button" aria-label={`Step ${number}, ${item.title}`}
-              aria-pressed={step === number} onClick={() => setStep(number)}>
-              {number}
-            </button>
-          );
-        })}
-      </div>
-      <div className="lessonCards">
+      <div className="lessonStageLayout">
         <section className="lessonDetail" aria-labelledby="step-heading">
           <h2 id="step-heading">Step explanation</h2>
           <div className="lessonNarration" aria-live="polite">
@@ -92,15 +71,38 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
             {current.noteText && <p className="lessonNote"><strong>{current.noteTitle}</strong> {current.noteText}</p>}
           </div>
         </section>
-        <section className="lessonDetail" aria-labelledby="code-heading">
-          <h2 id="code-heading">Pseudocode</h2>
-          <pre tabIndex={0}><code>{content.code.map((line, index) => (
-            <span className={current.lines.includes(index + 1) ? "activeCodeLine" : undefined} key={index}>
-              {line || "\u00A0"}
-            </span>
-          ))}</code></pre>
-        </section>
+        <div className="lessonAnimation">
+          <div className="animationViewport" data-pattern={lesson} ref={viewport}>
+            <iframe
+              title={title + " animation, step " + step}
+              src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
+              onLoad={(event) => setPlayerDocument(event.currentTarget.contentDocument)}
+              tabIndex={-1}
+              scrolling="no"
+              style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
+            />
+          </div>
+          <div className="animationSteps" role="group" aria-label="Animation steps">
+            {content.steps.map((item, index) => {
+              const number = index + 1;
+              return (
+                <button key={number} type="button" aria-label={`Step ${number}, ${item.title}`}
+                  aria-pressed={step === number} onClick={() => setStep(number)}>
+                  {number}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
+      <section className="lessonDetail" aria-labelledby="code-heading">
+        <h2 id="code-heading">Pseudocode</h2>
+        <pre tabIndex={0}><code>{content.code.map((line, index) => (
+          <span className={current.lines.includes(index + 1) ? "activeCodeLine" : undefined} key={index}>
+            {line || "\u00A0"}
+          </span>
+        ))}</code></pre>
+      </section>
     </section>
   );
 }

@@ -33,3 +33,17 @@
 .animationViewport[data-pattern="merge-intervals"] { --animation-hue: 285deg; }
 .animationViewport[data-pattern="monotonic-stack"] { --animation-hue: 210deg; }
 .animationViewport[data-pattern="subsets"] { --animation-hue: 75deg; }
+
+.lessonStageLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: .9rem;
+  margin-bottom: .9rem;
+}
+
+.lessonAnimation { min-width: 0; }
+
+@media (max-width: 860px) {
+  .lessonStageLayout { grid-template-columns: minmax(0, 1fr); }
+}
