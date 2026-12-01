@@ -28,3 +28,18 @@
 
 Push this checkpoint to origin and review the branch before merging. The baseline has three
 questions per topic. New solutions can be added independently through the question files.
+
+## Curriculum and pattern-recognition expansion
+
+1. Foundations first. Teach linear scanning and recursion explicitly. Keep basic sorting (selection, insertion, bubble) visible before merge and quicksort.
+2. Placement essentials next. Keep the existing array, list, stack, heap, tree, graph, greedy and DP lessons. Surface each named pattern in a single guide.
+3. Add patterns with distinct use cases. Teach Cyclic Sort after basic arrays, Two Heaps after Top K, Trie after trees, Union-Find after graph traversal, and Dijkstra after unweighted BFS.
+4. Teach transfer. Use worked comparisons on the same prompt and explain when the answer changes with ordering, contiguity, negative values, weights or streaming input.
+5. Verify topic links, practice hints and original traces, then push the checkpoint commits.
+
+Audit references: Striver’s A2Z sheet and MIT 6.006. The ordering is a recommended
+starting sequence for beginner placement preparation.
+
+- [x] Audit coverage and prioritize the expansion.
+- [ ] Add missing lessons and their questions.
+- [ ] Build the comparison guide and verify the full journey.
