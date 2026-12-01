@@ -21,4 +21,10 @@
 - [x] Pin the local player and import the 48 selected lesson cards.
 - [x] Build the four-stage Learn view with topic navigation, three starter questions per topic, and browser-local completion and resume controls.
 - [x] Add the standalone Practice, Progress, and Contribute pages and validate roadmap files in existing CI.
-- [ ] Verify the integrated build and push the branch.
+- [x] Guard the player controls during initial load. Verify steps 1 → 4 → 2 across all 48 animations in the production build.
+- [x] Verify Foundations, browser-local completion, 63 practice entries, question expansion, and the Sorting layout at 390 px. The production build and all 22 automated tests passed.
+
+## Delivery
+
+Push this checkpoint to origin and review the branch before merging. The baseline has three
+questions per topic. New solutions can be added independently through the question files.
