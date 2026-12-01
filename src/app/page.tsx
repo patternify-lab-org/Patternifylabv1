@@ -1,173 +1,21 @@
 import Link from "next/link";
-import { Eyebrow, SectionHeading } from "@/components/section-heading";
-import { getPatterns } from "@/lib/content/loader";
+import "./studio.css";
 
-const arrayValues = [4, -2, 5, 7, -1, 3, 2];
-
-export default function HomePage() {
-  const featuredPattern = getPatterns().find((pattern) => pattern.id === "sliding-window");
-
-  return (
-    <>
-      <section className="pageWrap hero">
-        <div className="heroCopy">
-          <Eyebrow>Understand algorithms, one visual idea at a time</Eyebrow>
-          <h1>
-            Learn the <em>shape</em> of a solution.
-          </h1>
-          <p>
-            Visual DSA connects clear explanations, interactive learning, and real practice so you
-            can recognize a pattern and solve the next problem on your own.
-          </p>
-          <div className="buttonRow">
-            <Link className="button buttonPrimary" href="/patterns">
-              Explore problem-solving patterns <span aria-hidden="true">→</span>
-            </Link>
-            <Link className="button buttonSecondary" href="/library">
-              Browse the visual library
-            </Link>
-          </div>
-          <div className="heroMeta" aria-label="Product principles">
-            <span>
-              <span className="metaCheck" aria-hidden="true">✓</span> Free and open source
-            </span>
-            <span>
-              <span className="metaCheck" aria-hidden="true">✓</span> Learn by doing
-            </span>
-          </div>
-        </div>
-
-        <div className="visualPreview" aria-label="Illustration of a fixed-size sliding window">
-          <div className="previewTop">
-            <div>
-              <div className="previewKicker">A pattern in motion</div>
-              <div className="previewTitle">Keep what overlaps</div>
-            </div>
-            <span className="previewTag">Fixed-size window</span>
-          </div>
-          <div className="arrayBoard" aria-hidden="true">
-            {arrayValues.map((value, index) => (
-              <div
-                className={
-                  "arrayCell" +
-                  (index === 2 || index === 3 ? " arrayCellInWindow arrayCellBest" : "")
-                }
-                key={index}
-              >
-                {value}
-                <span className="cellIndex">{index}</span>
-              </div>
-            ))}
-          </div>
-          <div className="pointerRow" aria-hidden="true">
-            {arrayValues.map((_, index) => (
-              <div className="pointerLabel" key={index}>
-                {index === 2 ? "left" : index === 3 ? "right" : ""}
-              </div>
-            ))}
-          </div>
-          <div className="previewDivider" />
-          <div className="previewEquation">
-            <span>Current best</span>
-            <strong>5 + 7 = 12</strong>
-            <strong className="answer">12 ÷ 2 = 6</strong>
-          </div>
-          <p className="previewCaption">
-            Static preview · moving the frame changes only the values at its edges.
-          </p>
-        </div>
-      </section>
-
-      <section className="pageSection" style={{ background: "#eef1ec" }}>
-        <div className="pageWrap">
-          <SectionHeading
-            eyebrow="The learning journey"
-            title="From first principles to independent practice."
-            description="Build intuition, notice the clues in a problem, then put the idea to work yourself."
-          />
-          <div className="stepGrid">
-            <article className="stepCard">
-              <span className="stepNumber">01</span>
-              <h3>Understand</h3>
-              <p>Start with a plain-language idea and a small example you can reason through.</p>
-            </article>
-            <article className="stepCard">
-              <span className="stepNumber">02</span>
-              <h3>Visualise</h3>
-              <p>See how the data changes as an algorithm moves, compares, or updates a range.</p>
-            </article>
-            <article className="stepCard">
-              <span className="stepNumber">03</span>
-              <h3>Recognise and practise</h3>
-              <p>Connect the pattern to real problems, then solve them independently.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="pageSection">
-        <div className="pageWrap">
-          <SectionHeading
-            eyebrow="Start with one pattern"
-            title="Build a strong foundation before branching out."
-            description="The first release is being built around a focused Sliding Window learning path."
-          />
-          {featuredPattern ? (
-            <article className="featuredPattern">
-              <div>
-                <span className="statusPill">Foundation in progress</span>
-                <h3>{featuredPattern.title}</h3>
-                <p>{featuredPattern.summary}</p>
-                <div className="buttonRow">
-                  <Link className="textLink" href={"/patterns/" + featuredPattern.slug}>
-                    Preview the pattern <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-              <div className="featuredAside">
-                <span className="featuredAsideLabel">Sample content</span>
-                <span className="featuredAsideValue">
-                  {featuredPattern.problemIds.length} sample problem
-                  {featuredPattern.problemIds.length === 1 ? "" : "s"}, original explanation
-                </span>
-                <span className="featuredAsideLabel">Visualizer</span>
-                <span className="featuredAsideValue">Module boundary established</span>
-              </div>
-            </article>
-          ) : (
-            <div className="emptyState">
-              <strong>Learning paths are being prepared.</strong>
-              Pattern content will appear here as it is added to the repository.
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="pageSectionTight">
-        <div className="pageWrap">
-          <SectionHeading
-            eyebrow="Built for understanding"
-            title="Make the reasoning visible."
-          />
-          <div className="featureGrid">
-            <article className="featureCard">
-              <span className="featureIcon" aria-hidden="true">↔</span>
-              <h3>See the structure</h3>
-              <p>Visual explanations make pointer movement, comparisons, and state changes concrete.</p>
-            </article>
-            <article className="featureCard">
-              <span className="featureIcon" aria-hidden="true">⌕</span>
-              <h3>Learn to recognise it</h3>
-              <p>Reusable clues connect a new problem to an idea you already understand.</p>
-            </article>
-            <article className="featureCard">
-              <span className="featureIcon" aria-hidden="true">↗</span>
-              <h3>Own the solution</h3>
-              <p>Guided reasoning supports practice while keeping the original problem experience intact.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+const tracks = [
+  ["Sliding Window","Reuse the overlap between neighboring ranges. Track what leaves, what enters, and the best window so far.","Maximum Average Subarray I|Minimum Recolors to Get K Consecutive Black Blocks|Longest Substring Without Repeating Characters"],
+  ["Two Pointers","Move two indices with a reason. Decide which end can move without losing a valid answer.","Valid Palindrome|Two Sum II - Input Array Is Sorted|Container With Most Water"],
+  ["Prefix Sums","Store totals up to each boundary. Subtract two totals to recover a range sum.","Running Sum of 1d Array|Range Sum Query - Immutable|Subarray Sum Equals K"],
+  ["Fast & Slow Pointers","Advance at different speeds to find a midpoint or detect a cycle.","Middle of the Linked List|Linked List Cycle|Linked List Cycle II"],
+  ["Binary Search","Keep the interval that can still contain the answer and discard the other half.","Binary Search|Search Insert Position|Find Minimum in Rotated Sorted Array"],
+  ["Merge Intervals","Sort ranges by their starting point and compare each start with the previous end.","Merge Intervals|Insert Interval|Non-overlapping Intervals"],
+  ["Monotonic Stack","Keep unresolved candidates in order until a new value settles their answer.","Next Greater Element I|Daily Temperatures|Largest Rectangle in Histogram"],
+  ["Backtracking","Choose a candidate, explore the remaining choices, then undo the choice.","Subsets|Permutations|Combination Sum"]
+];
+const lessons = ["sliding-window","two-pointers","prefix-sums","fast-slow-pointers","binary-search","merge-intervals","monotonic-stack","subsets"];
+const slug = (s:string) => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+export default async function Home({ searchParams }: {searchParams: Promise<{pattern?:string}>}) {
+ const query = await searchParams;
+ const index = Math.max(0,lessons.indexOf(query.pattern ?? ""));
+ const [title,summary,items] = tracks[index];
+ return <div className="studio"><aside><p className="studioLabel">Learning path</p><h2>Pattern atlas</h2><nav aria-label="Choose a pattern">{tracks.map(([name],i)=><Link key={name} href={'/?pattern='+lessons[i]} aria-current={index===i?"page":undefined}>{name}</Link>)}</nav><a className="ref" href="https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet">Explore Striver’s A2Z sheet ↗</a></aside><div className="studioMain"><header><p className="studioLabel">Visual DSA / Pattern studio</p><h1>{title}</h1><p>{summary}</p><a href="#practice-list">Practice this pattern ↓</a></header><section className="studioCard"><div className="studioBar"><h2>Visual lesson</h2><a href={'/atlas-lessons/'+lessons[index]+'.html'} target="_blank" rel="noreferrer">Open lesson ↗</a></div><iframe key={title} title={title+" animated lesson"} src={'/atlas-lessons/'+lessons[index]+'.html'}/></section><section id="practice-list" className="studioCard"><div className="studioBar"><h2>Practice sheet</h2><span>3 problems</span></div>{items.split("|").map((name,i)=><div className="problemRow" key={name}><span className="rowNum">0{i+1}</span><div><a href={"https://leetcode.com/problems/"+slug(name)+"/"} target="_blank" rel="noreferrer">{name} ↗</a><details><summary>Solution</summary><p>The written walkthrough will appear here.</p></details></div>{index===0&&i<2?<Link href={"/problems/"+slug(name)}>Learning notes</Link>:null}</div>)}</section></div></div>
 }
