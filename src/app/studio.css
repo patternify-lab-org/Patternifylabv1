@@ -20,3 +20,16 @@
 .lessonDetail code > span { display: block; min-width: max-content; padding: 0 1rem; }
 .activeCodeLine { background: #304d82; box-shadow: inset 3px 0 #9dbaff; }
 @media (max-width: 860px) { .lessonCards { grid-template-columns: minmax(0,1fr); } }
+
+/* Recolor the rendered animation without changing the player. */
+.animationViewport iframe {
+  filter: hue-rotate(var(--animation-hue, 195deg)) saturate(1.15);
+}
+
+.animationViewport[data-pattern="two-pointers"] { --animation-hue: 105deg; }
+.animationViewport[data-pattern="prefix-sums"] { --animation-hue: 155deg; }
+.animationViewport[data-pattern="fast-slow-pointers"] { --animation-hue: 245deg; }
+.animationViewport[data-pattern="binary-search"] { --animation-hue: 45deg; }
+.animationViewport[data-pattern="merge-intervals"] { --animation-hue: 285deg; }
+.animationViewport[data-pattern="monotonic-stack"] { --animation-hue: 210deg; }
+.animationViewport[data-pattern="subsets"] { --animation-hue: 75deg; }

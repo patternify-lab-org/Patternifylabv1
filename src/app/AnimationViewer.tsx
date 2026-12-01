@@ -61,7 +61,7 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
 
   return (
     <section className="animationViewer" aria-label={title + " animation"}>
-      <div className="animationViewport" ref={viewport}>
+      <div className="animationViewport" data-pattern={lesson} ref={viewport}>
         <iframe
           title={title + " animation, step " + step}
           src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
