@@ -1,0 +1,23 @@
+# Visual DSA build checkpoints
+
+## Agreed website
+
+- Start in Foundations. Keep all four stages accessible and track topic completion and the last topic per stage in the browser.
+- Use Striver’s A2Z and interview pattern sheets to guide the topic order.
+- Reuse the source animations. Put the current explanation to the left of the animation and the step controls beneath it. Keep pseudocode in its own panel. Change only the visual presentation of the animation through color and stripe styles.
+- Curate a small set of LeetCode problems per topic. Each opens a short original explanation and a concrete visual hint. Keep space for solutions and retain the existing guided walkthroughs.
+- Accept problem additions as individual files through reviewed pull requests. Keep application code in the existing Next.js project.
+
+## Resume details
+
+- Working branch: `feat/four-stage-learning-path`.
+- Curriculum: `src/app/curriculum.json`. Source step text and pseudocode: `src/app/lesson-cards.json`.
+- Animation shell: `public/atlas-lessons/player.html`. Reuse the existing iframe within a topic and click its native step controls to preserve animation state.
+- Contributor files: `content/roadmap/<topic-id>/*.json`. Progress storage: `visual-dsa:roadmap:v1`.
+- Verify with `npm run check` and `npm run build`. A browser pass should cover opening Foundations, jumping between nonadjacent animation steps, expanding a question, completing a topic, and finding it again after reload.
+
+## Checkpoints
+
+- [x] Pin the player and its assets locally. Keep source transitions and solid side faces. Import the step cards used by the roadmap.
+- [ ] Commit the roadmap, practice, progress and contribution screens.
+- [ ] Verify the integrated build and push the branch.

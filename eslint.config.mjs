@@ -14,7 +14,7 @@ const eslintConfig = [
     }
   },
   {
-    ignores: [".next/**", "out/**", "node_modules/**", "coverage/**"]
+    ignores: [".next/**", "out/**", "node_modules/**", "coverage/**", "public/assets/**"]
   }
 ];
 
