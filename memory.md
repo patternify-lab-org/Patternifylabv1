@@ -49,3 +49,8 @@ starting sequence for beginner placement preparation.
 
 - [x] Expand stages in the sidebar, one at a time. Keep a stage overview link and highlight the current topic.
 - [x] Verify all six Foundations topic links, keyboard operation, a direct topic selection, mobile width, and reduced motion.
+
+## Guess-first Pattern Guide
+
+- [x] Give each of the eight comparisons a short prompt and optional named guess. Keep the worked explanation and lesson links behind a disclosure.
+- [x] Check the Arrays and strings jump, default hidden answers, keyboard reveal, retained input, and mobile layout.

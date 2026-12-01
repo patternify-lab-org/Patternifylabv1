@@ -6,7 +6,7 @@
 .guideSection h2 {font:normal 2rem Georgia,serif;margin-bottom:.65rem}
 .guideCase {border:1px solid #ccd9d5;border-radius:8px;margin:.5rem 0;background:white}
 .guideCase summary {cursor:pointer;padding:.9rem 1rem;font-weight:650}
-.guideCase[open] summary {background:#edf5f1}
+.guideReveal[open] summary {background:#edf5f1}
 .guideAnswer {padding:.2rem 1rem .75rem;max-width:76ch}
 .guideAnswer p {margin:.75rem 0}
 .guideIndexGroup h3 {margin:1.5rem 0 .2rem}
@@ -14,3 +14,9 @@
 .guideEntry dd,.guideEntry p {margin:0}
 .guideEntry p {margin-top:.2rem}
 @media(max-width:600px) {.guideEntry {grid-template-columns:1fr}}
+.guidePrompt {padding:1rem;max-width:76ch}
+.guidePrompt h3 {margin:0;font-size:1.1rem}
+.guidePrompt p {margin:.45rem 0 .85rem}
+.guidePrompt label {display:block;font-size:.9rem;font-weight:650;margin-bottom:.25rem}
+.guidePrompt input {width:min(100%,24rem);padding:.55rem .7rem;border:1px solid #78938a;border-radius:6px;font:inherit}
+.guideReveal {border-top:1px solid #ccd9d5}

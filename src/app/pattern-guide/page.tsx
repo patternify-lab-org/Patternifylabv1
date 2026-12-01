@@ -16,7 +16,7 @@ export default function PatternGuide() {
   return <div className="pageWrap patternGuide">
     <header className="pageIntro">
       <h1 className="pageTitle">Choose a pattern</h1>
-      <p>Start with what the problem asks for. Then check what the input guarantees, what you can change, and how much extra memory you can use.</p>
+      <p>Read the challenge and take a moment to name the approach you’d try. Then reveal the explanation and compare.</p>
     </header>
 
     <nav aria-label="Guide sections" className="guideNav">
@@ -26,17 +26,28 @@ export default function PatternGuide() {
 
     {guide.cases.map(group => <section className="guideSection" id={group.id} key={group.id}>
       <h2>{group.title}</h2>
-      {group.items.map(({title, example, comparison, links}) =>
-        <details key={title} className="guideCase">
-          <summary>{title}</summary>
-          <div className="guideAnswer">
-            <p>{example}</p>
-            <p>{comparison}</p>
-            <ul>{(links).map(id => <li key={id}>
-              <Link href={lessonUrl(id)}>{topics.find(t => t.id === id)?.title}</Link>
-            </li>)}</ul>
+      {group.items.map(({ title, prompt, example, comparison, links }, index) => {
+        const challengeId = `challenge-${group.id}-${index}`;
+
+        return <article key={title} className="guideCase" aria-labelledby={challengeId}>
+          <div className="guidePrompt">
+            <h3 id={challengeId}>{title}</h3>
+            <p>{prompt}</p>
+            <label htmlFor={challengeId + "-guess"}>Your guess</label>
+            <input id={challengeId + "-guess"} type="text" placeholder="Name a pattern or approach" autoComplete="off" />
           </div>
-        </details>)}
+          <details className="guideReveal">
+            <summary>Reveal explanation</summary>
+            <div className="guideAnswer">
+              <p>{example}</p>
+              <p>{comparison}</p>
+              <ul>{links.map(id => <li key={id}>
+                <Link href={lessonUrl(id)}>{topics.find(t => t.id === id)?.title}</Link>
+              </li>)}</ul>
+            </div>
+          </details>
+        </article>;
+      })}
     </section>)}
 
     <section className="guideSection" id="pattern-index">
