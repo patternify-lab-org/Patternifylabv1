@@ -1,0 +1,7 @@
+{
+  "title": "Search Insert Position",
+  "order": 2,
+  "task": "Find the target’s index or the spot where it belongs in sorted order.",
+  "picture": "Imagine filing card 5 between cards 3 and 7. Compare with the middle card each time until you find the first card at least as large as 5, or reach the end.",
+  "url": "https://leetcode.com/problems/search-insert-position/"
+}

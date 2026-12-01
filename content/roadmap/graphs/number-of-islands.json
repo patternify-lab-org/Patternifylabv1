@@ -1,0 +1,7 @@
+{
+  "title": "Number of Islands",
+  "order": 1,
+  "task": "Count the separate land regions in a grid.",
+  "picture": "Paint an entire island when first encountered, then count how many paint starts you need.",
+  "url": "https://leetcode.com/problems/number-of-islands/"
+}

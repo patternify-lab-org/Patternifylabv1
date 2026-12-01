@@ -1,0 +1,7 @@
+{
+  "title": "Course Schedule II",
+  "order": 2,
+  "task": "Produce a course order that respects every prerequisite.",
+  "picture": "Move each ready course onto a timetable and release the courses waiting for it.",
+  "url": "https://leetcode.com/problems/course-schedule-ii/"
+}

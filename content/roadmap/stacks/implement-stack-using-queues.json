@@ -1,0 +1,7 @@
+{
+  "title": "Implement Stack using Queues",
+  "order": 3,
+  "task": "Build a last-in-first-out stack using queues.",
+  "picture": "Rotate the line after adding someone until the newest person stands first.",
+  "url": "https://leetcode.com/problems/implement-stack-using-queues/"
+}

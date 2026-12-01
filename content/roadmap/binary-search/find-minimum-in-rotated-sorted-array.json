@@ -1,0 +1,7 @@
+{
+  "title": "Find Minimum in Rotated Sorted Array",
+  "order": 3,
+  "task": "Find the smallest number in a sorted list whose beginning has been moved to the end.",
+  "picture": "Picture [4, 5, 1, 2, 3] as two rising ramps. Compare the middle with the right end. If the middle is higher, the drop lies to its right.",
+  "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+}

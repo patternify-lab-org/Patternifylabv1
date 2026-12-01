@@ -1,0 +1,7 @@
+{
+  "title": "Sort an Array",
+  "order": 1,
+  "task": "Arrange numbers in ascending order.",
+  "picture": "Split a deck into tiny sorted piles, then merge pairs of piles.",
+  "url": "https://leetcode.com/problems/sort-an-array/"
+}

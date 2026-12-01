@@ -1,0 +1,7 @@
+{
+  "title": "Merge Sorted Array",
+  "order": 3,
+  "task": "Merge two sorted arrays into the first array.",
+  "picture": "Fill empty boxes from the right by choosing the larger remaining tail.",
+  "url": "https://leetcode.com/problems/merge-sorted-array/"
+}

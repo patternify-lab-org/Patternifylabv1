@@ -1,0 +1,7 @@
+{
+  "title": "Daily Temperatures",
+  "order": 2,
+  "task": "For each day, count how long it takes to reach a warmer day. Use zero if none comes.",
+  "picture": "Pin each waiting day to a stack. With temperatures 70, 68, 72, the last day clears both pins. Their waits were two days and one day.",
+  "url": "https://leetcode.com/problems/daily-temperatures/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Two Sum",
+  "order": 2,
+  "task": "Find two different positions whose values add to the target.",
+  "picture": "For target 9, a 7 looks up the missing 2 on a board of earlier numbers.",
+  "url": "https://leetcode.com/problems/two-sum/"
+}

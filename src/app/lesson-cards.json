@@ -1,4 +1,971 @@
 {
+  "arrays": {
+    "code": [
+      "read(i):",
+      "    return a[i]",
+      "",
+      "insert(i, x):",
+      "    for each item from the last down to i:",
+      "        move it one cell right",
+      "    a[i] ← x",
+      "",
+      "remove(i):",
+      "    for each item after i, from left to right:",
+      "        move it one cell left",
+      "",
+      "append(x):",
+      "    put x in the first free cell"
+    ],
+    "steps": [
+      {
+        "title": "Cells in a row",
+        "body": [
+          "An array is one block of memory cut into equal cells, numbered from 0. The values sit side by side, in order, with no gaps.",
+          "This one has room for seven values and is holding five. Call it a."
+        ],
+        "lines": [],
+        "noteTitle": "Picture it",
+        "noteText": "A row of numbered lockers, all the same size."
+      },
+      {
+        "title": "Jump straight there",
+        "body": [
+          "Because every cell is the same size, the computer can work out where cell 3 is: the start of the array, plus three cells along.",
+          "So it goes straight there. It does not visit cells 0, 1 and 2 on the way, however long the array is."
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1). A linked list would have to hop there node by node."
+      },
+      {
+        "title": "Insert in the middle",
+        "body": [
+          "To put 15 at index 2, cell 2 has to be empty first. So 31, 25 and 19 each move one cell to the right, starting from the end.",
+          "Only then can 15 go in."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n): the nearer the front you insert, the more there is to move."
+      },
+      {
+        "title": "Remove from the middle",
+        "body": [
+          "Taking 12 out leaves a hole at index 1, and an array may not have holes.",
+          "So everything after it moves one cell to the left to close the gap."
+        ],
+        "lines": [
+          9,
+          10,
+          11
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) again: four values moved to remove one."
+      },
+      {
+        "title": "Add at the end",
+        "body": [
+          "Adding at the end is the cheap case. 40 goes into the first free cell, and nothing else has to move."
+        ],
+        "lines": [
+          13,
+          14
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1), as long as there is a free cell."
+      },
+      {
+        "title": "When it is full",
+        "body": [
+          "Add 52 and every cell is used. An array cannot grow where it stands: the memory just past it belongs to something else.",
+          "To hold more you need a bigger array, and to copy everything across. A dynamic array does that for you."
+        ],
+        "lines": [
+          13,
+          14
+        ],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Lots of “give me item i”: array. Lots of inserting in the middle: linked list."
+      }
+    ]
+  },
+  "big-o": {
+    "code": [
+      "first(a):",
+      "    return a[0]",
+      "",
+      "search(a, x):",
+      "    repeat: look at the middle, keep one half",
+      "",
+      "total(a):",
+      "    for each item in a:",
+      "        add it on",
+      "",
+      "any_pair(a):",
+      "    for each item in a:",
+      "        for each other item in a:",
+      "            compare the two"
+    ],
+    "steps": [
+      {
+        "title": "Count steps, not seconds",
+        "body": [
+          "How fast is an algorithm? Seconds depend on the machine. So instead we count steps, and ask how that count depends on the size of the input, n.",
+          "Here are four kinds of algorithm working on 2 items. Each block is one step of work. They look much the same."
+        ],
+        "lines": [],
+        "noteTitle": "Notice",
+        "noteText": "On small inputs almost anything is fast. The differences show when n grows."
+      },
+      {
+        "title": "Double the input",
+        "body": [
+          "Give them 4 items instead of 2. One platform has not changed. One gained a single block. One doubled. One is four times the size.",
+          "That reaction to growth is what Big-O describes."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Double it again",
+        "body": [
+          "8 items. The same thing happens again, each growing in its own way: not at all, by one, by double, by four times.",
+          "Big-O names the shape of the growth, and ignores the details. 2n steps and n + 5 steps are both just O(n)."
+        ],
+        "lines": [],
+        "noteTitle": "Read it as",
+        "noteText": "“O(n)” is “the work grows in step with n.”"
+      },
+      {
+        "title": "O(1): constant",
+        "body": [
+          "The work does not depend on n at all. Reading an array cell by its index, pushing onto a stack: one step, for 8 items or 8 million.",
+          "This is as good as it gets."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "O(log n): logarithmic",
+        "body": [
+          "Each step throws away half of what is left, as binary search does. Doubling the input adds just one more step.",
+          "A million items take about 20 steps. A billion take about 30."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "O(n): linear",
+        "body": [
+          "Every item is looked at once: adding up a list, or searching one that is not sorted. Twice the input, twice the work.",
+          "Often this is the best possible, because you cannot skip items you have never seen."
+        ],
+        "lines": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "title": "O(n²): quadratic",
+        "body": [
+          "Every item is compared with every other: a loop inside a loop. Twice the input, four times the work.",
+          "Fine for 8 items. For a million it is a trillion steps, and it is usually the first thing worth fixing."
+        ],
+        "lines": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Much of this course is turning an O(n²) idea into O(n) or O(n log n)."
+      }
+    ]
+  },
+  "dynamic-arrays": {
+    "code": [
+      "append(x):",
+      "    if size = capacity:",
+      "        grow()",
+      "    a[size] ← x",
+      "    size ← size + 1",
+      "",
+      "grow():",
+      "    make a new array, twice as big",
+      "    for each item:",
+      "        move it across",
+      "    let the old array go"
+    ],
+    "steps": [
+      {
+        "title": "A fixed number of cells",
+        "body": [
+          "An array is given its cells when it is made, and it cannot be given more later: the memory after it may already belong to something else.",
+          "This one has room for three. Two are in use. That is its size (2) and its capacity (3)."
+        ],
+        "lines": [],
+        "noteTitle": "The question",
+        "noteText": "How do lists that “just grow” work, if arrays cannot?"
+      },
+      {
+        "title": "Append, while there is room",
+        "body": [
+          "Adding at the end is easy when a cell is free: put the value in the next one and count it.",
+          "13 goes into cell 2. Nothing else has to move, so it is O(1). But now the array is full."
+        ],
+        "lines": [
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "No room",
+        "body": [
+          "Now append 21. There is no cell 3: the array ends at cell 2, and it cannot be stretched.",
+          "The value has nowhere to go."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Make a bigger one",
+        "body": [
+          "The way out is to ask for a whole new array, somewhere there is room.",
+          "Not one cell bigger: twice as big. That choice is what makes this cheap, as you will see."
+        ],
+        "lines": [
+          3,
+          7,
+          8
+        ],
+        "noteTitle": "Why double",
+        "noteText": "One extra cell would mean moving everything again on the very next append."
+      },
+      {
+        "title": "Move everything across",
+        "body": [
+          "Every item is moved into the new array, one at a time, keeping its index.",
+          "This is the expensive part: three items, three moves. With a million items it would be a million."
+        ],
+        "lines": [
+          9,
+          10
+        ],
+        "noteTitle": "Cost",
+        "noteText": "A grow is O(n). It is the price of the append that triggered it."
+      },
+      {
+        "title": "Swap, then append",
+        "body": [
+          "The old array is let go and the new one takes its place. To the rest of the program it is the same list: same items, same indexes.",
+          "And now there is a cell 3. 21 goes in."
+        ],
+        "lines": [
+          11,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Cheap again",
+        "body": [
+          "34 and 55 go straight in: the doubling bought three free cells. Then it is full again, and the next grow will make 12.",
+          "Each grow is twice as far away as the last. Spread over all the appends, the moving comes to about one extra step each: appending is O(1) on average. Averaging a cost over a whole run of operations like this is called amortized analysis."
+        ],
+        "lines": [
+          4,
+          5
+        ],
+        "noteTitle": "In real life",
+        "noteText": "This is the list in Python, the ArrayList in Java, the vector in C++."
+      }
+    ]
+  },
+  "pattern-matching": {
+    "code": [
+      "find(text, pattern):",
+      "    for each place the pattern could start:",
+      "        compare it with the text, letter by letter",
+      "        if every letter matches: return this place",
+      "    return not found"
+    ],
+    "steps": [
+      {
+        "title": "Find one string in another",
+        "body": [
+          "A string is an array of characters. The commonest thing to ask of one is whether it contains another: is ABAC somewhere in ABABAC?",
+          "The text is the row behind. The pattern starts lined up with its beginning."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Letter by letter",
+        "body": [
+          "Compare the pattern with the text beneath it, left to right. A and A, B and B, A and A: three matches."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "A mismatch",
+        "body": [
+          "The fourth letter fails: the pattern wants C, and the text has B. The pattern is not here."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "Slide along and start again",
+        "body": [
+          "The simple method moves the pattern one place to the right and begins again from its first letter. This time it fails at once: A against B."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "A match",
+        "body": [
+          "One more place along, and all four letters agree. The pattern is in the text, starting at index 2."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Do not look twice",
+        "body": [
+          "Nine comparisons, and some were wasted. When the first try failed, three letters had already matched, so the text there was known to be A B A. Starting at the next place could never have worked.",
+          "Smarter methods use what has already matched to jump straight to the next place that could. The best known, KMP, never moves backwards in the text."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "Slide-and-retry is O(n × m) at worst. KMP is O(n + m)."
+      }
+    ]
+  },
+  "kmp": {
+    "code": [
+      "find(text, pattern):",
+      "    table ← for each beginning of pattern, the length of",
+      "        its longest start, short of the whole, that is also its end",
+      "    m ← 0                          // letters matched so far",
+      "    for each letter c of text:",
+      "        while m > 0 and c ≠ pattern[m]:",
+      "            m ← table[m − 1]       // fall back, re-read nothing",
+      "        if c = pattern[m]: m ← m + 1",
+      "        if m = length of pattern: return found",
+      "    return not found"
+    ],
+    "steps": [
+      {
+        "title": "Never look twice",
+        "body": [
+          "The simple search found A B A C in this text with nine comparisons. Each time it failed it moved along one place and started the pattern again from its first letter, re-reading text it had already seen.",
+          "The Knuth–Morris–Pratt search, KMP, reads each letter of the text once and never goes back."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Three match, then a miss",
+        "body": [
+          "It begins the same way. A, B, A all match. The fourth letter does not: the pattern wants C and the text has B.",
+          "The simple search would now throw those three matches away."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "What the matches already say",
+        "body": [
+          "Three letters matched, so the text there is known to be A B A, without looking at it again. Could a match start one place along? It would need B to equal A. No.",
+          "Two places along? It would need A to equal A. Yes. That works because the matched part ends the way it begins: with an A."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Slide so they line up",
+        "body": [
+          "So slide the pattern two places, putting its first A under the A that ended the match. That letter is already known to match. It is not compared again.",
+          "One of the pattern’s letters is accounted for before a single new comparison is made."
+        ],
+        "lines": [
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Carry on from where the text stopped",
+        "body": [
+          "The text was at its fourth letter, and it stays there. Compare it with the pattern’s second letter: B = B. Then A = A, then C = C.",
+          "Found at place 2 with seven comparisons instead of nine, and no letter of the text read twice."
+        ],
+        "lines": [
+          8,
+          9
+        ]
+      },
+      {
+        "title": "The table that makes it work",
+        "body": [
+          "How far to fall back depends only on the pattern, so it is worked out once, before the search. For every beginning of the pattern, note the length of its longest start that is also its end: A is 0, AB is 0, ABA is 1, ABAC is 0.",
+          "After a miss with m letters matched, keep table[m − 1] of them and carry on."
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n + m) for a text of n letters and a pattern of m. The simple search is O(n × m) at worst."
+      }
+    ]
+  },
+  "hash-tables": {
+    "code": [
+      "hash(key):",
+      "    add up the codes of its letters",
+      "    return the sum mod the number of buckets",
+      "",
+      "put(key):",
+      "    bucket[hash(key)] ← key",
+      "",
+      "has(key):",
+      "    return bucket[hash(key)] = key"
+    ],
+    "steps": [
+      {
+        "title": "Find without searching",
+        "body": [
+          "An array finds things instantly, but only by index: “what is in cell 4?”. Real questions are about names: “is cat in here?”. Answering that from a list means checking it item by item.",
+          "A hash table gets the speed of an index for any kind of key. It starts as a plain array of buckets."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Turn the key into a number",
+        "body": [
+          "The trick is a hash function: a fixed recipe that turns a key into a number. Here: add up the code numbers of the letters. For cat that is 99 + 97 + 116 = 312.",
+          "There is no bucket 312, so keep only the remainder after dividing by the number of buckets: 312 mod 7 = 4."
+        ],
+        "lines": [
+          1,
+          2,
+          3
+        ],
+        "noteTitle": "The one rule",
+        "noteText": "The same key must always give the same number. Nothing random, nothing that changes."
+      },
+      {
+        "title": "Store it there",
+        "body": [
+          "The hash says bucket 4, so cat goes in bucket 4. No other bucket was even looked at."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "More keys",
+        "body": [
+          "Each key is hashed in the same way and goes straight to its own bucket: dog to 6, owl to 2.",
+          "The buckets fill in no particular order. A hash table does not keep its keys sorted, or in the order they arrived."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Look one up",
+        "body": [
+          "Is dog in the table? Hash it again. The recipe has not changed, so the answer is 6 again. Look in bucket 6: there it is.",
+          "One bucket checked, however many keys are stored. That is the whole point."
+        ],
+        "lines": [
+          8,
+          9
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1) on average, for storing and for finding. A list would be O(n)."
+      },
+      {
+        "title": "A miss is just as quick",
+        "body": [
+          "Is ant in the table? It hashes to 1, and bucket 1 is empty. If ant were stored, that is the only place it could be.",
+          "So it is not here. One look answered that too."
+        ],
+        "lines": [
+          8,
+          9
+        ],
+        "noteTitle": "Next",
+        "noteText": "Two different keys can hash to the same bucket. What then is the next lesson."
+      }
+    ]
+  },
+  "sets-and-maps": {
+    "code": [
+      "seen ← an empty set",
+      "for each animal that goes by:",
+      "    if seen has it: skip it",
+      "    else: add it to seen",
+      "",
+      "count ← an empty map",
+      "for each animal that goes by:",
+      "    if count has it: count[animal] ← count[animal] + 1",
+      "    else: count[animal] ← 1"
+    ],
+    "steps": [
+      {
+        "title": "A set",
+        "body": [
+          "You rarely build a hash table yourself. You use the two things made from one. The first is a set: a collection of keys and nothing else.",
+          "A set answers one question, fast: “is this in here?”. It has no order and no positions."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Is it in?",
+        "body": [
+          "Has a dog been seen? Hash the key, look in its bucket: yes.",
+          "That is the lookup from the hash table lesson, and it is the whole of what a set is for."
+        ],
+        "lines": [
+          3
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1) on average, where searching a list is O(n)."
+      },
+      {
+        "title": "No duplicates",
+        "body": [
+          "Add cat again. It hashes to the bucket where cat already is, so there is nothing to do.",
+          "A set holds each key once, however often it is added. Pour a list into a set and the repeats are gone."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "A map",
+        "body": [
+          "The second is a map (also called a dictionary): the same table, with a value kept beside each key.",
+          "The key says which bucket. The value rides along with it. Here each animal carries how many times it has been seen."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Update a value",
+        "body": [
+          "Another dog goes by. Find dog by its key, read its value, write back one more.",
+          "Only the value changed. The key is still in the same bucket, because its hash has not changed."
+        ],
+        "lines": [
+          8
+        ]
+      },
+      {
+        "title": "Count anything",
+        "body": [
+          "An ant, never seen before: it goes in with a count of 1. Those two cases, “seen it” and “new”, are the whole loop.",
+          "This is how words in a book are counted, how votes are tallied, how duplicates are found. One pass over the data, one quick step per item."
+        ],
+        "lines": [
+          9
+        ],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Need “have I seen this?”: a set. Need “what goes with this?”: a map."
+      }
+    ]
+  },
+  "collision-handling": {
+    "code": [
+      "put with chaining(key):",
+      "    add key to the list at bucket[hash(key)]",
+      "",
+      "has with chaining(key):",
+      "    for each item in the list at bucket[hash(key)]:",
+      "        if item = key: return yes",
+      "    return no",
+      "",
+      "put with probing(key):",
+      "    i ← hash(key)",
+      "    while bucket[i] is taken:",
+      "        i ← the next bucket",
+      "    bucket[i] ← key",
+      "",
+      "has with probing(key):",
+      "    i ← hash(key)",
+      "    while bucket[i] is taken:",
+      "        if bucket[i] = key: return yes",
+      "        i ← the next bucket",
+      "    return no"
+    ],
+    "steps": [
+      {
+        "title": "Two keys, one bucket",
+        "body": [
+          "Store bee. Its letters add up to 300, and 300 mod 7 is 6. But dog is already in bucket 6.",
+          "This is a collision. It is not a bug in the hash function: there are far more possible keys than buckets, so some are bound to share."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Chaining",
+        "body": [
+          "One answer: let a bucket hold more than one key. Each bucket is the head of a small linked list, and a colliding key is simply added to it.",
+          "bee joins the chain at bucket 6, behind dog."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Looking along a chain",
+        "body": [
+          "To find bee, hash it to bucket 6 as usual, then walk that bucket’s chain comparing keys: dog, no; bee, yes.",
+          "Only the keys that collided are checked, never the whole table."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1) to reach the bucket, plus the length of its chain. Short chains keep it fast."
+      },
+      {
+        "title": "Open addressing",
+        "body": [
+          "The other answer keeps one key per bucket, with no lists. Start again without bee, and store fox: it hashes to 4, where cat already is.",
+          "With nowhere to chain, fox must find a different bucket."
+        ],
+        "lines": [
+          9,
+          10
+        ]
+      },
+      {
+        "title": "Probe for a free bucket",
+        "body": [
+          "The simplest rule is linear probing: try the next bucket along, and the next, until one is free. Bucket 5 is empty, so fox goes there.",
+          "It is not where its hash said. That is fine, as long as lookups follow the same rule."
+        ],
+        "lines": [
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "title": "Find it the same way",
+        "body": [
+          "Looking for fox: hash to 4, find cat, not it. Move along to 5: fox. An empty bucket would have meant “not stored”.",
+          "Either way, the fuller the table, the longer the chains or the probing. So tables watch how full they are, and move everything into a bigger array before it hurts."
+        ],
+        "lines": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Keep it under about two-thirds full. Past that, grow and re-hash every key."
+      }
+    ]
+  },
+  "simple-sorts": {
+    "code": [
+      "selection_sort(a):",
+      "    for i from the first cell to the last:",
+      "        find the smallest item from i onwards",
+      "        swap it into cell i",
+      "",
+      "insertion_sort(a):",
+      "    for each item, from the second onwards:",
+      "        lift it out",
+      "        shift every bigger item before it one cell right",
+      "        put it down in the gap"
+    ],
+    "steps": [
+      {
+        "title": "Put them in order",
+        "body": [
+          "Six numbers, in no order. Sorting is one of the oldest problems in computing, and a sorted array is what makes binary search possible.",
+          "The simple sorts all work the same way: grow a sorted part at one end, one item at a time. They are easy to write and easy to trust."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Selection: find the smallest",
+        "body": [
+          "Look at every item and remember the smallest seen so far: 5, then 2, then 1. Swap it into the first cell.",
+          "Cell 0 now holds the right value for good. It is never looked at again."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Then the next smallest",
+        "body": [
+          "Do the same with what is left. The smallest of the rest is 2, already in place. After it comes 3, which swaps with 8.",
+          "Each pass scans everything that is not yet sorted, and fixes exactly one more cell."
+        ],
+        "lines": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Until nothing is left",
+        "body": [
+          "Two more swaps and the row is sorted.",
+          "Six items took six passes, and each pass looked at everything unsorted: 5 + 4 + 3 + 2 + 1 comparisons. Double the items and that is four times the work."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(n²) comparisons, always. At most n swaps, which is the one thing it is good at."
+      },
+      {
+        "title": "Insertion: a sorted part",
+        "body": [
+          "Start again with the same six, and a different idea. Treat the first item as a sorted list of one.",
+          "Then take the items one at a time and slot each into its place in that list. It is how most people sort a hand of cards."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Lift, shift, drop",
+        "body": [
+          "Take 2. It is smaller than 5, so lift it out, slide 5 one cell to the right, and put 2 down in the gap.",
+          "The sorted part is now two long."
+        ],
+        "lines": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "title": "Only as far as needed",
+        "body": [
+          "8 is already bigger than everything before it: one comparison, no moves. 3 has to go back past 8 and 5, and stops when it meets 2.",
+          "An item only travels as far as it is out of place."
+        ],
+        "lines": [
+          9
+        ]
+      },
+      {
+        "title": "Simple, and sometimes right",
+        "body": [
+          "1 travels all the way to the front; 6 moves back one place. Sorted.",
+          "In the worst case insertion sort is O(n²) too. But on data that is already nearly sorted it does almost nothing, close to O(n), which is why real sorting libraries use it for small or nearly sorted pieces."
+        ],
+        "lines": [],
+        "noteTitle": "Also",
+        "noteText": "Bubble sort, which swaps neighbours that are out of order, is the third simple sort. It is O(n²) and rarely the best choice."
+      }
+    ]
+  },
+  "merge-sort": {
+    "code": [
+      "merge_sort(a):",
+      "    if a has fewer than two items: return a",
+      "    left ← merge_sort(the first half)",
+      "    right ← merge_sort(the second half)",
+      "    return merge(left, right)",
+      "",
+      "merge(left, right):",
+      "    while both have items:",
+      "        move the smaller of their front items to the output",
+      "    move whatever is left over to the output"
+    ],
+    "steps": [
+      {
+        "title": "Divide and conquer",
+        "body": [
+          "The simple sorts take about n² steps. Merge sort does much better, with an idea borrowed from recursion: a big sorting problem is two smaller sorting problems.",
+          "Sort the left half. Sort the right half. Then combine two sorted halves into one, which turns out to be easy."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Split in half",
+        "body": [
+          "Cut the row down the middle. Nothing is compared and nothing moves: the split is just two index ranges.",
+          "Each half is a smaller copy of the original problem."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Sort each half the same way",
+        "body": [
+          "Each half is sorted by merge sort itself: split again, and again, until the pieces are one item long. A single item is already sorted. That is the base case.",
+          "Trust the recursion for now. What comes back is two sorted halves: 2 3 5 8 and 1 4 6 7."
+        ],
+        "lines": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Merge: compare the fronts",
+        "body": [
+          "Now the real work. The smallest item overall must be at the front of one half or the other, so compare just those two: 1 beats 2. Move it to the output.",
+          "Again: 2 against 4. Each move takes one comparison."
+        ],
+        "lines": [
+          8,
+          9
+        ]
+      },
+      {
+        "title": "Keep taking the smaller",
+        "body": [
+          "3, then 4, then 5, 6 and 7. Every time, only the two front items are looked at, because each half is already in order.",
+          "The second half has run out."
+        ],
+        "lines": [
+          8,
+          9
+        ]
+      },
+      {
+        "title": "n log n",
+        "body": [
+          "With one half empty, whatever is left in the other goes straight across. Eight items merged with eight moves.",
+          "Every level of splitting needs one such pass over all n items, and halving 8 down to 1 takes 3 levels: log₂ n of them. So the whole sort is n × log n, on any input."
+        ],
+        "lines": [
+          10
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n log n) always. The price is the second row: O(n) extra space."
+      }
+    ]
+  },
+  "quick-sort": {
+    "code": [
+      "quick_sort(a):",
+      "    if a has fewer than two items: return",
+      "    p ← partition(a)",
+      "    quick_sort(everything before p)",
+      "    quick_sort(everything after p)",
+      "",
+      "partition(a):",
+      "    pivot ← the last item",
+      "    i ← the first cell",
+      "    for each item before the pivot, at j:",
+      "        if it is smaller than the pivot:",
+      "            swap it into cell i, and move i along",
+      "    swap the pivot into cell i",
+      "    return i"
+    ],
+    "steps": [
+      {
+        "title": "Pick a pivot",
+        "body": [
+          "Merge sort splits blindly and does its work when combining. Quick sort does the work first: it splits by value, so that no combining is needed.",
+          "Choose one item as the pivot, here the last, 4. The aim is to get everything smaller to its left and everything bigger to its right."
+        ],
+        "lines": [
+          8
+        ]
+      },
+      {
+        "title": "Smaller ones go left",
+        "body": [
+          "Scan along with j. Cell i marks where the next small item should go. 5 is bigger than the pivot: leave it. 2 is smaller: swap it into cell i, and move i along."
+        ],
+        "lines": [
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "title": "Keep scanning",
+        "body": [
+          "8 stays. 3 is small: swap it into cell i. 7 stays. 1 is small: swap. 6 stays.",
+          "Everything before i is now smaller than the pivot, and everything from i up to the pivot is bigger. Neither side is sorted, and that is fine."
+        ],
+        "lines": [
+          10,
+          11,
+          12
+        ]
+      },
+      {
+        "title": "The pivot drops into place",
+        "body": [
+          "Finally swap the pivot into cell i, between the two groups.",
+          "4 is now exactly where it will be in the sorted row: three smaller items before it, four bigger after. It never moves again."
+        ],
+        "lines": [
+          13,
+          14
+        ]
+      },
+      {
+        "title": "The same again, each side",
+        "body": [
+          "Now sort the left group and the right group in the same way: pick a pivot, partition, repeat. Each partition puts one more item in its final place and leaves two smaller problems.",
+          "When the pieces are down to one item, the whole row is sorted. Nothing has to be merged."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Fast, usually",
+        "body": [
+          "When the pivot lands near the middle, the row halves each time: log n levels of n work, like merge sort, but in place and with less copying. In practice it is often the fastest sort there is.",
+          "When the pivot is always the smallest or biggest, one side is empty and nothing halves. On a row that is already sorted, “pick the last item” does exactly that."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(n log n) on average, O(n²) at worst. Picking the pivot at random makes the worst case vanishingly unlikely."
+      }
+    ]
+  },
   "two-pointers": {
     "code": [
       "find_pair(a, target):",
@@ -248,6 +1215,168 @@
       }
     ]
   },
+  "binary-search": {
+    "code": [
+      "search(values, target):",
+      "    low, high = 0, length(values) - 1",
+      "    while low <= high:",
+      "        mid = floor((low + high) / 2)",
+      "        if values[mid] == target: return mid",
+      "        if values[mid] < target: low = mid + 1",
+      "        else: high = mid - 1",
+      "    return not found"
+    ],
+    "steps": [
+      {
+        "title": "A sorted shelf",
+        "body": [
+          "Nine numbers, in order from smallest to largest. We want to know where 34 is.",
+          "Checking every block from the left would get there in the end. Because the shelf is sorted, we can do far better."
+        ],
+        "lines": [],
+        "noteTitle": "Needs",
+        "noteText": "Binary search only works when the data is sorted."
+      },
+      {
+        "title": "Look in the middle",
+        "body": [
+          "Mark the whole shelf as the search window, from low to high, and hold 34 up against the block in the middle.",
+          "It is 28. That is less than 34."
+        ],
+        "lines": [],
+        "noteTitle": "So",
+        "noteText": "On a sorted shelf, everything to the left of 28 is smaller still. 34 cannot be there."
+      },
+      {
+        "title": "Throw away half",
+        "body": [
+          "28 and everything to its left is ruled out in one go. Move low to just past the middle.",
+          "The window is now four blocks wide."
+        ],
+        "lines": [],
+        "noteTitle": "Notice",
+        "noteText": "One look removed five candidates. Checking one by one, it would have removed one."
+      },
+      {
+        "title": "Middle again",
+        "body": [
+          "Do exactly the same thing on what is left. The middle of the window is now 42.",
+          "That is more than 34, so 42 and everything to its right is too big."
+        ],
+        "lines": [],
+        "noteTitle": "Notice",
+        "noteText": "That hop was half as long as the first. The next will be half as long again."
+      },
+      {
+        "title": "And the other side",
+        "body": [
+          "Move high to just before the middle. Low and high now point at the same block.",
+          "One candidate is left."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Found",
+        "body": [
+          "Hold it up one last time: 34 = 34. Found at index 5, after three looks.",
+          "Had it been some other number, the window would have closed with nothing in it, and we would know 34 is not on the shelf."
+        ],
+        "lines": [],
+        "noteTitle": "Compare",
+        "noteText": "Going one by one from the left would have taken six looks."
+      },
+      {
+        "title": "Why it is fast",
+        "body": [
+          "Every look halves the window. So the number of looks depends on how many times you can halve n before one block is left: O(log n).",
+          "Double the length of the shelf and the search needs just one more look."
+        ],
+        "lines": [],
+        "noteTitle": "Scale",
+        "noteText": "A million sorted items never take more than 20 looks."
+      }
+    ]
+  },
+  "binary-search-on-answer": {
+    "code": [
+      "smallest_that_works(lo, hi):",
+      "    while lo < hi:",
+      "        mid ← halfway between lo and hi",
+      "        if works(mid):",
+      "            hi ← mid          // mid may be the answer",
+      "        else:",
+      "            lo ← mid + 1      // mid is too small",
+      "    return lo",
+      "",
+      "works(size):",
+      "    load the parcels in order, starting a new",
+      "        trip when the next one will not fit",
+      "    return trips used ≤ trips allowed"
+    ],
+    "steps": [
+      {
+        "title": "No array to search",
+        "body": [
+          "Three parcels weighing 5, 3 and 4 must go out in order, in at most two trips. What is the smallest lorry that can do it?",
+          "It must hold the biggest parcel, so at least 5. A lorry of 12 takes everything at once. The answer is somewhere in the row 5 to 12, and nothing in the problem is sorted."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Guess the middle and check",
+        "body": [
+          "Finding the best size directly is awkward. Checking one size is easy: load parcels until the next will not fit, then start a new trip.",
+          "Try 8. First trip 5 + 3, second trip 4. Two trips: it works. So anything bigger works too, and hi comes down to 8."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Too small",
+        "body": [
+          "Middle of 5 to 8: try 6. Trip one takes 5, trip two takes 3, and 4 is left over. Three trips: it fails.",
+          "So anything smaller fails too. lo moves past it, to 7."
+        ],
+        "lines": [
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Closing in",
+        "body": [
+          "Try 7. Trip one takes 5, trip two takes 3 + 4. It works, so hi comes down to 7.",
+          "lo and hi now meet. The smallest lorry is 7, found with three checks."
+        ],
+        "lines": [
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "title": "The sorted row was hidden",
+        "body": [
+          "Write down the answer to “does this size work?” for every size, and the row reads no, no, yes, yes, yes… All the noes come first, then all the yeses.",
+          "That is a sorted row. Binary search needs nothing more: it is looking for the place where no turns into yes."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Smallest that works",
+        "body": [
+          "Look for this shape: “the smallest X such that…” or “the largest X such that…”, where a check is easy and making X bigger can only help.",
+          "The slowest speed that still arrives on time. The largest gap you can keep between items. The smallest page size that fits a book into k volumes."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(n) per check, and log(range) checks: O(n log range) in all."
+      }
+    ]
+  },
   "merge-intervals": {
     "code": [
       "merge(intervals):",
@@ -320,6 +1449,382 @@
         ],
         "noteTitle": "Cost",
         "noteText": "O(n log n) for the sort, then O(n) for the pass."
+      }
+    ]
+  },
+  "maximum-subarray": {
+    "code": [
+      "max_subarray(a):",
+      "    run ← 0",
+      "    best ← the first item",
+      "    for each x in a:",
+      "        run ← run + x",
+      "        if run > best: best ← run",
+      "        if run < 0: run ← 0     // a run in debt is dropped",
+      "    return best"
+    ],
+    "steps": [
+      {
+        "title": "The best stretch",
+        "body": [
+          "Some of these numbers are gains and some are losses. Which unbroken stretch adds up to the most?",
+          "There are n² stretches to try. But one pass along the row is enough, if you carry the right two numbers with you."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Keep a running total",
+        "body": [
+          "Walk along the row adding each number to a run. After the first cell the run is 3, and that is also the best seen so far."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Drop a run in debt",
+        "body": [
+          "Adding −4 takes the run to −1. A run that has gone negative can only drag down whatever comes next.",
+          "So forget it. The next cell starts a new run from nothing. The best so far is still 3."
+        ],
+        "lines": [
+          7
+        ],
+        "noteTitle": "The whole trick",
+        "noteText": "Anything that sums to less than zero is not worth carrying forward."
+      },
+      {
+        "title": "Start afresh",
+        "body": [
+          "5 begins a new run, and 5 beats the old best of 3."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "A dip can be worth it",
+        "body": [
+          "−2 lowers the run to 3. That is still positive, so it is kept. Then 4 lifts it to 7: a new best.",
+          "A small loss was worth sitting through for what came after it."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "One pass",
+        "body": [
+          "−6 and 1 leave the run at 2, which never beats 7. The best stretch is 5, −2, 4.",
+          "Every number was looked at once. This is Kadane’s algorithm, and it is dynamic programming in its smallest form: the best run ending here depends only on the best run ending one cell back."
+        ],
+        "lines": [
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) time and two variables of memory."
+      }
+    ]
+  },
+  "linked-lists": {
+    "code": [
+      "node:",
+      "    value",
+      "    next → the node after it, or nothing",
+      "",
+      "get(head, k):",
+      "    cur ← head",
+      "    repeat k times:",
+      "        cur ← cur.next",
+      "    return cur",
+      "",
+      "insert_after(prev, value):",
+      "    node ← a new node holding value",
+      "    node.next ← prev.next",
+      "    prev.next ← node",
+      "",
+      "delete_after(prev):",
+      "    prev.next ← prev.next.next"
+    ],
+    "steps": [
+      {
+        "title": "A chain of nodes",
+        "body": [
+          "A linked list keeps each value in its own node. Next to the value, the node stores a pointer to the node that comes after it.",
+          "The list itself only remembers where the first node is: the head. The last node points at nothing.",
+          "The beads show the order the list is read in: from the head, along one pointer after another."
+        ],
+        "lines": [
+          1,
+          2,
+          3
+        ],
+        "noteTitle": "Picture it",
+        "noteText": "A treasure hunt. Each clue tells you where to find the next one."
+      },
+      {
+        "title": "Follow the pointers",
+        "body": [
+          "Nodes have no index numbers. To reach the third one you start at the head and hop along the pointers, one node at a time.",
+          "Look at the table: the nodes are not even next to each other in memory. Only the pointers put them in order."
+        ],
+        "lines": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "noteTitle": "Cost",
+        "noteText": "Reaching item k takes k hops: O(n). An array jumps straight there."
+      },
+      {
+        "title": "A new node",
+        "body": [
+          "Let’s add 33 after 27. First make a node for it.",
+          "It can live anywhere in memory. Nothing points at it yet, so it is not part of the list: it hangs off to one side, and the beads go straight past."
+        ],
+        "lines": [
+          12
+        ],
+        "noteTitle": "Notice",
+        "noteText": "Nobody had to make room for it. The other nodes stay exactly where they are."
+      },
+      {
+        "title": "Point it forward",
+        "body": [
+          "Copy 27’s pointer into the new node, so that 33 points at 45.",
+          "The list still runs 12 → 27 → 45. Nothing is broken, and nothing can see 33 yet."
+        ],
+        "lines": [
+          13
+        ],
+        "noteTitle": "Order matters",
+        "noteText": "Do this first. Re-point 27 first and you lose the only way to reach 45."
+      },
+      {
+        "title": "Re-link",
+        "body": [
+          "Now point 27 at the new node. 33 is part of the list, so it takes its place in line: 12 → 27 → 33 → 45.",
+          "The drawing makes room for it, but look at the table: no node changed address. Two pointer writes did it all. An array would have had to move 45 in memory."
+        ],
+        "lines": [
+          14
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1) once you are standing at the spot."
+      },
+      {
+        "title": "Delete by bypass",
+        "body": [
+          "To remove 27, point the node before it straight past it: 12 now points at 33.",
+          "27 still points at 33, but nothing points at 27. It drops out of the line, and the list closes up without it."
+        ],
+        "lines": [
+          17
+        ],
+        "noteTitle": "Cost",
+        "noteText": "One pointer write: O(1), again once you are at the spot."
+      },
+      {
+        "title": "What you trade",
+        "body": [
+          "The unreachable node drifts off to be cleaned up, and the list is 12 → 33 → 45.",
+          "Linked lists make adding and removing cheap. They pay for it with slow lookups and one extra pointer per item."
+        ],
+        "lines": [],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Lots of inserting and removing in the middle: linked list. Lots of “give me item k”: array."
+      }
+    ]
+  },
+  "reversing-a-list": {
+    "code": [
+      "reverse(head):",
+      "    prev ← nothing",
+      "    cur ← head",
+      "    while cur is not nothing:",
+      "        next ← cur.next      // remember the rest",
+      "        cur.next ← prev      // turn the pointer round",
+      "        prev ← cur           // step along",
+      "        cur ← next",
+      "    return prev              // the new head"
+    ],
+    "steps": [
+      {
+        "title": "Turn every pointer round",
+        "body": [
+          "This list reads 12, 20, 27, 33. Reverse it, so it reads 33, 27, 20, 12.",
+          "With an array you would swap values. With a linked list the nodes can stay exactly where they are: only the pointers need to turn round."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Three cursors",
+        "body": [
+          "Turning 12’s pointer round would cut off the rest of the list, so first take hold of it: next remembers the node after cur.",
+          "prev is what cur should point at instead. For the first node that is nothing at all: it will be the new end."
+        ],
+        "lines": [
+          2,
+          3,
+          5
+        ],
+        "noteTitle": "Watch out",
+        "noteText": "Forget to save next and the rest of the list is unreachable the moment you rewrite the pointer."
+      },
+      {
+        "title": "Turn the pointer",
+        "body": [
+          "Now it is safe. cur.next ← prev: 12 stops pointing at 20 and points back at nothing.",
+          "The list is in two pieces for the moment, and the cursors are holding one end of each."
+        ],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "title": "Step along",
+        "body": [
+          "All three cursors move one node on: prev takes cur’s place, cur takes next’s, and next looks one further.",
+          "Everything behind cur is already reversed. Everything from cur onwards is untouched."
+        ],
+        "lines": [
+          7,
+          8,
+          5
+        ]
+      },
+      {
+        "title": "Again",
+        "body": [
+          "The same two moves. 20’s pointer swings back to 12, then the cursors step along.",
+          "One node joins the reversed part each time."
+        ],
+        "lines": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "title": "And again",
+        "body": [
+          "27 now points back at 20. Looking ahead, next finds nothing after 33: one node to go."
+        ],
+        "lines": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "title": "Off the end",
+        "body": [
+          "33 turns to point at 27, and cur steps off the end of the list. There is nothing left to turn round, so the loop stops.",
+          "prev is standing on 33: the last node that was handled."
+        ],
+        "lines": [
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "title": "A new head",
+        "body": [
+          "One thing is still wrong: head points at 12, which is now the end. Move it to where prev is.",
+          "The list reads 33, 27, 20, 12. No node moved and none was copied: one pass, and three cursors of extra memory."
+        ],
+        "lines": [
+          9
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) time, O(1) extra space."
+      }
+    ]
+  },
+  "merge-sorted-lists": {
+    "code": [
+      "merge(a, b):",
+      "    tail ← a dummy node before the result",
+      "    while both lists have nodes:",
+      "        take whichever front node is smaller",
+      "        tail.next ← that node",
+      "        tail ← that node",
+      "    tail.next ← whatever list is left",
+      "    return the node after the dummy"
+    ],
+    "steps": [
+      {
+        "title": "Two lists into one",
+        "body": [
+          "Two linked lists, each already in order: 1, 4, 6 in front and 2, 3, 5 behind. Combine them into one sorted list.",
+          "With arrays this needs a third array to copy into. With linked lists, no node is copied or moved in memory. Only pointers change."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Compare the fronts",
+        "body": [
+          "Both lists are sorted, so the smallest node overall is at the front of one of them. 1 is smaller than 2: it becomes the head of the result."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Splice the smaller one in",
+        "body": [
+          "Now the fronts are 4 and 2. 2 is smaller, so it comes next: point 1 at 2, and 2 on to whatever follows.",
+          "Two pointers were rewritten. The node itself is the same node it always was."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Again",
+        "body": [
+          "4 against 3: 3 is next. It goes in after 2."
+        ],
+        "lines": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Whichever is smaller",
+        "body": [
+          "4 against 5: this time the node already in line wins, and nothing needs rewiring. Then 6 against 5: 5 goes in before 6."
+        ],
+        "lines": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "title": "One list",
+        "body": [
+          "When one list runs out, the rest of the other is already in order and already linked: attach it and stop.",
+          "Six nodes, one pass, and not one of them was copied. This is the merge step of merge sort, done on a linked list."
+        ],
+        "lines": [
+          7,
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n + m) time and O(1) extra space."
       }
     ]
   },
@@ -425,6 +1930,269 @@
       }
     ]
   },
+  "stacks": {
+    "code": [
+      "push(x):",
+      "    put x on top",
+      "",
+      "pop():",
+      "    if the stack is empty: error",
+      "    take the top item off",
+      "    return it",
+      "",
+      "top():",
+      "    return the top item, leaving it there",
+      "",
+      "empty():",
+      "    return whether nothing is left"
+    ],
+    "steps": [
+      {
+        "title": "What is a stack?",
+        "body": [
+          "A stack is a pile. You can add to the top and take from the top, and that is all.",
+          "So the last item you put on is the first one you get back: LIFO, last in, first out."
+        ],
+        "lines": [],
+        "noteTitle": "Picture it",
+        "noteText": "A pile of plates. Nobody pulls one out from the middle."
+      },
+      {
+        "title": "Push",
+        "body": [
+          "push(x) puts a new item on top. Here 40 leaves the input tray and lands on the pile.",
+          "Nothing underneath has to move, so a push costs the same whether the stack holds three items or three million."
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1): one step, however tall the stack is."
+      },
+      {
+        "title": "Top",
+        "body": [
+          "top() tells you what is on top without taking it off. You will also see it called peek.",
+          "The stack is exactly as it was afterwards."
+        ],
+        "lines": [
+          9,
+          10
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1): the top is always in the same place."
+      },
+      {
+        "title": "Pop",
+        "body": [
+          "pop() removes the top item and hands it back. It is the only way to take anything out of a stack.",
+          "40 was the last block in, so it is the first one out."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Watch out",
+        "noteText": "Popping an empty stack is an error. Check empty() first."
+      },
+      {
+        "title": "Last in, first out",
+        "body": [
+          "Pop again and 30 comes out. The blocks went in as 10, 20, 30, 40 and they are leaving as 40, 30, …",
+          "A stack always gives things back in the reverse of the order they arrived."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Notice",
+        "noteText": "To reach 10 at the bottom, everything above it has to come off first."
+      },
+      {
+        "title": "Where you meet them",
+        "body": [
+          "Each time a function calls another, the computer pushes a frame onto the call stack. When the function returns, its frame is popped and the caller carries on.",
+          "Undo history and the browser’s Back button work the same way."
+        ],
+        "lines": [],
+        "noteTitle": "By the way",
+        "noteText": "“Stack overflow” is this stack running out of room, usually from recursion that never stops."
+      }
+    ]
+  },
+  "balanced-brackets": {
+    "code": [
+      "balanced(text):",
+      "    for each character c:",
+      "        if c opens a bracket: push it",
+      "        if c closes one:",
+      "            if the stack is empty: return no",
+      "            if the top does not match c: return no",
+      "            pop",
+      "    return whether the stack is empty"
+    ],
+    "steps": [
+      {
+        "title": "Does every bracket close?",
+        "body": [
+          "Is ( [ ] ) balanced? Every opener needs a closer of the same kind, and they must close in the reverse of the order they opened.",
+          "“Most recent first” is exactly what a stack does. Read the text left to right; the first character is waiting."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Openers go on the stack",
+        "body": [
+          "( opens a bracket. Nothing can be checked yet, so push it and move on. It will wait there until its closer turns up."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "The newest waits on top",
+        "body": [
+          "[ opens another. Push it. The stack now holds the brackets still open, with the most recent on top."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "A closer checks the top",
+        "body": [
+          "] closes a bracket. The one it must close is whichever opened last: the top of the stack. That is [, the same kind. Pop it."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Empty at the end",
+        "body": [
+          ") closes (, which is now on top. Pop it. The text is finished and the stack is empty: every bracket found its partner.",
+          "One pass, one stack."
+        ],
+        "lines": [
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) time. The stack is never bigger than the deepest nesting."
+      },
+      {
+        "title": "Three ways to fail",
+        "body": [
+          "Take ( ] instead. The closer ] looks at the top and finds (, the wrong kind: not balanced.",
+          "The other two failures: a closer arrives when the stack is empty, or the text ends with something still on the stack."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Where you meet it",
+        "noteText": "Compilers, code editors, and anything that reads nested text such as HTML or JSON."
+      }
+    ]
+  },
+  "queues": {
+    "code": [
+      "enqueue(x):",
+      "    put x at the rear",
+      "",
+      "dequeue():",
+      "    if the queue is empty: error",
+      "    take the front item off",
+      "    return it",
+      "",
+      "front():",
+      "    return the front item, leaving it there"
+    ],
+    "steps": [
+      {
+        "title": "What is a queue?",
+        "body": [
+          "A queue is a line. You join at the back and you leave from the front, and nobody jumps ahead.",
+          "So the first item in is the first one out: FIFO, first in, first out."
+        ],
+        "lines": [],
+        "noteTitle": "Picture it",
+        "noteText": "The line at a checkout. Whoever has waited longest is served next."
+      },
+      {
+        "title": "Enqueue",
+        "body": [
+          "enqueue(x) adds a new item at the rear. Here 40 leaves the input tray and joins the back of the line.",
+          "Nobody already waiting has to move."
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1): one step, however long the line is."
+      },
+      {
+        "title": "Front",
+        "body": [
+          "front() tells you who is next without taking them out of the line. You will also see it called peek.",
+          "The queue is exactly as it was afterwards."
+        ],
+        "lines": [
+          9,
+          10
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1): the front is always in the same place."
+      },
+      {
+        "title": "Dequeue",
+        "body": [
+          "dequeue() removes the item at the front and hands it back. 10 has waited longest, so 10 goes.",
+          "Everyone behind moves up one place, and 20 is now at the front."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Watch out",
+        "noteText": "Dequeuing from an empty queue is an error."
+      },
+      {
+        "title": "First in, first out",
+        "body": [
+          "Dequeue again and 20 comes out. They joined as 10, 20, 30, 40 and they are leaving as 10, 20, …",
+          "A queue gives things back in exactly the order they arrived. A stack gives them back in reverse."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "noteTitle": "Notice",
+        "noteText": "You add at one end and remove at the other. A stack does both at the same end."
+      },
+      {
+        "title": "Where you meet them",
+        "body": [
+          "Whenever work arrives faster than it can be done, it waits in a queue. Send three files to a printer and they come out in the order you sent them.",
+          "Requests to a web server, keys you have typed, messages between programs: all queued."
+        ],
+        "lines": [],
+        "noteTitle": "By the way",
+        "noteText": "Exploring a maze level by level, or a graph breadth-first, also runs on a queue."
+      }
+    ]
+  },
   "monotonic-stack": {
     "code": [
       "next_greater(a):",
@@ -527,105 +2295,914 @@
       }
     ]
   },
-  "binary-search": {
+  "monotonic-queue": {
     "code": [
-      "search(values, target):",
-      "    low, high = 0, length(values) - 1",
-      "    while low <= high:",
-      "        mid = floor((low + high) / 2)",
-      "        if values[mid] == target: return mid",
-      "        if values[mid] < target: low = mid + 1",
-      "        else: high = mid - 1",
-      "    return not found"
+      "window_maximums(a, k):",
+      "    for each x in a, at index i:",
+      "        while the back of the deque is smaller than x:",
+      "            pop it from the back      // it can never win now",
+      "        push x at the back",
+      "        if the front has left the window: pop it from the front",
+      "        once the window is full: the front is its maximum"
     ],
     "steps": [
       {
-        "title": "A sorted shelf",
+        "title": "The biggest in every window",
         "body": [
-          "Nine numbers, in order from smallest to largest. We want to know where 34 is.",
-          "Checking every block from the left would get there in the end. Because the shelf is sorted, we can do far better."
+          "Slide a window of three along this row and report the largest value in it each time.",
+          "Scanning each window afresh costs three looks per window. A deque that keeps only the values that could still win does it in one pass."
         ],
-        "lines": [
-          1
-        ],
-        "noteTitle": "Needs",
-        "noteText": "Binary search only works when the data is sorted."
+        "lines": []
       },
       {
-        "title": "Look in the middle",
+        "title": "Keep the candidates",
         "body": [
-          "Mark the whole shelf as the search window, from low to high, and hold 34 up against the block in the middle.",
-          "It is 28. That is less than 34."
+          "4 arrives: a candidate. 2 arrives. It is smaller than 4, but it is also newer, so it will outlast 4 in the window. It might be the maximum later. Keep both."
         ],
         "lines": [
-          2,
+          5
+        ]
+      },
+      {
+        "title": "Bigger and newer beats both",
+        "body": [
+          "5 arrives. It is bigger than 2 and bigger than 4, and it will be in the window longer than either. Neither can ever be the maximum again: throw them out.",
+          "The window is full, and the front of the deque is its maximum: 5."
+        ],
+        "lines": [
           3,
           4,
-          5,
-          6
+          5
         ],
-        "noteTitle": "So",
-        "noteText": "On a sorted shelf, everything to the left of 28 is smaller still. 34 cannot be there."
+        "noteTitle": "Why “monotonic”",
+        "noteText": "What is left in the deque always runs from biggest to smallest."
       },
       {
-        "title": "Throw away half",
+        "title": "Slide",
         "body": [
-          "28 and everything to its left is ruled out in one go. Move low to just past the middle.",
-          "The window is now four blocks wide."
-        ],
-        "lines": [
-          6
-        ],
-        "noteTitle": "Notice",
-        "noteText": "One look removed five candidates. Checking one by one, it would have removed one."
-      },
-      {
-        "title": "Middle again",
-        "body": [
-          "Do exactly the same thing on what is left. The middle of the window is now 42.",
-          "That is more than 34, so 42 and everything to its right is too big."
-        ],
-        "lines": [
-          4,
-          5,
-          7
-        ],
-        "noteTitle": "Notice",
-        "noteText": "That hop was half as long as the first. The next will be half as long again."
-      },
-      {
-        "title": "And the other side",
-        "body": [
-          "Move high to just before the middle. Low and high now point at the same block.",
-          "One candidate is left."
+          "The window moves on and 1 arrives. It beats nothing, so it queues up behind 5. The maximum is still the front: 5."
         ],
         "lines": [
           7
         ]
       },
       {
-        "title": "Found",
+        "title": "Out of the back",
         "body": [
-          "Hold it up one last time: 34 = 34. Found at index 5, after three looks.",
-          "Had it been some other number, the window would have closed with nothing in it, and we would know 34 is not on the shelf."
+          "3 arrives and knocks out 1, which is smaller and older. 5 is still inside the window, and still the maximum."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "One pass",
+        "body": [
+          "6 arrives and clears the deque. 5 would have left anyway: the window has moved past it, and values that fall out of the window are dropped from the front.",
+          "Every value entered the deque once and left it once."
+        ],
+        "lines": [
+          6,
+          7
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) in total, whatever the window size."
+      }
+    ]
+  },
+  "binary-heaps": {
+    "code": [
+      "insert(x):",
+      "    put x in the next free place",
+      "    while x is smaller than its parent:",
+      "        swap them                // sift up",
+      "",
+      "take_smallest():",
+      "    keep the root to hand back",
+      "    move the last item to the root",
+      "    while it is bigger than a child:",
+      "        swap it with its smaller child   // sift down",
+      "    return what was kept"
+    ],
+    "steps": [
+      {
+        "title": "Smallest on top",
+        "body": [
+          "A heap is a binary tree with one rule: every node is smaller than its children. So the smallest value of all is always at the root.",
+          "That is the only promise. 9 is on the left and 8 on the right; a heap is not sorted, and it is not a search tree. It is just enough order to find the minimum instantly."
+        ],
+        "lines": [],
+        "noteTitle": "Two kinds",
+        "noteText": "This is a min-heap. Turn the rule round, parents bigger than children, and it is a max-heap."
+      },
+      {
+        "title": "Really an array",
+        "body": [
+          "A heap is always filled level by level, left to right, with no gaps. Number the nodes in that order and the tree fits in a plain array: no pointers at all.",
+          "The node at index i has its children at 2i + 1 and 2i + 2, and its parent at (i − 1) ÷ 2, rounded down. Index 1 holds 5; its children are at 3 and 4: 9 and 7."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Insert at the end",
+        "body": [
+          "To add 4, put it in the next free place: the end of the array, the next gap in the bottom row.",
+          "The shape is right, but the rule is broken. 4 is smaller than its parent, 8."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Sift up",
+        "body": [
+          "Swap 4 with its parent. Now compare again, one level up: 4 is bigger than 3, so it stops there.",
+          "A new item only ever climbs its own path towards the root. The rest of the heap is never touched."
+        ],
+        "lines": [
+          3,
+          4
+        ],
+        "noteTitle": "Cost",
+        "noteText": "At most one swap per level: O(log n)."
+      },
+      {
+        "title": "Take the smallest",
+        "body": [
+          "The smallest is the root, so taking it is easy. But that leaves a hole at the top.",
+          "Fill it with the last item, 8. That keeps the shape complete, and breaks the rule again: 8 is bigger than both its children."
+        ],
+        "lines": [
+          7,
+          8
+        ]
+      },
+      {
+        "title": "Sift down",
+        "body": [
+          "Swap 8 with its smaller child, 4, so that the new parent is smaller than both. Then look again: 8 is smaller than 12, so it stops.",
+          "The next smallest value is now on top, ready to be taken."
+        ],
+        "lines": [
+          9,
+          10
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(log n) to insert or remove, O(1) to look at the smallest."
+      }
+    ]
+  },
+  "priority-queues": {
+    "code": [
+      "push(item, priority):",
+      "    insert it into the heap",
+      "",
+      "pop():",
+      "    take the smallest from the heap",
+      "    return it",
+      "",
+      "peek():",
+      "    return the root, leaving it there"
+    ],
+    "steps": [
+      {
+        "title": "Most urgent first",
+        "body": [
+          "An ordinary queue serves whoever has waited longest. A hospital does not work like that: the most urgent case is seen first, whenever it arrived.",
+          "A priority queue does the same. Every item has a priority, and the one that comes out is always the most urgent: here, the smallest number."
+        ],
+        "lines": [],
+        "noteTitle": "How it is built",
+        "noteText": "A priority queue says what it does. A heap is the usual way of doing it."
+      },
+      {
+        "title": "Push: a routine case",
+        "body": [
+          "A patient with priority 6 arrives. Less urgent than everyone already waiting, so after one comparison with its parent it stays at the bottom.",
+          "Nothing else moved."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Push: an emergency",
+        "body": [
+          "Now a priority 1 arrives, last of all. It starts at the bottom like anyone else, but it is more urgent than its parent, 5, so they swap."
+        ],
+        "lines": [
+          1,
+          2
+        ]
+      },
+      {
+        "title": "Straight to the front",
+        "body": [
+          "And it is more urgent than 3, so they swap too. Two swaps, and the last to arrive is the next to be served.",
+          "It did not push past everyone. It only compared itself with the two nodes on its own path to the root."
+        ],
+        "lines": [
+          1,
+          2
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(log n): one comparison per level, however many are waiting."
+      },
+      {
+        "title": "Pop",
+        "body": [
+          "pop() takes the root: priority 1 is served. The last item, 5, fills the gap and sifts down past 3.",
+          "The heap has put the next most urgent case on top by itself. That is 3, which arrived before nearly everyone."
+        ],
+        "lines": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "title": "Why a heap",
+        "body": [
+          "You could keep the waiting list unsorted: adding is instant, but finding the most urgent means checking everyone. Or keep it sorted: the most urgent is at the front, but every arrival has to be slotted in.",
+          "A heap is quick at both, because it keeps only as much order as the job needs."
+        ],
+        "lines": [],
+        "noteTitle": "Where you meet them",
+        "noteText": "Operating-system schedulers, event simulations, and the shortest-path search later in this course."
+      }
+    ]
+  },
+  "top-k": {
+    "code": [
+      "top_k(stream, k):",
+      "    heap ← an empty min-heap",
+      "    for each x in the stream:",
+      "        if the heap holds fewer than k: insert x",
+      "        else if x > the heap's smallest:",
+      "            take the smallest out, insert x",
+      "        // otherwise x is not in the top k: drop it",
+      "    return what the heap holds"
+    ],
+    "steps": [
+      {
+        "title": "The three biggest",
+        "body": [
+          "Numbers arrive one at a time: 5, 9, 2, 7, 1, 8… Keep track of the three biggest seen so far.",
+          "Sorting everything works, but it does far too much, and a stream may never end. The trick is to remember only three numbers, in a heap."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Fill the heap",
+        "body": [
+          "The first three go straight in. It is a min-heap, so the smallest of the three, 2, sits on top.",
+          "That seems backwards for finding the biggest. But the one on top is the one most at risk: the weakest of the current top three."
+        ],
+        "lines": [
+          2,
+          4
+        ],
+        "noteTitle": "The idea",
+        "noteText": "To stay in the top three, a newcomer only has to beat the weakest member."
+      },
+      {
+        "title": "A newcomer",
+        "body": [
+          "7 arrives. Compare it with the root, and only the root: 7 is bigger than 2.",
+          "So 7 belongs in the top three, and 2 no longer does."
         ],
         "lines": [
           5
-        ],
-        "noteTitle": "Compare",
-        "noteText": "Going one by one from the left would have taken six looks."
+        ]
       },
       {
-        "title": "Why it is fast",
+        "title": "Swap it in",
         "body": [
-          "Every look halves the window. So the number of looks depends on how many times you can halve n before one block is left: O(log n).",
-          "Double the length of the shelf and the search needs just one more look."
+          "2 is taken out and 7 inserted. The heap sorts itself out, and the new weakest member, 5, rises to the top.",
+          "The heap never grows past three items, however long the stream is."
         ],
         "lines": [
-          3
+          6
+        ]
+      },
+      {
+        "title": "Not good enough",
+        "body": [
+          "1 arrives. It is smaller than the root, 5, so it is smaller than all three of them.",
+          "One comparison and it is gone. Most of a stream is dismissed this cheaply."
         ],
-        "noteTitle": "Scale",
-        "noteText": "A million sorted items never take more than 20 looks."
+        "lines": [
+          7
+        ]
+      },
+      {
+        "title": "The answer so far",
+        "body": [
+          "8 beats 5, so 5 goes and 8 comes in. The heap now holds 9, 8 and 7: the three biggest of everything seen.",
+          "Stop the stream at any moment and the answer is ready."
+        ],
+        "lines": [
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n log k) time and only O(k) memory, where sorting needs O(n log n) and all n items."
+      }
+    ]
+  },
+  "binary-trees": {
+    "code": [
+      "node:",
+      "    value",
+      "    left       // another node, or nothing",
+      "    right      // another node, or nothing",
+      "",
+      "tree:",
+      "    root       // the one node with no parent"
+    ],
+    "steps": [
+      {
+        "title": "One node, two children",
+        "body": [
+          "A linked-list node points at one other node. Give a node two pointers, left and right, and the list becomes a tree.",
+          "A is the root: the one node nothing points at. B and C are its children, and A is their parent."
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "noteTitle": "Picture it",
+        "noteText": "A family tree drawn with the oldest ancestor at the top."
+      },
+      {
+        "title": "It keeps branching",
+        "body": [
+          "Each child can have two children of its own, and so on down.",
+          "A node with no children is a leaf. D, E, F and G are the leaves here: every way down from the root ends at one."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Depth and height",
+        "body": [
+          "A node’s depth is how many branches lie between it and the root. The root is at depth 0, its children at depth 1.",
+          "The tree’s height is the depth of its deepest leaf: here, 2. Most of what a tree costs to use depends on its height."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Trees inside trees",
+        "body": [
+          "Look only at B and everything below it. That is a tree too, with B as its root: a subtree.",
+          "Every node is the root of its own subtree. This is why so much tree code is recursive: do the job for a node, then for its left subtree, then its right."
+        ],
+        "lines": []
+      },
+      {
+        "title": "How much fits",
+        "body": [
+          "Every level can hold twice as many nodes as the one above: 1, 2, 4, 8. One more level roughly doubles the whole tree.",
+          "So a full tree of height 3 holds 15 nodes, and one of height 20 holds over two million. A lot of data is only a few steps from the root."
+        ],
+        "lines": [],
+        "noteTitle": "Remember",
+        "noteText": "n nodes can fit in a height of about log₂ n. That is where tree speed comes from."
+      },
+      {
+        "title": "Not always tidy",
+        "body": [
+          "Nothing says a binary tree must be full. “Binary” only promises at most two children.",
+          "This one has five nodes and is as tall as the fifteen-node tree was. Taken to the extreme, with one child everywhere, a tree is just a linked list."
+        ],
+        "lines": []
+      }
+    ]
+  },
+  "tree-traversals": {
+    "code": [
+      "walk(node):",
+      "    if node is nothing: return",
+      "    visit node             // here: pre-order",
+      "    walk(node.left)",
+      "    visit node             // here: in-order",
+      "    walk(node.right)",
+      "    visit node             // here: post-order",
+      "",
+      "level_order(root):",
+      "    put root in a queue",
+      "    while the queue is not empty:",
+      "        take a node from the front, visit it",
+      "        put its children at the back"
+    ],
+    "steps": [
+      {
+        "title": "Visit every node",
+        "body": [
+          "A list has one obvious order to read it in. A tree does not: at every node there are two ways to go.",
+          "A traversal is a rule for visiting every node exactly once. There are four standard ones, and they differ only in when each node gets its turn."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Pre-order",
+        "body": [
+          "Walk the tree depth first: down the left as far as possible, back up, then down the right.",
+          "Pre-order counts a node the moment the walk first reaches it, before either subtree. Parents always come before their children."
+        ],
+        "lines": [
+          3,
+          4,
+          6
+        ],
+        "noteTitle": "Good for",
+        "noteText": "Copying a tree, or writing it out: you meet each parent before you need to attach its children."
+      },
+      {
+        "title": "In-order",
+        "body": [
+          "The walk is exactly the same. Watch the cursor: it takes the same path round the tree.",
+          "In-order counts a node on the way back up from its left subtree, before going down the right: left, node, right."
+        ],
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "noteTitle": "Good for",
+        "noteText": "A binary search tree: in-order visits its values from smallest to largest."
+      },
+      {
+        "title": "Post-order",
+        "body": [
+          "Same walk a third time. Post-order counts a node only when the walk is leaving it for good, after both subtrees are done.",
+          "Children always come before their parent, and the root comes last."
+        ],
+        "lines": [
+          4,
+          6,
+          7
+        ],
+        "noteTitle": "Good for",
+        "noteText": "Deleting a tree, or adding up sizes: a node is handled once everything under it is finished."
+      },
+      {
+        "title": "Level-order",
+        "body": [
+          "The fourth order does not follow the branches at all. It reads the tree like a page: top level first, each level left to right.",
+          "It needs a queue to remember whose children are next, where the depth-first walks use the call stack."
+        ],
+        "lines": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "noteTitle": "Good for",
+        "noteText": "Finding the nearest thing to the root: it reaches closer nodes before farther ones."
+      }
+    ]
+  },
+  "binary-search-trees": {
+    "code": [
+      "search(node, x):",
+      "    if node is nothing: return not found",
+      "    if x = node.value: return node",
+      "    if x < node.value: return search(node.left, x)",
+      "    return search(node.right, x)",
+      "",
+      "insert(node, x):",
+      "    if node is nothing: return a new node holding x",
+      "    if x < node.value: node.left ← insert(node.left, x)",
+      "    else: node.right ← insert(node.right, x)",
+      "    return node"
+    ],
+    "steps": [
+      {
+        "title": "Smaller left, bigger right",
+        "body": [
+          "A binary search tree is a binary tree with one rule. At every node, everything in its left subtree is smaller and everything in its right subtree is bigger.",
+          "Check it: left of 50 are 20, 30, 40. Right of it are 60, 70, 80. The same holds at 30 and at 70."
+        ],
+        "lines": [],
+        "noteTitle": "Notice",
+        "noteText": "The rule covers whole subtrees, not just the two children."
+      },
+      {
+        "title": "Search",
+        "body": [
+          "To find 60, start at the root and compare. 60 is bigger than 50, so it can only be on the right: the entire left half is ruled out at once.",
+          "60 is smaller than 70, so go left. There it is. Three nodes looked at, out of seven."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ],
+        "noteTitle": "Cost",
+        "noteText": "One comparison per level: O(height). In a well-shaped tree that is O(log n)."
+      },
+      {
+        "title": "A miss",
+        "body": [
+          "Look for 45. Left at 50, right at 30, right at 40, and there is no node there.",
+          "That empty place is the only one 45 could have been in, so it is not in the tree. No need to look anywhere else."
+        ],
+        "lines": [
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Insert",
+        "body": [
+          "Inserting is searching, then filling the gap. The search for 45 ended at an empty place below 40: that is exactly where 45 belongs.",
+          "A new node always goes in as a leaf. Nothing else has to move."
+        ],
+        "lines": [
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "title": "In order means sorted",
+        "body": [
+          "Walk the tree in-order: left subtree, node, right subtree. Because smaller is always left, the values come out from smallest to largest.",
+          "So a binary search tree is a sorted collection that is also quick to search and to add to."
+        ],
+        "lines": []
+      },
+      {
+        "title": "It depends on the shape",
+        "body": [
+          "Now build a tree by inserting 10, 20, 30, 40 in that order. Each is bigger than everything before it, so each goes to the right of the last.",
+          "It obeys the rule, and it is useless: a linked list with extra pointers. Searching it is O(n)."
+        ],
+        "lines": [],
+        "noteTitle": "Next",
+        "noteText": "Keeping a tree short however the values arrive is what balanced trees are for."
+      }
+    ]
+  },
+  "breadth-first-search": {
+    "code": [
+      "bfs(start):",
+      "    mark start as seen, put it in a queue",
+      "    while the queue is not empty:",
+      "        node ← take the front of the queue",
+      "        for each neighbour of node:",
+      "            if it has not been seen:",
+      "                mark it as seen",
+      "                put it at the back of the queue"
+    ],
+    "steps": [
+      {
+        "title": "Nearest first",
+        "body": [
+          "Starting from A, visit every node that can be reached. A graph has no order of its own, so the search has to choose one.",
+          "Breadth-first search goes outwards in rings: everything one edge away, then everything two away, and so on. It is how a ripple spreads."
+        ],
+        "lines": []
+      },
+      {
+        "title": "The first ring",
+        "body": [
+          "A is at distance 0. Look at each of its neighbours: B and C have not been seen, so mark them and put them in a queue.",
+          "The number on a node is how many edges it is from A."
+        ],
+        "lines": [
+          2,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "title": "The queue keeps the order",
+        "body": [
+          "B is at the front, so B goes next. Its unseen neighbours, D and E, are two edges from A. They join the back of the queue, behind C.",
+          "Because it is a queue, everything at distance 1 is dealt with before anything at distance 2."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Seen means skip",
+        "body": [
+          "C’s turn. One neighbour, A, is already seen, so it is skipped. The other, F, is new.",
+          "Marking nodes as seen is what stops the search going round in circles, and what makes sure each node is handled once."
+        ],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "title": "Fewest edges",
+        "body": [
+          "D, E and F have no unseen neighbours, so the queue empties and the search is over. The edge between E and F was never needed.",
+          "Every node now carries its distance from A, and the coloured edges are the shortest routes. In a graph without weights, breadth-first search is the shortest-path algorithm."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(V + E): each node enters the queue once, and each edge is looked at twice."
+      }
+    ]
+  },
+  "depth-first-search": {
+    "code": [
+      "dfs(node):",
+      "    mark node as seen",
+      "    for each neighbour of node:",
+      "        if it has not been seen:",
+      "            dfs(neighbour)        // go deeper",
+      "    // nothing left here: go back"
+    ],
+    "steps": [
+      {
+        "title": "As far as it goes",
+        "body": [
+          "Breadth-first search spreads out evenly. Depth-first search does the opposite: pick a way and follow it as far as it goes, and only come back when there is nowhere new to go.",
+          "It is how you would explore a maze with a ball of string."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Go deep",
+        "body": [
+          "From A take the first unseen neighbour, B. Do not look at A’s other neighbour yet. From B take its first unseen neighbour, D.",
+          "The numbers are the order nodes were first reached in."
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Dead end: back up",
+        "body": [
+          "D has no unseen neighbours, so it is finished. Go back the way you came, to B, and try B’s next neighbour: E.",
+          "Going back is the string being wound in. In code it is a function returning, or a stack being popped."
+        ],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "title": "Deep again",
+        "body": [
+          "From E on to F, and from F on to C. Each time the search just takes the next step it can.",
+          "Notice C: it is right next to A, and it is the last node reached."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Unwind",
+        "body": [
+          "C’s only other neighbour is A, already seen. So back to F, to E, to B, to A, each with nothing new to offer.",
+          "Back at the start with nothing left: every node has been visited once."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(V + E), the same as breadth-first. Only the order differs."
+      },
+      {
+        "title": "A way, not the best way",
+        "body": [
+          "Depth-first search reached C through B, E and F: four edges, when C is one edge from A. It finds a route, not the shortest one.",
+          "What it is good at is questions about structure: is there any way through, is there a loop, what has to come before what. And it needs only a stack, which recursion gives for free."
+        ],
+        "lines": [],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Nearest or fewest steps: breadth-first. Everything, in some order, or anything about loops: depth-first."
+      }
+    ]
+  },
+  "connected-components": {
+    "code": [
+      "components(graph):",
+      "    count ← 0",
+      "    for each node:",
+      "        if it has no label yet:",
+      "            count ← count + 1",
+      "            spread out from it, labelling",
+      "                everything reached with count",
+      "    return count"
+    ],
+    "steps": [
+      {
+        "title": "How many pieces?",
+        "body": [
+          "A graph need not be all in one piece. This one clearly is not, but a program cannot see that at a glance: it has only a list of edges.",
+          "Each piece, in which every node can reach every other, is a connected component."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Spread from any node",
+        "body": [
+          "Pick a node that has no label, A, and search outwards from it: breadth-first or depth-first, either will do. Everything reached gets the label 1.",
+          "The search stops by itself when the piece runs out."
+        ],
+        "lines": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Find the next unlabelled one",
+        "body": [
+          "Carry on down the list of nodes. B and C are already labelled, so skip them. D is not: it starts piece 2, and the search from it finds E."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "A piece of one",
+        "body": [
+          "F has no label and no edges. It is a component all by itself: piece 3."
+        ],
+        "lines": [
+          5
+        ]
+      },
+      {
+        "title": "The paint bucket",
+        "body": [
+          "Three pieces. Every node was labelled once and every edge looked at twice.",
+          "On a grid, where a cell’s neighbours are the cells beside it, this is flood fill: the paint-bucket tool, counting islands on a map, finding the rooms in a floor plan."
+        ],
+        "lines": [
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(V + E). Union-find answers the same question when edges arrive one at a time."
+      }
+    ]
+  },
+  "cycle-detection": {
+    "code": [
+      "has_cycle(node):",
+      "    put node on the path",
+      "    for each arrow node → next:",
+      "        if next is on the path: return yes",
+      "        if next is new and has_cycle(next): return yes",
+      "    take node off the path, mark it finished",
+      "    return no"
+    ],
+    "steps": [
+      {
+        "title": "Going round in circles",
+        "body": [
+          "If job B waits for D, D waits for C, and C waits for B, none of them can ever start. A loop like that is a cycle.",
+          "A build system has to refuse it, a spreadsheet has to report a circular reference, and a topological sort has no answer. So: does this graph have one?"
+        ],
+        "lines": []
+      },
+      {
+        "title": "Remember the way you came",
+        "body": [
+          "Search depth-first from A, and keep a note of the path: the nodes between the start and where you are standing now.",
+          "A, then B, then C. All three are on the path."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "A dead end is fine",
+        "body": [
+          "From C, try E. It has no arrows out, so there is nothing more to find beyond it. Mark it finished and step back to C.",
+          "E comes off the path. A finished node can never be part of a loop through where you are now."
+        ],
+        "lines": [
+          6,
+          7
+        ]
+      },
+      {
+        "title": "An arrow back onto the path",
+        "body": [
+          "C’s other arrow goes to D, and D’s arrow goes to B. But B is on the path: it is one of the nodes that led here.",
+          "So there is a way from B to D, and now an arrow from D back to B. That is a cycle: B, C, D, and round again."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Visited is not enough",
+        "body": [
+          "The rule needs three kinds of node: new, on the path, and finished. Meeting a finished node again is harmless: two routes to the same place, like a diamond. Only an arrow to a node still on the path closes a loop.",
+          "With no arrows, just plain edges, it is simpler: any visited node other than the one you just came from means a cycle."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(V + E): one depth-first search."
+      }
+    ]
+  },
+  "topological-sort": {
+    "code": [
+      "topological_order(graph):",
+      "    count the arrows coming in to each node",
+      "    ready ← every node with none",
+      "    while ready is not empty:",
+      "        take a node from ready, add it to the order",
+      "        for each node it points at:",
+      "            one fewer arrow comes in to that node",
+      "            if none are left: add it to ready",
+      "    if any node was never taken: there is a loop"
+    ],
+    "steps": [
+      {
+        "title": "What must come first",
+        "body": [
+          "Six jobs, and some depend on others: an arrow from A to C means A has to be finished before C can start. Courses with prerequisites, steps in a build, getting dressed.",
+          "A topological order is a way to line the jobs up so that every arrow points forwards. No job comes before something it depends on."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Count what each waits for",
+        "body": [
+          "For every job, count the arrows coming in: how many things it is still waiting for.",
+          "A and B are waiting for nothing. They can be done right away."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Do one that is ready",
+        "body": [
+          "Do A. Everything A pointed at now has one thing fewer to wait for: C drops from 2 to 1.",
+          "C is still waiting for B, so it is not ready yet."
+        ],
+        "lines": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Finishing frees others",
+        "body": [
+          "Do B. Its arrows go to C and D, and both drop to zero.",
+          "Two more jobs have just become ready. Nothing was searched for: finishing B is what revealed them."
+        ],
+        "lines": [
+          7,
+          8
+        ]
+      },
+      {
+        "title": "Keep going",
+        "body": [
+          "Do C, which frees E. Do D, which leaves F waiting for one thing. Do E, and F is free.",
+          "Whenever more than one job is ready, either may go first. There is usually more than one valid order."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Every arrow points forwards",
+        "body": [
+          "F is last. The order is A, B, C, D, E, F, and every dependency is respected.",
+          "If jobs were left over with nothing ready, they would be waiting on each other in a circle: a loop, and no order exists. So this is also how dependency loops are detected."
+        ],
+        "lines": [
+          9
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(V + E): every job is taken once and every arrow is counted off once."
       }
     ]
   },
@@ -693,6 +3270,707 @@
         ],
         "noteTitle": "Cost",
         "noteText": "n items have 2ⁿ subsets. Backtracking pays off when whole branches can be ruled out early, as in the next lesson."
+      }
+    ]
+  },
+  "permutations": {
+    "code": [
+      "permute(arrangement, unused):",
+      "    if nothing is unused:",
+      "        record the arrangement",
+      "        return",
+      "    for each item in unused:",
+      "        move it onto the end of arrangement   // choose",
+      "        permute(arrangement, the rest)        // explore",
+      "        move it back                          // un-choose"
+    ],
+    "steps": [
+      {
+        "title": "Every possible order",
+        "body": [
+          "Three letters wait in the row behind. In how many different orders can they be laid out in front? Each order is a permutation.",
+          "There are 3 choices for the first place, 2 left for the second, 1 for the third: 3 × 2 × 1 = 6. The job is to produce all six without missing or repeating one."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Choose, then choose again",
+        "body": [
+          "Fill the places from the left, always taking the first unused letter. A goes first. Of what is left, B goes second. Only C remains for the third.",
+          "Nothing is unused, so this is a complete arrangement: A B C."
+        ],
+        "lines": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Undo the last choices",
+        "body": [
+          "To get a different arrangement, take the last choice back. C comes off, but it was the only option for the third place. So B comes off too.",
+          "A stays where it is. The second place still has one option that has not been tried: C."
+        ],
+        "lines": [
+          8
+        ]
+      },
+      {
+        "title": "Try the next option",
+        "body": [
+          "C goes second this time, and B is all that is left for the third. A C B.",
+          "That is everything that starts with A."
+        ],
+        "lines": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Back all the way",
+        "body": [
+          "Both options for the second place have been used, so the search backs up past it. Even A comes off.",
+          "The first place has two options it has not tried yet."
+        ],
+        "lines": [
+          8
+        ]
+      },
+      {
+        "title": "A new first letter",
+        "body": [
+          "B goes first. The rest goes exactly as before, on the letters that are left: A then C gives B A C, and backing up one gives B C A."
+        ],
+        "lines": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Choose, explore, un-choose",
+        "body": [
+          "With C first come C A B and C B A, and the search is over: six arrangements, each found once.",
+          "This is the whole shape of backtracking. Make a choice, follow it as far as it goes, then put things back exactly as they were and make the next choice."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "n! arrangements. 10 items make 3.6 million; 15 make over a trillion."
+      }
+    ]
+  },
+  "n-queens": {
+    "code": [
+      "place(row):",
+      "    if row is past the last: a solution",
+      "    for each column in this row:",
+      "        if no queen attacks that square:",
+      "            put a queen there",
+      "            place(row + 1)",
+      "            take it off again        // backtrack"
+    ],
+    "steps": [
+      {
+        "title": "Four queens, no attacks",
+        "body": [
+          "Put four queens on a 4 × 4 board so that no two share a row, a column or a diagonal.",
+          "There are 1,820 ways to put four queens on sixteen squares. Backtracking finds a good one by trying almost none of them: one queen per row, and give up on a board the moment it cannot be finished."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Place one, cross out what it attacks",
+        "body": [
+          "Put the first queen in the first square of row 1. Cross out every square below that it attacks: its column and its diagonal.",
+          "Those squares are ruled out for good, as long as this queen stays."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "The next row",
+        "body": [
+          "Row 2 has two safe squares left. Take the first, c, and cross out what the new queen attacks."
+        ],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "title": "A dead end",
+        "body": [
+          "Row 3 has no safe square at all. This board can never be finished, whatever is done in row 4.",
+          "So nothing more is tried on it. Everything that would have followed is skipped at a stroke: that is the power of backtracking."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Step back and try the next",
+        "body": [
+          "Take the last queen off and try the next square in its row, d. Now row 3 has a safe square, b. But then row 4 has none.",
+          "Both squares in row 2 have failed. The fault lies further back: with the very first queen."
+        ],
+        "lines": [
+          7
+        ]
+      },
+      {
+        "title": "A solution",
+        "body": [
+          "Move the first queen to b and go again: d in row 2, a in row 3, c in row 4. Four queens, none attacking another.",
+          "It took a handful of placements, because every dead end was dropped as soon as it showed itself."
+        ],
+        "lines": [
+          2
+        ],
+        "noteTitle": "The pattern",
+        "noteText": "Choose, check, go deeper; when stuck, undo the last choice and try the next. Sudoku, mazes and timetables are solved the same way."
+      }
+    ]
+  },
+  "interval-scheduling": {
+    "code": [
+      "most_meetings(requests):",
+      "    sort them by when they finish",
+      "    free_from ← the start of the day",
+      "    for each request, in that order:",
+      "        if it starts at or after free_from:",
+      "            take it",
+      "            free_from ← when it finishes"
+    ],
+    "steps": [
+      {
+        "title": "One room, five requests",
+        "body": [
+          "Five meetings want the same room. Each row is one request, and each block is an hour it needs. Two meetings cannot overlap.",
+          "Which ones should be accepted to fit in as many meetings as possible?"
+        ],
+        "lines": []
+      },
+      {
+        "title": "A rule that sounds right",
+        "body": [
+          "A greedy algorithm makes one simple choice after another and never takes one back. The whole question is which rule to choose by.",
+          "Try “whichever starts first”. That is D, and D holds the room for six hours. Every other request overlaps it: one meeting."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Whichever finishes first",
+        "body": [
+          "The rule that works: take the meeting that finishes earliest. It hands the room back soonest, leaving the most time for everything else.",
+          "The rows are already in that order. A finishes first, at hour 3. Take it."
+        ],
+        "lines": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Skip what overlaps",
+        "body": [
+          "Go down the list. B starts at hour 2, while A still has the room. Turn it down.",
+          "C starts at hour 3, exactly as A leaves. Take it. The room is now busy until hour 5."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "One pass to the end",
+        "body": [
+          "D started back at hour 0: turned down. E starts at hour 5, as C leaves: taken.",
+          "Three meetings, A, C and E, and each request was looked at once."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Why it cannot be beaten",
+        "body": [
+          "Take any best possible schedule and look at its first meeting. Swap it for A. A finishes no later, so nothing after it is disturbed, and the schedule is just as long.",
+          "So there is always a best schedule that starts with the greedy choice. The same argument then applies to whatever comes after A."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(n log n) to sort, then one pass."
+      }
+    ]
+  },
+  "when-greedy-fails": {
+    "code": [
+      "greedy_walk(node):",
+      "    total ← node.value",
+      "    while node has children:",
+      "        node ← the child with the bigger value",
+      "        total ← total + node.value",
+      "    return total",
+      "",
+      "best_walk(node):",
+      "    if node is nothing: return 0",
+      "    return node.value + the larger of",
+      "        best_walk(node.left) and best_walk(node.right)"
+    ],
+    "steps": [
+      {
+        "title": "Take the best on offer",
+        "body": [
+          "Every greedy algorithm has the same shape: at each step take whatever looks best right now, and never go back on it. That is what makes them fast, and simple to write.",
+          "Here is a test for the idea. Walk from the top node to the bottom, adding up the numbers you pass. The biggest total wins."
+        ],
+        "lines": []
+      },
+      {
+        "title": "The bigger number",
+        "body": [
+          "Below the top are 7 and 3. Greedy does not hesitate: 7 is bigger. The total is 12.",
+          "The whole right-hand side of the tree has just been given up, without a look at what is in it."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Stuck with what is left",
+        "body": [
+          "Under 7 the choice is between 1 and 2. Greedy takes 2 and finishes with 14.",
+          "Every single choice was the best one available at the time."
+        ],
+        "lines": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "title": "What it never saw",
+        "body": [
+          "Go right at the top instead. 3 looks like the worse choice, but it leads to 9: a total of 17.",
+          "Greedy missed it because the 9 was hidden behind a small number. One good-looking choice at the start closed off the best answer for good."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Looking at everything",
+        "body": [
+          "To be sure of the best, every path has to be accounted for. Work upwards: the best total from each node is its own number plus the better of its two children’s totals.",
+          "From 7 the best is 9. From 3 it is 12. So from the top it is 5 + 12 = 17. That is dynamic programming, and it looks at every node once."
+        ],
+        "lines": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "title": "When greedy is right",
+        "body": [
+          "Greedy is only safe when you can argue that the best-looking choice is always part of some best answer. Earliest finish in interval scheduling passes that test. So do Huffman’s two rarest, and Kruskal’s cheapest edge.",
+          "Giving change with the largest coin first works for 1, 5, 10, 25 and fails for 1, 3, 4. Before trusting a greedy rule, hunt for a small case that breaks it."
+        ],
+        "lines": [],
+        "noteTitle": "If one turns up",
+        "noteText": "Fall back on dynamic programming or backtracking: slower, but they consider every option."
+      }
+    ]
+  },
+  "memoization": {
+    "code": [
+      "fib(n):",
+      "    if n < 2: return n",
+      "    if memo has n: return memo[n]      // seen it before",
+      "    answer ← fib(n − 1) + fib(n − 2)",
+      "    memo[n] ← answer                   // write it down",
+      "    return answer"
+    ],
+    "steps": [
+      {
+        "title": "A recursion that branches",
+        "body": [
+          "Each Fibonacci number is the sum of the two before it: fib(n) = fib(n − 1) + fib(n − 2). Written as a recursive function, every call makes two more.",
+          "Here is every call made to work out fib(4). Each node is one call, labelled with its n. Nine calls, for a very small number."
+        ],
+        "lines": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "title": "The same work, twice",
+        "body": [
+          "Look at the two calls for fib(2). They are the same question, and each works out the same answer from scratch, with its own calls below it.",
+          "It gets worse quickly. fib(5) repeats the whole of fib(3) twice. fib(40) makes over 300 million calls, nearly all of them repeats."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "About 1.6 times as many calls for each step up in n: exponential."
+      },
+      {
+        "title": "Write the answers down",
+        "body": [
+          "The fix is almost embarrassingly simple. The first time a call finishes, save its answer in a table, the memo, under its n.",
+          "Follow the left side down and back up: fib(2) is 1, then fib(3) is 2. Both are now written down."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Look it up instead",
+        "body": [
+          "Now the right side asks for fib(2) again. Before doing any work, check the memo: the answer is already there.",
+          "That call returns at once, and the calls it would have made never happen. A whole subtree is gone."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "Each question once",
+        "body": [
+          "fib(4) is 2 + 1 = 3, from seven calls instead of nine. The saving grows fast: with a memo, fib(40) takes 79 calls, not 300 million.",
+          "This is dynamic programming, top-down: ordinary recursion, plus a table so that no subproblem is solved twice."
+        ],
+        "lines": [
+          4,
+          5,
+          6
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n): there are only n + 1 different questions, and each is answered once."
+      },
+      {
+        "title": "When it works",
+        "body": [
+          "Memoization pays off when two things are true. The problem breaks into smaller problems of the same kind. And those smaller problems overlap: the same ones come up again and again.",
+          "Fibonacci has both. Merge sort has only the first: its halves never repeat, so there is nothing to remember."
+        ],
+        "lines": [],
+        "noteTitle": "Rule of thumb",
+        "noteText": "A recursion that keeps asking the same questions wants a memo."
+      }
+    ]
+  },
+  "tabulation": {
+    "code": [
+      "fib(n):",
+      "    table[0] ← 0",
+      "    table[1] ← 1",
+      "    for i from 2 to n:",
+      "        table[i] ← table[i − 1] + table[i − 2]",
+      "    return table[n]"
+    ],
+    "steps": [
+      {
+        "title": "Start from the bottom",
+        "body": [
+          "Memoization starts with the big question and works down, saving answers as it goes. Tabulation turns that round: answer the smallest questions first, and build up.",
+          "There is no recursion. There is just a table, with one cell for each subproblem, filled in an order that makes sure everything a cell needs is already there."
+        ],
+        "lines": []
+      },
+      {
+        "title": "The base cases",
+        "body": [
+          "Two answers need no working out: fib(0) is 0 and fib(1) is 1. Write them in.",
+          "These are the same base cases the recursion had. Here they are simply where the table starts."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Each from the two before",
+        "body": [
+          "fib(2) is fib(1) + fib(0). Both are already in the table, so it is one addition: 1.",
+          "Nothing was called and nothing was looked for. The two cells to its left were simply read."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Left to right",
+        "body": [
+          "Carry on along the row. Each new cell reads its two neighbours on the left and adds them: 2, then 3, then 5.",
+          "The order matters. Going left to right means a cell is never read before it has been written."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "The answer is the last cell",
+        "body": [
+          "Two more and the table is full: fib(7) is 13.",
+          "Eight cells, six additions. The recursive version, with nothing saved, makes 41 calls to get the same number."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) time: one pass along the table, constant work per cell."
+      },
+      {
+        "title": "Keep only what you need",
+        "body": [
+          "Look at what each cell actually read: only the two before it. Everything further left is never used again.",
+          "So the whole table can be replaced by two variables. Seeing which cells are still needed is something a table makes easy, and recursion hides."
+        ],
+        "lines": [],
+        "noteTitle": "Memo or table?",
+        "noteText": "Same idea, same speed. The table avoids deep recursion; the memo only solves the subproblems it meets."
+      }
+    ]
+  },
+  "grid-paths": {
+    "code": [
+      "count_paths(rows, cols):",
+      "    ways[0][any c] ← 1,  ways[any r][0] ← 1",
+      "    for r from 1 to rows − 1:",
+      "        for c from 1 to cols − 1:",
+      "            ways[r][c] ← ways[r − 1][c] + ways[r][c − 1]",
+      "    return ways[last r][last c]"
+    ],
+    "steps": [
+      {
+        "title": "Only right, only down",
+        "body": [
+          "A robot stands on the back-left square of a 3 × 4 grid. It can step one square right or one square forward, never back. How many different routes take it to the opposite corner?",
+          "Start with what is certain: there is exactly one way to be where it already is."
+        ],
+        "lines": []
+      },
+      {
+        "title": "The edges are easy",
+        "body": [
+          "Along the back row the robot can only have kept going right. Along the left column it can only have kept coming forward.",
+          "One route to each of those squares."
+        ],
+        "lines": [
+          2
+        ]
+      },
+      {
+        "title": "Arrive from behind or from the left",
+        "body": [
+          "Any other square can be entered in only two ways: from the square behind it, or from the square to its left.",
+          "So the routes to it are the routes to those two, added together. For this square, 1 + 1 = 2."
+        ],
+        "lines": [
+          5
+        ]
+      },
+      {
+        "title": "Fill the row",
+        "body": [
+          "Carry on along the row. Each square adds the one behind it and the one to its left, both already filled in.",
+          "2 + 1 = 3, then 3 + 1 = 4."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "The far corner",
+        "body": [
+          "The front row goes the same way: 3, then 6, then the corner: 4 from behind plus 6 from the left.",
+          "Ten routes."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "One table, many questions",
+        "body": [
+          "Each square was filled once, from two neighbours. The same table handles the usual twists.",
+          "A blocked square simply gets 0. If squares have costs and you want the cheapest route, take the smaller of the two neighbours instead of adding them."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(rows × columns) time. Only the previous row is ever read, so one row of memory is enough."
+      }
+    ]
+  },
+  "knapsack": {
+    "code": [
+      "knapsack(items, capacity):",
+      "    best[0][any c] ← 0",
+      "    for each item i, of weight w and value v:",
+      "        for c from 0 to capacity:",
+      "            leave ← best[i − 1][c]",
+      "            if w ≤ c: take ← v + best[i − 1][c − w]",
+      "            best[i][c] ← the larger of leave and take",
+      "    return best[last item][capacity]"
+    ],
+    "steps": [
+      {
+        "title": "What to pack",
+        "body": [
+          "A bag holds 5 kg. There are three items, each with a weight and a value, and each can be taken once or left behind. Which choice is worth the most?",
+          "Trying every combination doubles with each item. Instead, ask a smaller question many times: the best from the first few items, in a bag of a given size. The table has a cell for each. With no items, the answer is 0 for every size."
+        ],
+        "lines": [
+          2
+        ]
+      },
+      {
+        "title": "One item",
+        "body": [
+          "Now allow item A: 2 kg, worth 3. In a bag of 0 or 1 kg it does not fit, so the best is still 0.",
+          "From 2 kg upwards it fits, and taking it is better than nothing: 3 all the way along."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Take it or leave it",
+        "body": [
+          "Add item B (3 kg, worth 4), and look at the 5 kg bag. Two choices. Leave B: the answer is the cell above, 3. Take B: that is 4, plus the best that fits in the 2 kg left over, which the row above already knows: 3.",
+          "4 + 3 = 7 beats 3. Every cell in the table is filled by this same comparison."
+        ],
+        "lines": [
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "The last row",
+        "body": [
+          "Item C is 4 kg, worth 5. In the 5 kg bag, taking it leaves 1 kg, and the best for 1 kg is 0: so 5 in total. Leaving it keeps the 7 above.",
+          "7 wins. The bottom-right cell is the answer to the whole problem."
+        ],
+        "lines": [
+          8
+        ],
+        "noteTitle": "Notice",
+        "noteText": "Each row only ever reads the row above it."
+      },
+      {
+        "title": "Which items, though?",
+        "body": [
+          "The table gives the value. To find the items, walk back from the answer. If a cell equals the one above it, that item was left. If not, it was taken: move up a row and left by its weight.",
+          "7 equals the 7 above: C was left. That 7 differs from the 3 above it: B was taken, leaving 2 kg. And 3 differs from 0: A was taken."
+        ],
+        "lines": []
+      },
+      {
+        "title": "What it cost",
+        "body": [
+          "Three items and six bag sizes: 24 cells, each one comparison. With 100 items and a 1,000 kg bag it is 100,000 cells, where trying every combination would never finish.",
+          "This shape, a table over “how much of the input” and “how much room”, turns up in budgeting, cutting stock, and scheduling."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(items × capacity) in time and space; one row of space if only the value is wanted."
+      }
+    ]
+  },
+  "coin-change": {
+    "code": [
+      "fewest_coins(coins, amount):",
+      "    fewest[0] ← 0",
+      "    for a from 1 to amount:",
+      "        fewest[a] ← 1 + the smallest of fewest[a − c],",
+      "            over every coin c that is not bigger than a",
+      "    return fewest[amount]"
+    ],
+    "steps": [
+      {
+        "title": "When greedy goes wrong",
+        "body": [
+          "With coins worth 1, 3 and 4, what is the fewest needed to make 6? The obvious method, biggest coin first, gives 4 + 1 + 1: three coins. But 3 + 3 does it in two.",
+          "Being greedy does not always work. Dynamic programming does: work out the answer for every smaller amount first. Making 0 takes no coins."
+        ],
+        "lines": [
+          2
+        ]
+      },
+      {
+        "title": "Build up from below",
+        "body": [
+          "For 1 and 2, only the 1-coin fits. So the answer is one coin plus the answer for one less."
+        ],
+        "lines": [
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Try every last coin",
+        "body": [
+          "For 3 there is a choice. If the last coin is a 1, the rest is 2, which needs two coins: three in all. If the last coin is a 3, the rest is 0: one coin.",
+          "Whatever the best way is, it ends with some coin. Try each, and keep the best."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Each cell reads back",
+        "body": [
+          "4 is a single coin. 5 looks back by 1, by 3 and by 4, at the cells for 4, 2 and 1, and takes the smallest: 4 and then 1.",
+          "Every cell is filled the same way, from cells already known."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "The case greedy missed",
+        "body": [
+          "6 looks back at 5, 3 and 2, which need 2, 1 and 2 coins. The best is through 3: one more coin makes two. That is 3 + 3.",
+          "Nothing was assumed about which coin is best. Every option was simply checked."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Any amount",
+        "body": [
+          "7 is two coins as well, 3 + 4. The table can go on as far as is needed.",
+          "A greedy choice is quick and sometimes wrong. A table of subproblems is a little slower and always right."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(amount × number of coins)."
       }
     ]
   }

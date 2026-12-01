@@ -1,0 +1,7 @@
+{
+  "title": "Combination Sum",
+  "order": 3,
+  "task": "Find groups that reach a target sum. A candidate may be used more than once.",
+  "picture": "Fill a basket toward 7 using numbers such as 2 and 3. You can take another 2. If a choice overshoots, put it back. Taking numbers in a fixed order avoids counting the same basket twice.",
+  "url": "https://leetcode.com/problems/combination-sum/"
+}

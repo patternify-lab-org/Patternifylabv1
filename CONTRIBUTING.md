@@ -4,7 +4,15 @@ Visual DSA accepts focused contributions to explanations, examples, and learning
 problem should teach an idea clearly and independently; popularity or difficulty alone is not a
 reason to include it.
 
-## Add a problem
+## Roadmap practice contributions
+
+To add a question to the four-stage roadmap, fork the repository and add one JSON file under
+`content/roadmap/<topic-id>/`. Copy a neighboring question and give it a descriptive filename.
+Set the title, display order, LeetCode URL, an original short task, and a concrete visual hint.
+An optional `solution` string opens a separate solution panel. The lesson and practice index
+discover files automatically. Open a pull request against main for maintainer review.
+Use the workflow below for the separate guided walkthrough format.
+## Add a guided problem
 
 1. Choose an existing pattern folder under content/patterns/.
 2. Create a folder under content/problems/ using a lowercase, hyphen-separated ID.

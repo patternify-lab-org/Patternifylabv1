@@ -1,0 +1,7 @@
+{
+  "title": "Valid Palindrome",
+  "order": 1,
+  "task": "Ignoring punctuation, spaces, and letter case, check whether the text reads the same both ways.",
+  "picture": "Place a finger at each end of Race car. The two r’s match, so move inward to compare the two a’s.",
+  "url": "https://leetcode.com/problems/valid-palindrome/"
+}

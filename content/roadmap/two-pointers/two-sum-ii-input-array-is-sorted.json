@@ -1,0 +1,7 @@
+{
+  "title": "Two Sum II - Input Array Is Sorted",
+  "order": 2,
+  "task": "Find two numbers in a sorted row that add up to the target.",
+  "picture": "Point at the smallest and largest numbers. If their sum is too small, slide the left finger right to try a larger number.",
+  "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+}

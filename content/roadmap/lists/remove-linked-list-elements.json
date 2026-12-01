@@ -1,0 +1,7 @@
+{
+  "title": "Remove Linked List Elements",
+  "order": 3,
+  "task": "Remove all nodes that contain a target value.",
+  "picture": "Use a spare head bead so you can bypass even the first matching bead.",
+  "url": "https://leetcode.com/problems/remove-linked-list-elements/"
+}

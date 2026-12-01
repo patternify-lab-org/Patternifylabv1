@@ -1,0 +1,7 @@
+{
+  "title": "Find the Index of the First Occurrence in a String",
+  "order": 1,
+  "task": "Find the first position where the whole needle matches the text.",
+  "picture": "Slide a transparent strip of letters across the word until every letter lines up.",
+  "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Minimum Number of Arrows to Burst Balloons",
+  "order": 3,
+  "task": "Burst all balloon intervals with as few arrows as possible.",
+  "picture": "Shoot through the earliest right edge and cross out every balloon it pierces.",
+  "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+}

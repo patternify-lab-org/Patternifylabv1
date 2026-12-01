@@ -22,19 +22,17 @@ export default function AboutPage() {
         <article className="contentCard">
           <h2>Contribute learning content</h2>
           <p>
-            Ordinary problem contributions belong in content files, not application components.
-            Each problem has its own folder, metadata file, and original explanation. The content
-            checks catch schema errors, duplicate IDs, broken pattern references, and missing files.
+            Each roadmap question lives in its own file. Add a question through a pull request and a maintainer can review it before publication.
           </p>
           <ol className="stepsList">
-            <li><span>1</span><span>Choose an existing pattern and copy the problem template.</span></li>
-            <li><span>2</span><span>Write a concise, original explanation and add checked examples.</span></li>
-            <li><span>3</span><span>Point to a registered visualizer and add walkthrough steps for guided content.</span></li>
+            <li><span>1</span><span>Choose a topic under content/roadmap and copy a neighboring question.</span></li>
+            <li><span>2</span><span>Write a short explanation and a visual example in your own words.</span></li>
+            <li><span>3</span><span>Include the LeetCode link and an optional solution.</span></li>
             <li><span>4</span><span>Run the content checks and submit a pull request for review.</span></li>
           </ol>
           <div className="buttonRow">
-            <Link className="button buttonPrimary" href="/patterns">
-              Browse sample content <span aria-hidden="true">→</span>
+            <Link className="button buttonPrimary" href="/practice">
+              Browse practice questions <span aria-hidden="true">→</span>
             </Link>
           </div>
         </article>

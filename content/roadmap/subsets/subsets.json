@@ -1,0 +1,7 @@
+{
+  "title": "Subsets",
+  "order": 1,
+  "task": "List every group you can make from distinct items, including the empty group.",
+  "picture": "Walk past three objects with a basket. At each object, the path forks into take it or leave it. Each complete path gives one basket.",
+  "url": "https://leetcode.com/problems/subsets/"
+}

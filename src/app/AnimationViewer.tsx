@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import lessonCards from "./lesson-cards.json";
 
@@ -24,6 +24,14 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
   const viewport = useRef<HTMLDivElement>(null);
   const [playerDocument, setPlayerDocument] = useState<Document | null>(null);
   const [scale, setScale] = useState(1);
+
+  // A locally served player can finish loading before React hydrates the page.
+  const connectPlayer = useCallback((frame: HTMLIFrameElement | null) => {
+    const doc = frame?.contentDocument;
+    if (doc?.body && doc.location.pathname === "/atlas-lessons/player.html") {
+      setPlayerDocument(doc);
+    }
+  }, []);
 
   useEffect(() => {
     const element = viewport.current;
@@ -76,7 +84,8 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
             <iframe
               title={title + " animation, step " + step}
               src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
-              onLoad={(event) => setPlayerDocument(event.currentTarget.contentDocument)}
+              ref={connectPlayer}
+              onLoad={(event) => connectPlayer(event.currentTarget)}
               tabIndex={-1}
               scrolling="no"
               style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
@@ -87,7 +96,7 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
               const number = index + 1;
               return (
                 <button key={number} type="button" aria-label={`Step ${number}, ${item.title}`}
-                  aria-pressed={step === number} onClick={() => setStep(number)}>
+                  disabled={!playerDocument} aria-pressed={step === number} onClick={() => setStep(number)}>
                   {number}
                 </button>
               );
@@ -106,6 +115,3 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
     </section>
   );
 }
-
-
-

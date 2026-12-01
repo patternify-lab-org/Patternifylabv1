@@ -5,12 +5,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const navigation = [
-  { href: "/", label: "Home" },
-  { href: "/library", label: "DSA Visual Library" },
-  { href: "/patterns", label: "Problem-Solving Patterns" },
-  { href: "/practice", label: "Problem Practice" },
+  { href: "/", label: "Learn" },
+
+
+  { href: "/practice", label: "Practice" },
   { href: "/progress", label: "My Progress" },
-  { href: "/about", label: "About / Contribute" }
+  { href: "/about", label: "Contribute" }
 ];
 
 export function SiteHeader() {

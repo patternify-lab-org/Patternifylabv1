@@ -1,0 +1,7 @@
+{
+  "title": "Course Schedule",
+  "order": 1,
+  "task": "Decide whether all courses can be taken given their prerequisites.",
+  "picture": "Remove courses with no outstanding prerequisites and cross out their outgoing arrows.",
+  "url": "https://leetcode.com/problems/course-schedule/"
+}

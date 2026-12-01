@@ -1,0 +1,7 @@
+{
+  "title": "Next Greater Element I",
+  "order": 1,
+  "task": "For each requested number, find the first larger number to its right in the reference list.",
+  "picture": "Picture a pile of unanswered cards. In [2, 1, 3], the 1 waits on top of the 2. When 3 arrives, both cards finally have an answer.",
+  "url": "https://leetcode.com/problems/next-greater-element-i/"
+}

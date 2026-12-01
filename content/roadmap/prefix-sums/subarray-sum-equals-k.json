@@ -1,0 +1,7 @@
+{
+  "title": "Subarray Sum Equals K",
+  "order": 3,
+  "task": "Count all unbroken stretches whose numbers add up to k.",
+  "picture": "Leave a running-total label at each boundary, starting with 0. If you reach 12 and need a stretch worth 5, every earlier label of 7 marks a possible start.",
+  "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+}

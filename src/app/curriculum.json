@@ -1,0 +1,204 @@
+[
+  {
+    "id": "foundations",
+    "title": "Foundations",
+    "description": "Learn how data is stored, compared and moved.",
+    "topics": [
+      {
+        "id": "arrays",
+        "title": "Arrays & complexity",
+        "scenes": [
+          "arrays",
+          "big-o",
+          "dynamic-arrays"
+        ]
+      },
+      {
+        "id": "strings",
+        "title": "Strings & matching",
+        "scenes": [
+          "pattern-matching",
+          "kmp"
+        ]
+      },
+      {
+        "id": "hashing",
+        "title": "Hash maps & sets",
+        "scenes": [
+          "hash-tables",
+          "sets-and-maps",
+          "collision-handling"
+        ]
+      },
+      {
+        "id": "sorting",
+        "title": "Sorting",
+        "scenes": [
+          "simple-sorts",
+          "merge-sort",
+          "quick-sort"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "title": "Core interview patterns",
+    "description": "Recognize the move that makes a scan or search cheaper.",
+    "topics": [
+      {
+        "id": "two-pointers",
+        "title": "Two pointers",
+        "scenes": [
+          "two-pointers"
+        ]
+      },
+      {
+        "id": "sliding-window",
+        "title": "Sliding window",
+        "scenes": [
+          "sliding-window"
+        ]
+      },
+      {
+        "id": "prefix-sums",
+        "title": "Prefix sums",
+        "scenes": [
+          "prefix-sums"
+        ]
+      },
+      {
+        "id": "binary-search",
+        "title": "Binary search",
+        "scenes": [
+          "binary-search",
+          "binary-search-on-answer"
+        ]
+      },
+      {
+        "id": "merge-intervals",
+        "title": "Merge intervals",
+        "scenes": [
+          "merge-intervals"
+        ]
+      },
+      {
+        "id": "maximum-subarray",
+        "title": "Maximum subarray",
+        "scenes": [
+          "maximum-subarray"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "structures",
+    "title": "Data structure patterns",
+    "description": "Choose a structure by the operations a problem needs.",
+    "topics": [
+      {
+        "id": "lists",
+        "title": "Linked lists",
+        "scenes": [
+          "linked-lists",
+          "reversing-a-list",
+          "merge-sorted-lists"
+        ]
+      },
+      {
+        "id": "fast-slow-pointers",
+        "title": "Fast & slow pointers",
+        "scenes": [
+          "fast-slow"
+        ]
+      },
+      {
+        "id": "stacks",
+        "title": "Stacks & queues",
+        "scenes": [
+          "stacks",
+          "balanced-brackets",
+          "queues"
+        ]
+      },
+      {
+        "id": "monotonic-stack",
+        "title": "Monotonic structures",
+        "scenes": [
+          "monotonic-stack",
+          "monotonic-queue"
+        ]
+      },
+      {
+        "id": "heaps",
+        "title": "Heaps & top K",
+        "scenes": [
+          "binary-heaps",
+          "priority-queues",
+          "top-k"
+        ]
+      },
+      {
+        "id": "trees",
+        "title": "Tree traversal",
+        "scenes": [
+          "binary-trees",
+          "tree-traversals",
+          "binary-search-trees"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prep",
+    "title": "Broader interview prep",
+    "description": "Combine familiar techniques across graphs, choices and subproblems.",
+    "topics": [
+      {
+        "id": "graphs",
+        "title": "Graph traversal",
+        "scenes": [
+          "breadth-first-search",
+          "depth-first-search",
+          "connected-components"
+        ]
+      },
+      {
+        "id": "dependencies",
+        "title": "Graph dependencies",
+        "scenes": [
+          "cycle-detection",
+          "topological-sort"
+        ]
+      },
+      {
+        "id": "subsets",
+        "title": "Backtracking",
+        "scenes": [
+          "subsets",
+          "permutations",
+          "n-queens"
+        ]
+      },
+      {
+        "id": "greedy",
+        "title": "Greedy choices",
+        "scenes": [
+          "interval-scheduling",
+          "when-greedy-fails"
+        ]
+      },
+      {
+        "id": "dp",
+        "title": "Dynamic programming",
+        "scenes": [
+          "memoization",
+          "tabulation",
+          "grid-paths",
+          "knapsack",
+          "coin-change"
+        ]
+      }
+    ]
+  }
+]

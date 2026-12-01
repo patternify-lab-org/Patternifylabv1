@@ -1,0 +1,7 @@
+{
+  "title": "Minimum Recolors to Get K Consecutive Black Blocks",
+  "order": 2,
+  "task": "Choose k neighboring blocks that need the fewest changes to become all black.",
+  "picture": "Move a stencil with three holes over B W B B. The white blocks showing through the holes are the ones you would paint.",
+  "url": "https://leetcode.com/problems/minimum-recolors-to-get-k-consecutive-black-blocks/"
+}

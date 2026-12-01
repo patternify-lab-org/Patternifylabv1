@@ -7,10 +7,15 @@ The learning journey is:
 
 **Understand → Visualise → Recognise → Practise → Solve independently.**
 
-The Phase 1 foundation now supports the first Phase 2 learning experience: a guided, interactive
-lesson for LeetCode 2379 that introduces fixed-size Sliding Window reasoning from the problem
-story through independent practice. The broader curriculum and other visualizer variants remain
-future work.
+The roadmap opens in Foundations and continues through Core interview patterns, Data structure
+patterns, and Broader interview prep. Each topic pairs step-controlled animations with a practice
+set. Students can switch stages freely and record completion in their browser.
+
+The curriculum takes its topic sequence from [Striver’s A2Z sheet](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet)
+and its pattern focus from [Striver’s interview patterns](https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns).
+The selection and practice notes are curated for this app. The source animations are from
+[Algo Lab by Dilum Sanjaya](https://byte-sized-algorithms.vercel.app/). The pinned player assets
+are served from public/assets; the host handles layout, color filters and step controls.
 
 ## Requirements
 
@@ -57,7 +62,7 @@ content validation, tests, lint, and TypeScript checks.
 
 ## Add learning content
 
-Create a folder under content/problems/, copy
+For roadmap practice add a question file under content/roadmap/<topic-id>/. For a guided walkthrough, create a folder under content/problems/, copy
 [docs/templates/problem.template.json](docs/templates/problem.template.json), and add an original
 Markdown explanation. Link the problem ID from the appropriate pattern metadata file. An ordinary
 problem contribution does not require application component changes. A guided problem can use
