@@ -2,13 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const steps = [1, 2, 3, 4, 5, 6];
+import lessonCards from "./lesson-cards.json";
+
+type LessonStep = {
+  title: string;
+  body: string[];
+  lines: number[];
+  noteTitle?: string;
+  noteText?: string;
+};
+
+const cards: Record<string, { steps: LessonStep[]; code: string[] }> = lessonCards;
 // Coordinates of the diagram inside the source lesson's fixed desktop layout.
 const stage = { left: 306, top: 164, width: 510, height: 540 };
 
 export default function AnimationViewer({ lesson, title }: { lesson: string; title: string }) {
   const [step, setStep] = useState(1);
+  const sourceLesson = lesson === "fast-slow-pointers" ? "fast-slow" : lesson;
+  const content = cards[sourceLesson];
+  const current = content.steps[step - 1];
   const viewport = useRef<HTMLDivElement>(null);
+  const [playerDocument, setPlayerDocument] = useState<Document | null>(null);
   const [scale, setScale] = useState(1);
 
   useEffect(() => {
@@ -21,25 +35,75 @@ export default function AnimationViewer({ lesson, title }: { lesson: string; tit
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!playerDocument) return;
+
+    // The source player rebuilds its scene on hash changes. Its step buttons
+    // update the existing scene and preserve the animation between states.
+    const selectStep = () => {
+      const button = playerDocument.querySelector<HTMLButtonElement>(
+        `button[data-step="${step - 1}"]`
+      );
+      if (!button) return false;
+
+      const targetHash = `#/${sourceLesson}/${step}`;
+      if (playerDocument.location.hash !== targetHash) button.click();
+      return true;
+    };
+
+    if (selectStep()) return;
+    const observer = new MutationObserver(() => {
+      if (selectStep()) observer.disconnect();
+    });
+    observer.observe(playerDocument.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [playerDocument, sourceLesson, step]);
+
   return (
     <section className="animationViewer" aria-label={title + " animation"}>
       <div className="animationViewport" ref={viewport}>
         <iframe
           title={title + " animation, step " + step}
-          src={`https://byte-sized-algorithms.vercel.app/#/${lesson}/${step}`}
+          src={`/atlas-lessons/player.html#/${sourceLesson}/1`}
+          onLoad={(event) => setPlayerDocument(event.currentTarget.contentDocument)}
           tabIndex={-1}
           scrolling="no"
           style={{ transform: `scale(${scale}) translate(-${stage.left}px, -${stage.top}px)` }}
         />
       </div>
       <div className="animationSteps" role="group" aria-label="Animation steps">
-        {steps.map(number => (
-          <button key={number} type="button" aria-label={"Step " + number}
-            aria-pressed={step === number} onClick={() => setStep(number)}>
-            {number}
-          </button>
-        ))}
+        {content.steps.map((item, index) => {
+          const number = index + 1;
+          return (
+            <button key={number} type="button" aria-label={`Step ${number}, ${item.title}`}
+              aria-pressed={step === number} onClick={() => setStep(number)}>
+              {number}
+            </button>
+          );
+        })}
+      </div>
+      <div className="lessonCards">
+        <section className="lessonDetail" aria-labelledby="step-heading">
+          <h2 id="step-heading">Step explanation</h2>
+          <div className="lessonNarration" aria-live="polite">
+            <span>Step {step} of {content.steps.length}</span>
+            <h3>{current.title}</h3>
+            {current.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {current.noteText && <p className="lessonNote"><strong>{current.noteTitle}</strong> {current.noteText}</p>}
+          </div>
+        </section>
+        <section className="lessonDetail" aria-labelledby="code-heading">
+          <h2 id="code-heading">Pseudocode</h2>
+          <pre tabIndex={0}><code>{content.code.map((line, index) => (
+            <span className={current.lines.includes(index + 1) ? "activeCodeLine" : undefined} key={index}>
+              {line || "\u00A0"}
+            </span>
+          ))}</code></pre>
+        </section>
       </div>
     </section>
   );
 }
+
+
+

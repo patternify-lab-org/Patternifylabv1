@@ -1,0 +1,699 @@
+{
+  "two-pointers": {
+    "code": [
+      "find_pair(a, target):",
+      "    left ← 0, right ← last index",
+      "    while left < right:",
+      "        sum ← a[left] + a[right]",
+      "        if sum = target: return left, right",
+      "        if sum < target: left ← left + 1",
+      "        else: right ← right − 1",
+      "    return not found"
+    ],
+    "steps": [
+      {
+        "title": "A sorted row",
+        "body": [
+          "Seven numbers, in order. Which two of them add up to 14?",
+          "You could try every pair, but there are 21 of them. Because the row is sorted, two markers can do it in a handful of looks."
+        ],
+        "lines": [],
+        "noteTitle": "Needs",
+        "noteText": "Like binary search, this only works on sorted data."
+      },
+      {
+        "title": "Start at both ends",
+        "body": [
+          "Put left on the smallest value and right on the largest, and add them.",
+          "1 + 15 = 16. That is more than 14."
+        ],
+        "lines": [
+          2,
+          4
+        ],
+        "noteTitle": "So",
+        "noteText": "15 is too big to pair with anything: even with the smallest value it overshoots."
+      },
+      {
+        "title": "Too big: step right in",
+        "body": [
+          "So 15 is out for good. Move right one place in, and add again.",
+          "1 + 12 = 13. Now it is less than 14."
+        ],
+        "lines": [
+          7
+        ],
+        "noteTitle": "So",
+        "noteText": "1 is too small to pair with anything that is left."
+      },
+      {
+        "title": "Too small: step left in",
+        "body": [
+          "1 is out. Move left one place in.",
+          "4 + 12 = 16. Too big again, so it is right’s turn to move."
+        ],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "title": "Found",
+        "body": [
+          "12 is out, and right steps in to 10.",
+          "4 + 10 = 14. That is the pair, at indexes 1 and 4.",
+          "Had the two markers met without a match, there would be no such pair."
+        ],
+        "lines": [
+          5
+        ]
+      },
+      {
+        "title": "Why it is fast",
+        "body": [
+          "Every look ruled one value out for good, and a marker never moves back.",
+          "So there can be at most n looks before the markers meet: O(n), against O(n²) for trying every pair."
+        ],
+        "lines": [],
+        "noteTitle": "Elsewhere",
+        "noteText": "The same two-ended squeeze reverses a list in place and checks for a palindrome."
+      }
+    ]
+  },
+  "sliding-window": {
+    "code": [
+      "best_run(a, k):",
+      "    sum ← total of the first k items",
+      "    best ← sum",
+      "    for each step to the right:",
+      "        sum ← sum − the item leaving",
+      "        sum ← sum + the item entering",
+      "        if sum > best: best ← sum",
+      "    return best"
+    ],
+    "steps": [
+      {
+        "title": "Best run of three",
+        "body": [
+          "Seven numbers in a row. Which three next to each other add up to the most?",
+          "You could add up every run of three from scratch. But each run shares two of its numbers with the one before, so most of that adding is repeated."
+        ],
+        "lines": [],
+        "noteTitle": "Picture it",
+        "noteText": "A window three cells wide, sliding along the row."
+      },
+      {
+        "title": "The first window",
+        "body": [
+          "Put the window over the first three values and add them up, the ordinary way.",
+          "4 + 2 + 7 = 13. That is the best so far, because it is the only one so far."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Slide, don’t start over",
+        "body": [
+          "Move the window one cell right. One value leaves on the left and one enters on the right; the two in the middle were already counted.",
+          "So take the old sum, subtract what left and add what came in: 13 − 4 + 1 = 10."
+        ],
+        "lines": [
+          5,
+          6
+        ],
+        "noteTitle": "Notice",
+        "noteText": "Two operations, however wide the window is."
+      },
+      {
+        "title": "Keep the best",
+        "body": [
+          "Slide again: 10 − 2 + 8 = 16.",
+          "That beats 13, so it becomes the best so far."
+        ],
+        "lines": [
+          7
+        ]
+      },
+      {
+        "title": "To the end",
+        "body": [
+          "Two more slides reach the end of the row: 12, then 17.",
+          "The best run of three is 8, 3, 6."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "title": "Why it is fast",
+        "body": [
+          "Each value entered the window once and left it once. That is all the work there was: O(n).",
+          "Adding every run from scratch would be O(n × k), and it gets worse the wider the window."
+        ],
+        "lines": [],
+        "noteTitle": "Elsewhere",
+        "noteText": "The same idea finds the longest stretch of text without a repeated letter. There the window grows and shrinks."
+      }
+    ]
+  },
+  "prefix-sums": {
+    "code": [
+      "build(a):",
+      "    total[0] ← a[0]",
+      "    for each i from 1 to the last:",
+      "        total[i] ← total[i − 1] + a[i]",
+      "",
+      "sum(i, j):",
+      "    if i = 0: return total[j]",
+      "    return total[j] − total[i − 1]"
+    ],
+    "steps": [
+      {
+        "title": "Adding up a stretch",
+        "body": [
+          "What do cells 1 to 4 add up to? Add them one at a time: 1 + 4 + 1 + 5 = 11.",
+          "That is fine once. But asked about a hundred different stretches, you would add the same numbers again and again."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O(n) for every question: the longer the stretch, the more to add."
+      },
+      {
+        "title": "Keep a running total",
+        "body": [
+          "Do the adding once, up front. Walk along the row keeping a running total, and write it down behind each value.",
+          "Each total is the one before it plus the value in front of it: 3, then 3 + 1 = 4, then 4 + 4 = 8, and so on."
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "noteTitle": "Read it as",
+        "noteText": "“Everything from the start up to here.”"
+      },
+      {
+        "title": "One subtraction",
+        "body": [
+          "Now ask again: cells 1 to 4. Everything up to cell 4 is 14. Everything before cell 1 is 3.",
+          "Take one from the other and what is left is exactly the stretch: 14 − 3 = 11."
+        ],
+        "lines": [
+          6,
+          8
+        ],
+        "noteTitle": "Notice",
+        "noteText": "The values themselves were not touched. Two totals did it."
+      },
+      {
+        "title": "Any stretch",
+        "body": [
+          "Cells 3 to 5: the total up to cell 5 is 23, and before cell 3 it is 8.",
+          "23 − 8 = 15, however long the stretch is."
+        ],
+        "lines": [
+          6,
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(1) for every question."
+      },
+      {
+        "title": "From the start",
+        "body": [
+          "Cells 0 to 3 start at the very beginning, so there is nothing before them to take away.",
+          "The answer is just the total up to cell 3: 9."
+        ],
+        "lines": [
+          6,
+          7
+        ],
+        "noteTitle": "Watch out",
+        "noteText": "Without this case you would look for a total before the first one."
+      },
+      {
+        "title": "What you trade",
+        "body": [
+          "One pass to build the totals, then every question is a single subtraction.",
+          "It costs a second row of memory. And if a value changes, every total after it is wrong and has to be rebuilt."
+        ],
+        "lines": [],
+        "noteTitle": "Rule of thumb",
+        "noteText": "Many questions about data that stays put: prefix sums. Data that keeps changing: something else."
+      }
+    ]
+  },
+  "merge-intervals": {
+    "code": [
+      "merge(intervals):",
+      "    sort them by where they start",
+      "    run ← the first interval",
+      "    for each of the others:",
+      "        if it starts before run ends:",
+      "            stretch run to cover it",
+      "        else:",
+      "            keep run, and start a new one here",
+      "    keep the last run"
+    ],
+    "steps": [
+      {
+        "title": "Overlapping stretches",
+        "body": [
+          "Three bookings on a timeline. Each row is one booking; the blocks are the hours it covers. Some overlap.",
+          "Combine any that overlap, so that what is left is a list of separate busy stretches. Calendars, memory allocators and genome tools all need this."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Sort by start",
+        "body": [
+          "Put the intervals in order of where they begin. These already are: 0, 1, 6.",
+          "Sorted this way, anything that overlaps an interval must come straight after it. One pass will be enough."
+        ],
+        "lines": [
+          2
+        ]
+      },
+      {
+        "title": "Start a run",
+        "body": [
+          "Begin the result with the first interval: a run from 0 to 2."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "It overlaps: stretch",
+        "body": [
+          "B starts at 1. The run does not end until 2, so they overlap. Stretch the run to wherever B ends: 4.",
+          "Only two numbers were compared: B’s start and the run’s end."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "A gap: start again",
+        "body": [
+          "C starts at 6, after the run has ended at 4. There is a gap, so the run is finished. Keep it, and start a new one at C."
+        ],
+        "lines": [
+          7,
+          8
+        ]
+      },
+      {
+        "title": "Two stretches",
+        "body": [
+          "Three bookings became two busy stretches. Each interval was looked at once, after sorting.",
+          "Sorting first is what makes it easy. Without it, every interval would have to be checked against every other."
+        ],
+        "lines": [
+          9
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n log n) for the sort, then O(n) for the pass."
+      }
+    ]
+  },
+  "fast-slow": {
+    "code": [
+      "middle(head):",
+      "    slow ← head",
+      "    fast ← head",
+      "    while fast can make two more hops:",
+      "        slow ← slow.next",
+      "        fast ← fast.next.next",
+      "    return slow",
+      "",
+      "has_loop(head):",
+      "    slow ← head",
+      "    fast ← head",
+      "    while fast can make two more hops:",
+      "        slow ← slow.next",
+      "        fast ← fast.next.next",
+      "        if slow = fast: return yes",
+      "    return no                // fast ran off the end"
+    ],
+    "steps": [
+      {
+        "title": "Two cursors, two speeds",
+        "body": [
+          "A linked list has no indexes and does not know its own length. To find its middle you could walk it once to count, then again to the halfway point.",
+          "Or send two cursors down it together: slow takes one hop at a time, fast takes two."
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "noteTitle": "Also known as",
+        "noteText": "The tortoise and the hare."
+      },
+      {
+        "title": "One round",
+        "body": [
+          "In each round slow follows one pointer and fast follows two.",
+          "After one round slow is on 8 and fast is on 12. Fast is always twice as far from the head as slow."
+        ],
+        "lines": [
+          5,
+          6
+        ]
+      },
+      {
+        "title": "The middle",
+        "body": [
+          "Another round, and fast is on the last node: it cannot make two more hops, so the walk stops.",
+          "Fast has covered the whole list. Slow has covered half of it, so slow is standing on the middle."
+        ],
+        "lines": [
+          4,
+          7
+        ],
+        "noteTitle": "Cost",
+        "noteText": "One pass, no counting, and only two cursors of extra memory."
+      },
+      {
+        "title": "A list with a loop",
+        "body": [
+          "Now a bug: the last node points back into the list instead of at nothing. There is no end any more.",
+          "Anything that walks this list “until null” will go round for ever. How can a program tell, without remembering every node it has seen?"
+        ],
+        "lines": []
+      },
+      {
+        "title": "Send them round",
+        "body": [
+          "Use the same two cursors. After two rounds slow is on 12 and fast is on 27, just as before.",
+          "Last time the walk ended here. This time fast still has somewhere to go."
+        ],
+        "lines": [
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "title": "Fast comes up behind",
+        "body": [
+          "Fast follows the pointer round the back and lands on 12, where slow has just left: slow is one node ahead, on 20.",
+          "Inside a loop there is no “ahead” for long. Each round fast gains one node on slow."
+        ],
+        "lines": [
+          13,
+          14
+        ]
+      },
+      {
+        "title": "They meet",
+        "body": [
+          "One more round and they are on the same node. Two cursors moving forward at different speeds can only meet if the list bends back on itself: there is a loop.",
+          "If there were none, fast would simply have reached the end, as it did before."
+        ],
+        "lines": [
+          15
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(n) time and no extra memory. Remembering every visited node would cost O(n) memory."
+      }
+    ]
+  },
+  "monotonic-stack": {
+    "code": [
+      "next_greater(a):",
+      "    for each x in a:",
+      "        while the stack has a top smaller than x:",
+      "            pop it: its answer is x",
+      "        push x",
+      "    whatever is left has no answer"
+    ],
+    "steps": [
+      {
+        "title": "Next greater",
+        "body": [
+          "For every number in 5, 3, 2, 6, 4, 8, find the next greater one: the first bigger number that comes after it. For 5 that is 6. For 4 it is 8.",
+          "Checking each number against everything after it works, but that is O(n²). A stack does it in one pass."
+        ],
+        "lines": [],
+        "noteTitle": "The idea",
+        "noteText": "Keep the numbers still waiting for an answer. A block here is as wide as its value is big."
+      },
+      {
+        "title": "Wait on the stack",
+        "body": [
+          "5 has seen nothing bigger yet, because it has seen nothing at all. It goes on the stack to wait.",
+          "The stack holds exactly the numbers that have no answer so far."
+        ],
+        "lines": [
+          2,
+          5
+        ]
+      },
+      {
+        "title": "Smaller ones wait",
+        "body": [
+          "3 arrives. Is it the answer for 5? No, it is smaller. So 5 keeps waiting, and 3 starts waiting too, on top of it."
+        ],
+        "lines": [
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Always in order",
+        "body": [
+          "2 is smaller again, so it waits as well. Look at the shape: every block is smaller than the one beneath it.",
+          "That is what monotonic means, and it is no accident. Anything that would break the order is dealt with before the new value goes on."
+        ],
+        "lines": [
+          3,
+          5
+        ],
+        "noteTitle": "Notice",
+        "noteText": "The smallest waiting value is always on top, so it is the first one a new value should be compared with."
+      },
+      {
+        "title": "A bigger one arrives",
+        "body": [
+          "6 is bigger than the top, 2. So 6 is what 2 was waiting for: pop it, with its answer. The same goes for 3, and then for 5.",
+          "Three answers from one arrival. Then 6 itself goes on the stack to wait."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "And a smaller one",
+        "body": [
+          "4 is smaller than 6, so nothing is answered. It waits on top, and the stack is in order again."
+        ],
+        "lines": [
+          3,
+          5
+        ]
+      },
+      {
+        "title": "Clear it again",
+        "body": [
+          "8 is bigger than 4 and bigger than 6: both come off, both with the answer 8.",
+          "Then 8 waits. It is the last value, so nothing is coming to answer it."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "One pass",
+        "body": [
+          "Whatever is still on the stack at the end never met anything bigger. 8 has no next greater value.",
+          "Every number was pushed once and popped once, however the pops were bunched together. That is 2n steps: O(n)."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Where you meet it",
+        "noteText": "Days until a warmer day, the span of a stock price, the largest rectangle in a histogram."
+      }
+    ]
+  },
+  "binary-search": {
+    "code": [
+      "search(values, target):",
+      "    low, high = 0, length(values) - 1",
+      "    while low <= high:",
+      "        mid = floor((low + high) / 2)",
+      "        if values[mid] == target: return mid",
+      "        if values[mid] < target: low = mid + 1",
+      "        else: high = mid - 1",
+      "    return not found"
+    ],
+    "steps": [
+      {
+        "title": "A sorted shelf",
+        "body": [
+          "Nine numbers, in order from smallest to largest. We want to know where 34 is.",
+          "Checking every block from the left would get there in the end. Because the shelf is sorted, we can do far better."
+        ],
+        "lines": [
+          1
+        ],
+        "noteTitle": "Needs",
+        "noteText": "Binary search only works when the data is sorted."
+      },
+      {
+        "title": "Look in the middle",
+        "body": [
+          "Mark the whole shelf as the search window, from low to high, and hold 34 up against the block in the middle.",
+          "It is 28. That is less than 34."
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "noteTitle": "So",
+        "noteText": "On a sorted shelf, everything to the left of 28 is smaller still. 34 cannot be there."
+      },
+      {
+        "title": "Throw away half",
+        "body": [
+          "28 and everything to its left is ruled out in one go. Move low to just past the middle.",
+          "The window is now four blocks wide."
+        ],
+        "lines": [
+          6
+        ],
+        "noteTitle": "Notice",
+        "noteText": "One look removed five candidates. Checking one by one, it would have removed one."
+      },
+      {
+        "title": "Middle again",
+        "body": [
+          "Do exactly the same thing on what is left. The middle of the window is now 42.",
+          "That is more than 34, so 42 and everything to its right is too big."
+        ],
+        "lines": [
+          4,
+          5,
+          7
+        ],
+        "noteTitle": "Notice",
+        "noteText": "That hop was half as long as the first. The next will be half as long again."
+      },
+      {
+        "title": "And the other side",
+        "body": [
+          "Move high to just before the middle. Low and high now point at the same block.",
+          "One candidate is left."
+        ],
+        "lines": [
+          7
+        ]
+      },
+      {
+        "title": "Found",
+        "body": [
+          "Hold it up one last time: 34 = 34. Found at index 5, after three looks.",
+          "Had it been some other number, the window would have closed with nothing in it, and we would know 34 is not on the shelf."
+        ],
+        "lines": [
+          5
+        ],
+        "noteTitle": "Compare",
+        "noteText": "Going one by one from the left would have taken six looks."
+      },
+      {
+        "title": "Why it is fast",
+        "body": [
+          "Every look halves the window. So the number of looks depends on how many times you can halve n before one block is left: O(log n).",
+          "Double the length of the shelf and the search needs just one more look."
+        ],
+        "lines": [
+          3
+        ],
+        "noteTitle": "Scale",
+        "noteText": "A million sorted items never take more than 20 looks."
+      }
+    ]
+  },
+  "subsets": {
+    "code": [
+      "subsets(items, chosen so far):",
+      "    if no items are left:",
+      "        record chosen",
+      "        return",
+      "    take the next item",
+      "    subsets(the rest, chosen + that item)",
+      "    put it back                    // undo the choice",
+      "    subsets(the rest, chosen)"
+    ],
+    "steps": [
+      {
+        "title": "Every possible choice",
+        "body": [
+          "List every subset of A, B, C: every way of choosing some, all or none of them. Many problems come down to this: try every combination, and keep the ones that work.",
+          "Backtracking is the organised way to do it. Start with nothing chosen."
+        ],
+        "lines": []
+      },
+      {
+        "title": "One decision at a time",
+        "body": [
+          "Take the first item and make one decision about it: is A in, or out? Each answer leads somewhere different.",
+          "Going left means taking it. Going right means leaving it."
+        ],
+        "lines": [
+          5,
+          6,
+          8
+        ]
+      },
+      {
+        "title": "A tree of choices",
+        "body": [
+          "From each of those, decide about B in the same way. Then C. Every decision doubles the number of ways things could have gone."
+        ],
+        "lines": []
+      },
+      {
+        "title": "The leaves are the answers",
+        "body": [
+          "After three decisions there is nothing left to decide. Each leaf is one complete set of choices: one subset. There are eight, from ABC to the empty set.",
+          "No subset is missed and none appears twice, because every leaf is reached by a different run of decisions."
+        ],
+        "lines": [
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Walking it: go back and try again",
+        "body": [
+          "The tree is never built in memory. A recursive function walks it depth first: go down taking items until a leaf, record it, then step back one decision, undo it, and take the other branch.",
+          "That step back is the backtrack. Only the current path is ever held."
+        ],
+        "lines": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "noteTitle": "Cost",
+        "noteText": "n items have 2ⁿ subsets. Backtracking pays off when whole branches can be ruled out early, as in the next lesson."
+      }
+    ]
+  }
+}

@@ -7,3 +7,16 @@
 .animationSteps { display: flex; justify-content: center; gap: clamp(3px, 1vw, 9px); margin: .8rem auto .2rem; }
 .animationSteps button { flex: 0 1 44px; min-width: 0; min-height: 44px; border: 1px solid #c9d5e7; border-radius: 8px; color: #23416d; background: white; font: inherit; cursor: pointer; }
 .animationSteps button[aria-pressed=true] { background: #214dd2; border-color: #214dd2; color: white; font-weight: bold; }
+
+.lessonCards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1.25rem; }
+.lessonDetail { min-width: 0; overflow: hidden; border: 1px solid #d0d9e5; border-radius: 10px; }
+.lessonDetail h2 { background: #eef3fb; font-size: 1rem; margin: 0; padding: .75rem 1rem; }
+.lessonNarration { padding: .8rem 1rem; }
+.lessonNarration > span { font-size: .85rem; color: #405475; }
+.lessonNarration h3 { margin: .2rem 0 .5rem; }
+.lessonNarration p { margin: 0 0 .65rem; }
+.lessonNarration .lessonNote { margin: 0; padding: .6rem .75rem; background: #eef3fb; border-radius: 6px; }
+.lessonDetail pre { margin: 0; padding: .75rem 0; overflow: auto; background: #19263b; color: #f3f6ff; }
+.lessonDetail code > span { display: block; min-width: max-content; padding: 0 1rem; }
+.activeCodeLine { background: #304d82; box-shadow: inset 3px 0 #9dbaff; }
+@media (max-width: 860px) { .lessonCards { grid-template-columns: minmax(0,1fr); } }
