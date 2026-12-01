@@ -1,0 +1,7 @@
+{
+  "title": "Word Search II",
+  "order": 3,
+  "task": "Find dictionary words that can be traced across a grid.",
+  "picture": "Follow a grid trail and a trie path together. Stop a trail when its prefix has no corresponding trie branch.",
+  "url": "https://leetcode.com/problems/word-search-ii/"
+}

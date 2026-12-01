@@ -1,0 +1,7 @@
+{
+  "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+  "order": 3,
+  "task": "Find the city with the fewest reachable neighbors within a distance limit, breaking ties by larger index.",
+  "picture": "Start a distance-limited search from each city. Stop once the next cheapest route exceeds the limit.",
+  "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/"
+}

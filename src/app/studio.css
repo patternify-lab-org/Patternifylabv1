@@ -62,3 +62,88 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 .sceneTabs a,.completionButton {padding:.5rem .95rem;border-radius:8px;border:1px solid #bccbc7;background:white;}
 .sceneTabs a[aria-current],.completionButton[aria-pressed=true] {background:#dff1e9;border-color:#317761;}
 .completionButton {cursor:pointer;color:#155d4d;font-weight:650;}
+
+.traceCells {display:flex;justify-content:center;gap:.65rem;margin:0;padding:2rem .5rem;list-style:none;background:#eef3fb;border-radius:10px}
+.traceCells li {display:grid;justify-items:center;min-width:3.2rem;padding:.55rem .35rem;border:1px solid #9bb0d7;border-radius:8px;background:white}
+.traceCells li[data-active="true"] {background:#214dd2;color:white}
+.traceCells strong {font-size:1.35rem}
+.traceCells span {font-size:.72rem}
+.topicActions {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}.topicActions a {color:#155d4d;text-decoration:underline}
+
+.studio aside .learnNav {
+  display: grid;
+  overflow: visible;
+}
+
+.learnStageToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  width: 100%;
+  padding: .65rem .85rem;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+
+.learnStageToggle:hover,
+.learnStageToggle[data-current="true"] {
+  color: #153990;
+  background: #e4ecff;
+}
+
+.learnChevron {
+  width: .45rem;
+  height: .45rem;
+  flex: none;
+  border-inline-end: 2px solid;
+  border-block-end: 2px solid;
+  transform: rotate(45deg);
+  transition: transform 200ms ease;
+}
+
+.learnStageToggle[aria-expanded="true"] .learnChevron {
+  transform: rotate(225deg);
+}
+
+.learnTopics {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 230ms ease;
+}
+
+.learnTopics[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.learnTopics ul {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 .15rem 0 .85rem;
+  list-style: none;
+}
+
+.studio aside .learnTopics a {
+  display: block;
+  padding-block: .45rem;
+  white-space: normal;
+}
+
+.studio aside .learnTopics a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 761px) {
+  .studio aside:has(.learnNav) {
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learnTopics, .learnChevron { transition: none; }
+}

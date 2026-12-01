@@ -1,0 +1,7 @@
+{
+  "title": "Missing Number",
+  "order": 1,
+  "task": "Find the missing number from the range 0 through n.",
+  "picture": "Give each number below n a matching slot. Treat n as the extra value with no slot.",
+  "url": "https://leetcode.com/problems/missing-number/"
+}

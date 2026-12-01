@@ -1,0 +1,7 @@
+{
+  "title": "Implement Trie (Prefix Tree)",
+  "order": 1,
+  "task": "Support adding words and searching for words or prefixes.",
+  "picture": "Words sharing the same beginning travel down the same corridor. Mark doors where a complete word ends.",
+  "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+}

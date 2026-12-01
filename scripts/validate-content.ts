@@ -1,9 +1,12 @@
 import { questionsFor, stages } from "../src/lib/roadmap";
 import scenes from "../src/app/lesson-cards.json";
+import traces from "../src/app/original-traces.json";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { relative, resolve, sep } from "node:path";
 import { validateContentRecords, validateProblemLesson } from "../src/lib/content/validation";
 import type { PatternContent, ProblemContent } from "../src/lib/content/types";
+
+import guide from "../src/app/pattern-guide/guide.json";
 
 const root = process.cwd();
 
@@ -46,7 +49,7 @@ function main(): void {
       if (topicIds.has(topic.id)) throw new Error("Duplicate topic: " + topic.id);
       topicIds.add(topic.id);
       for (const scene of topic.scenes) {
-        const lesson = scenes[scene as keyof typeof scenes];
+        const lesson = scenes[scene as keyof typeof scenes] ?? traces[scene as keyof typeof traces];
         if (!lesson?.steps.length || !lesson.code.some(Boolean)) throw new Error("Missing lesson: " + scene);
       }
       const questions = questionsFor(topic.id);
@@ -58,6 +61,20 @@ function main(): void {
   }
   for (const entry of readdirSync(resolve(root, "content", "roadmap"))) {
     if (!topicIds.has(entry)) throw new Error("Unknown roadmap topic: " + entry);
+  }
+  const topics = stages.flatMap(stage => stage.topics);
+  for (const entry of guide.patterns) {
+    const topic = topics.find(topic => topic.id === entry.topic);
+    if (!topic || (entry.scene && !topic.scenes.includes(entry.scene))) {
+      throw new Error("Broken pattern guide entry: " + entry.title);
+    }
+  }
+  for (const group of guide.cases) {
+    for (const item of group.items) {
+      if (item.links.some(id => !topicIds.has(id))) {
+        throw new Error("Broken comparison link: " + item.title);
+      }
+    }
   }
   console.log("Validated", topicIds.size, "roadmap topics and", questionCount, "questions.");
   const result = validateContentRecords(

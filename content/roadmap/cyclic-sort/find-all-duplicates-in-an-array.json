@@ -1,0 +1,7 @@
+{
+  "title": "Find All Duplicates in an Array",
+  "order": 3,
+  "task": "Find values that appear twice.",
+  "picture": "When a misplaced value finds an identical copy already in its home slot, that value is a duplicate.",
+  "url": "https://leetcode.com/problems/find-all-duplicates-in-an-array/"
+}

@@ -1,0 +1,294 @@
+{
+  "patterns": [
+    {
+      "title": "Linear search",
+      "topic": "linear-search",
+      "scene": "",
+      "clue": "One match in unsorted data",
+      "reason": "Walk through each item. You can stop on a match but cannot rule out an unseen slot."
+    },
+    {
+      "title": "Sorting",
+      "topic": "sorting",
+      "scene": "",
+      "clue": "Compare neighbors or process items in order",
+      "reason": "Sorting can make a later scan simpler. Count its cost and preserve original indices if the answer needs them."
+    },
+    {
+      "title": "Hash maps & sets",
+      "topic": "hashing",
+      "scene": "",
+      "clue": "Repeated values, counts, or a missing partner",
+      "reason": "Store what you have seen. Fast lookup usually trades extra space for time."
+    },
+    {
+      "title": "Recursion",
+      "topic": "recursion",
+      "scene": "",
+      "clue": "The problem reduces to a smaller version",
+      "reason": "Choose a stopping case and make each call move toward it. Repeated calls may need memoization."
+    },
+    {
+      "title": "Two pointers",
+      "topic": "two-pointers",
+      "scene": "",
+      "clue": "Pairs in sorted data or comparisons from both ends",
+      "reason": "Move a pointer only when the order or structure proves what it can discard."
+    },
+    {
+      "title": "Sliding window",
+      "topic": "sliding-window",
+      "scene": "",
+      "clue": "A contiguous range with an incrementally updated condition",
+      "reason": "Reuse the overlap. For variable length, check that expanding or shrinking moves the condition predictably."
+    },
+    {
+      "title": "Prefix sums",
+      "topic": "prefix-sums",
+      "scene": "",
+      "clue": "Repeated range sums or exact-sum subarrays",
+      "reason": "Subtract boundary totals. For counting exact sums, look up earlier totals with a frequency map."
+    },
+    {
+      "title": "Maximum subarray",
+      "topic": "maximum-subarray",
+      "scene": "",
+      "clue": "Largest sum over any nonempty contiguous range",
+      "reason": "At each index, choose between extending the previous run and starting fresh."
+    },
+    {
+      "title": "Cyclic sort",
+      "topic": "cyclic-sort",
+      "scene": "",
+      "clue": "Missing or repeated values in a small index-sized domain",
+      "reason": "Map each value to its home slot. Check the range, duplicates and permission to mutate."
+    },
+    {
+      "title": "Modified binary search",
+      "topic": "binary-search",
+      "scene": "binary-search-on-answer",
+      "clue": "Discard half the candidates, or find the first feasible answer",
+      "reason": "A feasibility test must switch in one direction as the candidate changes."
+    },
+    {
+      "title": "Merge intervals",
+      "topic": "merge-intervals",
+      "scene": "",
+      "clue": "Overlap, free time, or blocked ranges",
+      "reason": "Sort by start and keep the active end. Decide whether touching endpoints merge."
+    },
+    {
+      "title": "Fast & slow pointers",
+      "topic": "fast-slow-pointers",
+      "scene": "",
+      "clue": "A midpoint or cycle on a chain of next links",
+      "reason": "Move at different speeds. A visited set can also detect cycles if extra memory is acceptable."
+    },
+    {
+      "title": "In-place linked list reversal",
+      "topic": "lists",
+      "scene": "reversing-a-list",
+      "clue": "Reverse a chain or one section",
+      "reason": "Save the next link before overwriting it."
+    },
+    {
+      "title": "Monotonic stack",
+      "topic": "monotonic-stack",
+      "scene": "monotonic-stack",
+      "clue": "Next greater or smaller item",
+      "reason": "Keep unresolved candidates; a new item can settle several in one pass."
+    },
+    {
+      "title": "Monotonic queue",
+      "topic": "monotonic-stack",
+      "scene": "monotonic-queue",
+      "clue": "Minimum or maximum in each fixed-size window",
+      "reason": "Expire old indices at the front and remove dominated ones from the back."
+    },
+    {
+      "title": "Top K",
+      "topic": "heaps",
+      "scene": "top-k",
+      "clue": "Keep a fixed number of best items",
+      "reason": "Keep the weakest winner visible so a better arrival can replace it."
+    },
+    {
+      "title": "Two heaps",
+      "topic": "two-heaps",
+      "scene": "",
+      "clue": "Median recomputed after each insertion",
+      "reason": "Balance the lower and upper halves. Their boundary values determine the median."
+    },
+    {
+      "title": "Tree traversal",
+      "topic": "trees",
+      "scene": "",
+      "clue": "Visit everything or compute a value from children",
+      "reason": "Use preorder to process a parent first, postorder to combine child results, or BFS for levels."
+    },
+    {
+      "title": "Trie",
+      "topic": "tries",
+      "scene": "",
+      "clue": "Many prefix lookups across a dictionary",
+      "reason": "Share common prefixes as paths. A terminal marker distinguishes a complete word from a prefix."
+    },
+    {
+      "title": "Breadth-first search",
+      "topic": "graphs",
+      "scene": "breadth-first-search",
+      "clue": "Shortest path with equal-cost steps",
+      "reason": "A queue visits nodes by distance in edges. A visited set avoids processing nodes repeatedly."
+    },
+    {
+      "title": "Depth-first search",
+      "topic": "graphs",
+      "scene": "depth-first-search",
+      "clue": "Explore a region, test reachability, or follow a branch",
+      "reason": "Follow a path deeply, then return to try another branch. The first route found can be longer."
+    },
+    {
+      "title": "Topological sort",
+      "topic": "dependencies",
+      "scene": "topological-sort",
+      "clue": "Prerequisites or dependency order",
+      "reason": "Release tasks with no unfinished prerequisites. A cycle prevents a complete order."
+    },
+    {
+      "title": "Union-Find",
+      "topic": "union-find",
+      "scene": "",
+      "clue": "Undirected components merge as edges arrive",
+      "reason": "Track which sets have joined. For an actual route, traverse the graph."
+    },
+    {
+      "title": "Weighted shortest paths",
+      "topic": "shortest-paths",
+      "scene": "",
+      "clue": "Least total cost with nonnegative edge weights",
+      "reason": "Dijkstra expands the smallest known distance using a priority queue. Negative weights need a different algorithm."
+    },
+    {
+      "title": "Backtracking",
+      "topic": "subsets",
+      "scene": "",
+      "clue": "Enumerate valid combinations, orders, or placements",
+      "reason": "Choose, explore, then undo. Prune only when no completion of the current choice can work."
+    },
+    {
+      "title": "Greedy",
+      "topic": "greedy",
+      "scene": "",
+      "clue": "A choice can be justified without considering every future path",
+      "reason": "Show why an optimal answer can use that choice. A locally attractive move alone is insufficient."
+    },
+    {
+      "title": "Dynamic programming",
+      "topic": "dp",
+      "scene": "",
+      "clue": "The same smaller states arise in several paths",
+      "reason": "Define what a state records, how it depends on earlier states, and where the base cases are."
+    }
+  ],
+  "cases": [
+    {
+      "id": "arrays",
+      "title": "Arrays and strings",
+      "items": [
+        {
+          "title": "Find a pair that adds to 9",
+          "example": "On [1, 2, 4, 7, 11], compare 1 + 11, move right inward, then move left inward when the sum is 8. The pair 2 + 7 reaches 9.",
+          "comparison": "Two pointers takes O(n) time and O(1) extra space when already sorted. For unsorted data with original indices, store complements in a hash map for expected O(n) time and O(n) space. Trying every pair is an O(n²) baseline.",
+          "links": [
+            "two-pointers",
+            "hashing"
+          ],
+          "prompt": "You have the sorted array [1, 2, 4, 7, 11]. Find two values at different indices that add to 9 using constant extra space. What changes if the values are unsorted and you need their original indices?"
+        },
+        {
+          "title": "Find a contiguous segment with sum 5",
+          "example": "In [1, 2, 3, 4], the sum grows as the right end extends and shrinks as the left end advances. The window [2, 3] reaches 5.",
+          "comparison": "With negative numbers, shrinking can increase the sum. For example, [6, −1] reaches 5 even though the first element overshoots. For counting exact-sum segments, look up earlier prefix totals equal to current total minus target.",
+          "links": [
+            "sliding-window",
+            "prefix-sums"
+          ],
+          "prompt": "In [1, 2, 3, 4], find a contiguous segment that adds to 5. What changes if some values can be negative?"
+        },
+        {
+          "title": "Find a missing array value",
+          "example": "In [3, 1, 2, 2], the first three slots can be put in order. The extra 2 sits in the slot for 4.",
+          "comparison": "Index placement uses O(1) extra space when the domain matches the array slots and mutation is allowed. If values are arbitrary or the array must stay intact, track membership in a set.",
+          "links": [
+            "cyclic-sort",
+            "hashing"
+          ],
+          "prompt": "The values in [3, 1, 2, 2] are all between 1 and 4. One value is missing. You may rearrange the array and have only constant extra space. How would you find it?"
+        },
+        {
+          "title": "Find a target in an array",
+          "example": "On [7, 3, 9, 2], scan for 9. On [2, 3, 7, 9], comparing with a midpoint tells you which half to keep.",
+          "comparison": "Linear search takes O(n) and needs no preparation. Binary search takes O(log n) on sorted data. Sorting for a single search usually costs more than scanning.",
+          "links": [
+            "linear-search",
+            "binary-search"
+          ],
+          "prompt": "Find the index of 9 in [7, 3, 9, 2]. Now imagine the same values in sorted order. How would you search then?"
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Trees and graphs",
+      "items": [
+        {
+          "title": "Reach a destination cheaply",
+          "example": "Suppose S → A costs 9, while S → B → A costs 1 + 1. BFS reaches A in one edge, but Dijkstra finds the route costing 2.",
+          "comparison": "Use BFS for fewest edges or equal costs. DFS can test whether a route exists. Use Dijkstra for minimum total cost with nonnegative weights.",
+          "links": [
+            "graphs",
+            "shortest-paths"
+          ],
+          "prompt": "A direct road from S to A costs 9. The roads S → B and B → A cost 1 each. How would you find the route with the lowest total cost in a larger graph?"
+        },
+        {
+          "title": "Track connections and prerequisites",
+          "example": "Edges A–B and B–C put A and C in the same undirected component. A → B and B → C instead require A, then B, then C.",
+          "comparison": "Union-Find answers repeated connectivity queries as undirected edges are added. Topological sort orders directed dependencies and detects when no valid order exists.",
+          "links": [
+            "union-find",
+            "dependencies"
+          ],
+          "prompt": "Roads A–B and B–C are added one at a time. After each addition you may be asked whether two towns are connected. How would you answer without tracing the roads from scratch?"
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Streams and choices",
+      "items": [
+        {
+          "title": "Keep the best values as data arrives",
+          "example": "For [8, 1, 7, 3], the best two are 8 and 7, but the middle values are 3 and 7.",
+          "comparison": "A size-K heap tracks the top K. For a median after every insertion, two heaps keep lower and upper halves accessible. For a single median, sorting once is a simpler option.",
+          "links": [
+            "heaps",
+            "two-heaps"
+          ],
+          "prompt": "Numbers arrive one at a time: 8, 1, 7, 3, and more. After each arrival, report the median without sorting the whole list again. What would you track?"
+        },
+        {
+          "title": "Choose coins to make 6",
+          "example": "With coin values 1, 3, and 4, picking the largest available coin first uses three coins. Using 3 + 3 uses two.",
+          "comparison": "A greedy choice needs a correctness argument. Backtracking can enumerate feasible choices. DP can reuse answers for remaining amounts reached by several choices.",
+          "links": [
+            "greedy",
+            "subsets",
+            "dp"
+          ],
+          "prompt": "You can use as many coins of value 1, 3, or 4 as you want. How would you reliably make a target amount with the fewest coins? Try a target of 6."
+        }
+      ]
+    }
+  ]
+}

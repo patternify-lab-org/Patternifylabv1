@@ -1,0 +1,7 @@
+{
+  "title": "Network Delay Time",
+  "order": 1,
+  "task": "Find how long it takes a signal to reach every node.",
+  "picture": "Spread the signal along directed roads with travel times. Always process the next earliest arrival.",
+  "url": "https://leetcode.com/problems/network-delay-time/"
+}

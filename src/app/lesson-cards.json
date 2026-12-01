@@ -3973,5 +3973,442 @@
         "noteText": "O(amount × number of coins)."
       }
     ]
+  },
+  "recursion": {
+    "code": [
+      "fact(n):",
+      "    if n = 1:",
+      "        return 1              // base case",
+      "    return n × fact(n − 1)    // smaller copy"
+    ],
+    "steps": [
+      {
+        "title": "A function that calls itself",
+        "body": [
+          "The factorial of 4 is 4 × 3 × 2 × 1. But 3 × 2 × 1 is the factorial of 3, so fact(4) = 4 × fact(3): the problem contains a smaller copy of itself.",
+          "A function written that way is recursive. Calling it puts a frame on the call stack: its notes while it runs."
+        ],
+        "lines": [
+          1,
+          4
+        ],
+        "noteTitle": "Picture it",
+        "noteText": "Asking a question whose answer needs the same question, about something smaller."
+      },
+      {
+        "title": "Calls pile up",
+        "body": [
+          "fact(4) cannot finish until it knows fact(3), so it calls it and waits. fact(3) needs fact(2), which needs fact(1).",
+          "Every call adds a frame on top. Nothing has been multiplied yet: the stack is only remembering who is waiting for whom."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "The base case",
+        "body": [
+          "fact(1) is different. It does not need another call: the answer is simply 1.",
+          "This is the base case, an input small enough to answer directly. It is where the pile stops growing."
+        ],
+        "lines": [
+          2,
+          3
+        ],
+        "noteTitle": "Remember",
+        "noteText": "Every recursion needs a base case, and every call must move towards it."
+      },
+      {
+        "title": "Handing the answer back",
+        "body": [
+          "fact(1) returns 1 and its frame comes off the stack. That 1 is exactly what fact(2) was waiting for.",
+          "Now fact(2) can do its own small job: 2 × 1 = 2."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Unwinding",
+        "body": [
+          "The same thing happens one frame down. fact(2) returns 2, and fact(3) finishes: 3 × 2 = 6.",
+          "The calls went up the stack; the answers come back down it, in the opposite order."
+        ],
+        "lines": [
+          4
+        ],
+        "noteTitle": "Notice",
+        "noteText": "Last called, first finished. The call stack is a stack."
+      },
+      {
+        "title": "The answer",
+        "body": [
+          "fact(3) returns 6 to the first call, which has been waiting all this time: 4 × 6 = 24.",
+          "Four calls, four frames. Recursion uses memory in proportion to how deep it goes."
+        ],
+        "lines": [
+          4
+        ]
+      },
+      {
+        "title": "Without a base case",
+        "body": [
+          "Take the base case away and fact(1) calls fact(0), which calls fact(−1), and on, and on. No call ever returns.",
+          "Each one still needs a frame, and the stack has only so much room. When it runs out, the program stops: a stack overflow."
+        ],
+        "lines": [
+          4
+        ],
+        "noteTitle": "Watch out",
+        "noteText": "Deep recursion can overflow even with a base case. A loop uses one frame, however long it runs."
+      }
+    ]
+  },
+  "median-of-a-stream": {
+    "code": [
+      "add(x):",
+      "    if x is no bigger than the top of low: push it on low",
+      "    else: push it on high",
+      "    if one heap has two more than the other:",
+      "        move its top across",
+      "",
+      "median():",
+      "    if the heaps are the same size:",
+      "        return the average of their two tops",
+      "    return the top of the bigger heap"
+    ],
+    "steps": [
+      {
+        "title": "The middle of a moving list",
+        "body": [
+          "Numbers arrive one at a time, and after each you may be asked for the median: the middle value. Sorting after every arrival is far too slow.",
+          "The trick is that the median only depends on the numbers either side of the middle. So keep the numbers in two halves, and watch where they meet."
+        ],
+        "lines": []
+      },
+      {
+        "title": "A heap each side",
+        "body": [
+          "After 5 and 2: the smaller goes on the left, the bigger on the right. The left side is a max-heap, so its biggest is on top. The right is a min-heap, with its smallest on top.",
+          "Those two tops are the numbers nearest the middle. With one each, the median is halfway between: 3.5."
+        ],
+        "lines": [
+          8,
+          9
+        ]
+      },
+      {
+        "title": "Which side does it belong to?",
+        "body": [
+          "8 arrives. It is bigger than the top of the lower half, so it goes on the right, and sinks below 5.",
+          "The right side now has one more. The median is the top of the bigger side: 5."
+        ],
+        "lines": [
+          3,
+          10
+        ]
+      },
+      {
+        "title": "Even again",
+        "body": [
+          "1 arrives and belongs on the left, under 2. Two each: the median is the average of the tops again, 3.5."
+        ],
+        "lines": [
+          2,
+          8,
+          9
+        ]
+      },
+      {
+        "title": "Lopsided",
+        "body": [
+          "9 and then 7 both belong on the right. That would leave four on the right against two on the left: the halves are no longer halves."
+        ],
+        "lines": [
+          3
+        ]
+      },
+      {
+        "title": "Pass one across",
+        "body": [
+          "So when 7 goes in on the right, the right’s top, 5, moves over to the left. It is the smallest of the upper half, which makes it the biggest of the lower.",
+          "Three each. The tops are 5 and 7, and the median is 6."
+        ],
+        "lines": [
+          4,
+          5
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(log n) to add a number, O(1) to read the median."
+      }
+    ]
+  },
+  "tries": {
+    "code": [
+      "insert(word):",
+      "    node ← root",
+      "    for each letter in word:",
+      "        if node has no child for it: add one",
+      "        node ← that child",
+      "    mark node as the end of a word",
+      "",
+      "contains(word):",
+      "    node ← root",
+      "    for each letter in word:",
+      "        if node has no child for it: return no",
+      "        node ← that child",
+      "    return whether node is marked"
+    ],
+    "steps": [
+      {
+        "title": "One letter per node",
+        "body": [
+          "A trie (say “try”) stores words by spelling them out down a tree, one letter per node. A word is a path from the root.",
+          "Here is CAT. The last letter is marked: that mark says “a word ends here”."
+        ],
+        "lines": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "noteTitle": "Picture it",
+        "noteText": "The way a dictionary’s page headers narrow down: C, then CA, then CAT."
+      },
+      {
+        "title": "Shared beginnings",
+        "body": [
+          "Add CAR. Walk down from the root: C is already there, and so is A. Only R is new.",
+          "Words that start the same way share their first nodes. The beginning is stored once, however many words use it."
+        ],
+        "lines": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "title": "A word inside a word",
+        "body": [
+          "Add DO and DOG. Nothing starts with D yet, so a new branch grows from the root.",
+          "Both O and G are marked. DO ends at O even though the path carries on: the mark, not the end of the branch, is what makes it a word."
+        ],
+        "lines": [
+          4,
+          6
+        ]
+      },
+      {
+        "title": "Look a word up",
+        "body": [
+          "Is DOG in there? Follow D, O, G from the root. The path exists and ends on a marked node: yes.",
+          "Three letters, three steps. It makes no difference whether the trie holds four words or four million."
+        ],
+        "lines": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "noteTitle": "Cost",
+        "noteText": "O(length of the word). The number of words stored does not come into it."
+      },
+      {
+        "title": "A path is not a word",
+        "body": [
+          "Is CA in there? C, then A: the path exists. But A is not marked, so no word ends there.",
+          "CA is not a word in this trie. It is a prefix: the start of words that are."
+        ],
+        "lines": [
+          13
+        ]
+      },
+      {
+        "title": "Everything that starts with…",
+        "body": [
+          "And that is what a trie is best at. Walk to the end of a prefix, and every word that starts with it is in the subtree below: CAT and CAR.",
+          "A hash table can tell you whether CAT is stored. It cannot tell you what begins with CA without checking every key."
+        ],
+        "lines": [],
+        "noteTitle": "Where you meet them",
+        "noteText": "Autocomplete, spell checkers, the routing tables that send packets across the internet."
+      }
+    ]
+  },
+  "union-find": {
+    "code": [
+      "find(x):",
+      "    while x has a parent:",
+      "        x ← its parent",
+      "    return x                 // the root names the group",
+      "",
+      "union(x, y):",
+      "    a ← find(x)",
+      "    b ← find(y)",
+      "    if a ≠ b: make a the parent of b",
+      "",
+      "find, with path compression(x):",
+      "    root ← find(x)",
+      "    point everything on the way straight at root",
+      "    return root"
+    ],
+    "steps": [
+      {
+        "title": "Are these two connected?",
+        "body": [
+          "Connections arrive one at a time: A with B, C with D… At any moment you may be asked whether two items are connected, directly or through others.",
+          "Searching the graph for every question is too slow. Union-find keeps track of the groups themselves. To begin with, every item is a group of one."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Union",
+        "body": [
+          "To join two groups, point one item at the other. B now points at A; D at C; F at E.",
+          "An item that points at nothing is a root, and the root is the name of its group. Three roots, so three groups."
+        ],
+        "lines": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "title": "Find",
+        "body": [
+          "Which group is D in? Follow its arrow until there are no more: D leads to C, and C is a root. D’s group is C.",
+          "B’s arrow leads to A. Different roots, so B and D are not connected. That is the whole test."
+        ],
+        "lines": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "title": "Join two groups",
+        "body": [
+          "Now connect B and D. Find both roots, A and C, and point one at the other.",
+          "One arrow moved four items into the same group. Nobody was relabelled: B and D never pointed at each other, and they are connected all the same."
+        ],
+        "lines": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "title": "The chains grow",
+        "body": [
+          "Ask about D again. Its path to the root is now two arrows long: D, C, A.",
+          "Every union can make some paths longer. Left alone, a group can become one long chain, and find slows to a walk."
+        ],
+        "lines": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "title": "Path compression",
+        "body": [
+          "The fix costs almost nothing. Having walked from D to the root, point D straight at it. Next time, D is one step from the answer.",
+          "Each find flattens the path it used, so the trees stay shallow by themselves."
+        ],
+        "lines": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "noteTitle": "Cost",
+        "noteText": "With this and one more small trick, find and union are as good as O(1) each."
+      }
+    ]
+  },
+  "shortest-paths": {
+    "code": [
+      "shortest_paths(start):",
+      "    best[start] ← 0, all the others ← ∞",
+      "    while some node is not settled:",
+      "        node ← the nearest unsettled node",
+      "        settle it",
+      "        for each neighbour, by an edge w:",
+      "            if best[node] + w < best[neighbour]:",
+      "                best[neighbour] ← best[node] + w"
+    ],
+    "steps": [
+      {
+        "title": "Not all edges are equal",
+        "body": [
+          "When edges have weights, the fewest edges is no longer the shortest way. A to B direct costs 4. A to C to B is two edges, and costs 3.",
+          "Dijkstra’s algorithm finds the cheapest route from one node to every other. It is breadth-first search that pays attention to cost."
+        ],
+        "lines": []
+      },
+      {
+        "title": "Best guesses",
+        "body": [
+          "Give every node a best known distance from A. A itself is 0. Nothing else has been reached, so everything else starts at infinity.",
+          "These are guesses that can only get better. The work is improving them until they are right."
+        ],
+        "lines": [
+          2
+        ]
+      },
+      {
+        "title": "Settle the nearest",
+        "body": [
+          "The unsettled node with the smallest distance is A, at 0. Nothing can be closer, so 0 is final: A is settled.",
+          "Now try each edge out of A. B can be reached for 4 and C for 1, both better than infinity."
+        ],
+        "lines": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "title": "A better way round",
+        "body": [
+          "The nearest unsettled node is now C, at 1, so settle it. From C, B costs 1 + 2 = 3. That beats the 4 it had, so B’s guess improves and its route changes.",
+          "E is reached for the first time: 1 + 7 = 8."
+        ],
+        "lines": [
+          7,
+          8
+        ],
+        "noteTitle": "Why settle the nearest",
+        "noteText": "Every other route to it would go through something farther away first, so none can be shorter."
+      },
+      {
+        "title": "Outwards by cost",
+        "body": [
+          "B is next, at 3. Through B, D can be reached for 3 + 3 = 6.",
+          "The settled nodes spread outwards from A in order of distance: 0, 1, 3. Next will be whichever of D and E is closer."
+        ],
+        "lines": [
+          4,
+          5
+        ]
+      },
+      {
+        "title": "Every distance final",
+        "body": [
+          "D settles at 6, and through it E improves once more: 6 + 1 = 7, beating the direct road from C. E settles last.",
+          "The coloured edges are the cheapest route to every town. The best way to E uses four roads, and two of the six roads are not used at all."
+        ],
+        "lines": [],
+        "noteTitle": "Cost",
+        "noteText": "O((V + E) log V) with a priority queue to find the nearest. Weights must not be negative."
+      }
+    ]
   }
 }

@@ -1,0 +1,7 @@
+{
+  "title": "Accounts Merge",
+  "order": 3,
+  "task": "Merge accounts connected by shared email addresses.",
+  "picture": "Treat shared email addresses as ties between accounts. Ties can connect accounts through a chain.",
+  "url": "https://leetcode.com/problems/accounts-merge/"
+}

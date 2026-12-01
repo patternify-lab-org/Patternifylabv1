@@ -1,0 +1,7 @@
+{
+  "title": "Design Add and Search Words Data Structure",
+  "order": 2,
+  "task": "Search stored words with a wildcard for one letter.",
+  "picture": "At an ordinary letter take one branch. At a dot try every available branch.",
+  "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+}

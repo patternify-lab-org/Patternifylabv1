@@ -1,0 +1,7 @@
+{
+  "title": "Find All Numbers Disappeared in an Array",
+  "order": 2,
+  "task": "Find every missing value in the range 1 through n.",
+  "picture": "Try to park each value in its numbered slot. A slot holding the wrong value reveals a missing number.",
+  "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/"
+}

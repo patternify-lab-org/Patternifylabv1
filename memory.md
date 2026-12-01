@@ -28,3 +28,29 @@
 
 Push this checkpoint to origin and review the branch before merging. The baseline has three
 questions per topic. New solutions can be added independently through the question files.
+
+## Curriculum and pattern-recognition expansion
+
+1. Foundations first. Teach linear scanning and recursion explicitly. Keep basic sorting (selection, insertion, bubble) visible before merge and quicksort.
+2. Placement essentials next. Keep the existing array, list, stack, heap, tree, graph, greedy and DP lessons. Surface each named pattern in a single guide.
+3. Add patterns with distinct use cases. Teach Cyclic Sort after basic arrays, Two Heaps after Top K, Trie after trees, Union-Find after graph traversal, and Dijkstra after unweighted BFS.
+4. Teach transfer. Use worked comparisons on the same prompt and explain when the answer changes with ordering, contiguity, negative values, weights or streaming input.
+5. Verify topic links, practice hints and original traces, then push the checkpoint commits.
+
+Audit references: Striver’s A2Z sheet and MIT 6.006. The ordering is a recommended
+starting sequence for beginner placement preparation.
+
+- [x] Audit coverage and prioritize the expansion.
+- [x] Add seven topics, eight visual lessons, and 21 questions. Linear search, bubble sort, and cyclic sort use original traces.
+- [x] Build the Pattern Guide at /pattern-guide with eight worked comparisons, 27 pattern entries, links to lessons and checked topic IDs.
+- [x] Verify navigation, question lists, all eight new visual lessons, and mobile overflow in the production browser. Build and all 22 automated tests passed.
+
+## Learn sidebar
+
+- [x] Expand stages in the sidebar, one at a time. Keep a stage overview link and highlight the current topic.
+- [x] Verify all six Foundations topic links, keyboard operation, a direct topic selection, mobile width, and reduced motion.
+
+## Guess-first Pattern Guide
+
+- [x] Give each of the eight comparisons a short prompt and optional named guess. Keep the worked explanation and lesson links behind a disclosure.
+- [x] Check the Arrays and strings jump, default hidden answers, keyboard reveal, retained input, and mobile layout.
