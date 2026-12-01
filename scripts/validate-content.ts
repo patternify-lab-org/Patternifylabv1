@@ -6,6 +6,8 @@ import { relative, resolve, sep } from "node:path";
 import { validateContentRecords, validateProblemLesson } from "../src/lib/content/validation";
 import type { PatternContent, ProblemContent } from "../src/lib/content/types";
 
+import guide from "../src/app/pattern-guide/guide.json";
+
 const root = process.cwd();
 
 function readContentDirectories(directoryName: "patterns" | "problems", fileName: string): unknown[] {
@@ -59,6 +61,20 @@ function main(): void {
   }
   for (const entry of readdirSync(resolve(root, "content", "roadmap"))) {
     if (!topicIds.has(entry)) throw new Error("Unknown roadmap topic: " + entry);
+  }
+  const topics = stages.flatMap(stage => stage.topics);
+  for (const entry of guide.patterns) {
+    const topic = topics.find(topic => topic.id === entry.topic);
+    if (!topic || (entry.scene && !topic.scenes.includes(entry.scene))) {
+      throw new Error("Broken pattern guide entry: " + entry.title);
+    }
+  }
+  for (const group of guide.cases) {
+    for (const item of group.items) {
+      if (item.links.some(id => !topicIds.has(id))) {
+        throw new Error("Broken comparison link: " + item.title);
+      }
+    }
   }
   console.log("Validated", topicIds.size, "roadmap topics and", questionCount, "questions.");
   const result = validateContentRecords(

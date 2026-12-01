@@ -8,6 +8,7 @@ const navigation = [
   { href: "/", label: "Learn" },
 
 
+  { href: "/pattern-guide", label: "Pattern Guide" },
   { href: "/practice", label: "Practice" },
   { href: "/progress", label: "My Progress" },
   { href: "/about", label: "Contribute" }

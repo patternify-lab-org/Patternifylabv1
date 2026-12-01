@@ -68,3 +68,4 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 .traceCells li[data-active="true"] {background:#214dd2;color:white}
 .traceCells strong {font-size:1.35rem}
 .traceCells span {font-size:.72rem}
+.topicActions {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}.topicActions a {color:#155d4d;text-decoration:underline}

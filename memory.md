@@ -42,4 +42,5 @@ starting sequence for beginner placement preparation.
 
 - [x] Audit coverage and prioritize the expansion.
 - [x] Add seven topics, eight visual lessons, and 21 questions. Linear search, bubble sort, and cyclic sort use original traces.
-- [ ] Build the comparison guide and verify the full journey.
+- [x] Build the Pattern Guide at /pattern-guide with eight worked comparisons, 27 pattern entries, links to lessons and checked topic IDs.
+- [ ] Verify navigation and the eight new visual lessons in the production browser, then push.
