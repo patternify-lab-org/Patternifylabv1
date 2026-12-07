@@ -38,6 +38,31 @@ const interviewWalkthroughs = {
       [1, "}"],
     ],
   },
+  "prefix-sums": {
+    title: "Running Sum of 1d Array",
+    example: "Try [3, -2, 4]. After reading each number, the total is 3, then 1, then 5. The result is [3, 1, 5].",
+    steps: [
+      ["Set up the method", "Take the input array and return an array of the same length. Each output position holds the sum from index 0 through that position."],
+      ["Prepare to store the totals", "Use a separate array to keep nums intact. Start the total at zero because we have not read any numbers yet."],
+      ["Add the current number", "Visit indices from left to right. At index 1 in the example, total was 3 and nums[1] is -2, so the new total is 1."],
+      ["Save each total and return the result", "Save the updated total before moving on. If you save first, each output would leave out the number at its own index."],
+    ],
+    lines: [
+      [1, "class Solution {"],
+      [1, "    public int[] runningSum(int[] nums) {"],
+      [2, "        int[] result = new int[nums.length];"],
+      [2, "        int total = 0;"],
+      [3, "        for (int i = 0; i < nums.length; i++) {"],
+      [3, "            // Reuse the earlier total and include the current number."],
+      [3, "            total += nums[i];"],
+      [4, "            // This total includes nums[i], so store it at index i."],
+      [4, "            result[i] = total;"],
+      [3, "        }"],
+      [4, "        return result;"],
+      [1, "    }"],
+      [1, "}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default interviewWalkthroughs;
