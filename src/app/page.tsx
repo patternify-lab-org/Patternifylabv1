@@ -75,7 +75,7 @@ const walkthroughs: Partial<Record<string, Walkthrough>> = {
 };
 
 const sceneName = (id: string) => ({ "big-o": "Big O", "kmp": "KMP", "top-k": "Top K" }[id] ?? id.replaceAll("-", " ").replace(/^./, c => c.toUpperCase()));
-export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; palindrome?: string; solutionStep?: string}>}) {
+export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; lessonStep?: string; palindrome?: string; solutionStep?: string}>}) {
   const query = await searchParams;
   const stage = stages.find(s => s.topics.some(t => t.id === query.pattern)) ?? stages.find(s => s.id === query.stage) ?? stages[0];
   const topic = stage.topics.find(t => t.id === query.pattern);
@@ -92,7 +92,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
     {topic && scene ? <>
       {topic.scenes.length > 1 && <nav className="sceneTabs" aria-label="Choose animation">{topic.scenes.map(id =>
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
-      <LessonVisual scene={scene} title={sceneName(scene)} />
+      <LessonVisual scene={scene} title={sceneName(scene)} step={query.lessonStep} />
       <section className="studioCard"><div className="studioBar"><h2>Practise this topic</h2><span>{items.length} problems</span></div><Questions items={items}/></section>
       {walkthrough && <CodeWalkthrough key={topic.id} lesson={walkthrough}
         id={topic.id === "two-pointers" ? "valid-palindrome-walkthrough" : "solution-walkthrough"}

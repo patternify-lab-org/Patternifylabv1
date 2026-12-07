@@ -148,3 +148,23 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
   .learnTopics, .learnChevron { transition: none; }
 }
 .sceneTabs button {cursor:pointer}
+
+.learnSearch { position: relative; margin-bottom: .6rem; }
+.learnSearchToggle { display:flex; width:100%; min-height:42px; align-items:center; gap:.6rem; padding:.55rem .75rem; border:1px solid #cbd6e5; border-radius:.55rem; background:#fff; color:#314668; font:600 .9rem/1.2 Arial, sans-serif; text-align:left; cursor:pointer; }
+.learnSearchToggle:hover,.learnSearchToggle[aria-expanded="true"] { border-color:#8da8df; background:#f5f7fc; }
+.learnSearchToggle svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.learnSearchToggle kbd { margin-left:auto; padding:.14rem .32rem; border:1px solid #dce3ed; border-radius:4px; background:#f5f7fa; color:#60718b; font:500 .68rem/1.3 Arial,sans-serif; white-space:nowrap; }
+.learnSearchPanel { position:relative; z-index:5; margin-top:.35rem; padding:.55rem; border:1px solid #d1dbea; border-radius:.65rem; background:#fff; box-shadow:0 8px 24px #1c2e4a1a; }
+.learnSearchPanel input { width:100%; min-height:42px; padding:.55rem .65rem; border:1px solid #c9d5e7; border-radius:.45rem; background:#fff; color:#172845; font:inherit; font-size:.88rem; }
+.learnSearchPanel input:focus { outline:3px solid #d9aa4d; outline-offset:2px; }
+.learnSearchResults { display:grid; max-height:min(52vh,420px); overflow:auto; gap:.15rem; margin:.45rem 0 0; padding:0; list-style:none; }
+.studio aside .learnSearchResults a { display:grid; gap:.08rem; padding:.5rem .55rem; border-radius:.4rem; }
+.studio aside .learnSearchResults a:hover,.studio aside .learnSearchResults a:focus-visible { border-color:transparent; background:#edf2fc; }
+.learnSearchResults a span { color:#1d355d; font-size:.84rem; font-weight:650; }
+.learnSearchResults a small { color:#63738a; font-size:.7rem; line-height:1.35; }
+.learnSearchEmpty { padding:.5rem .55rem; color:#63738a; font-size:.78rem; }
+.learnSearch .srOnly { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+@media(max-width:760px) {
+  .learnSearchPanel { position:absolute; top:100%; right:0; left:0; }
+}

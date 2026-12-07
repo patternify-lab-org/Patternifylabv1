@@ -16,14 +16,20 @@ const cards: Record<string, { steps: LessonStep[]; code: string[] }> = lessonCar
 // Coordinates of the diagram inside the source lesson's fixed desktop layout.
 const stage = { left: 306, top: 164, width: 510, height: 540 };
 
-export default function AnimationViewer({ lesson, title }: { lesson: string; title: string }) {
-  const [step, setStep] = useState(1);
+export default function AnimationViewer({ lesson, title, initialStep }: { lesson: string; title: string; initialStep?: number }) {
+  const [step, setStep] = useState(initialStep ?? 1);
   const sourceLesson = lesson === "fast-slow-pointers" ? "fast-slow" : lesson;
   const content = cards[sourceLesson];
   const current = content.steps[step - 1];
   const viewport = useRef<HTMLDivElement>(null);
   const [playerDocument, setPlayerDocument] = useState<Document | null>(null);
   const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    if (initialStep && Number.isInteger(initialStep) && initialStep >= 1 && initialStep <= content.steps.length) {
+      setStep(initialStep);
+    }
+  }, [content.steps.length, initialStep]);
 
   // A locally served player can finish loading before React hydrates the page.
   const connectPlayer = useCallback((frame: HTMLIFrameElement | null) => {
