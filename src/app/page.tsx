@@ -6,6 +6,8 @@ import traces from "./original-traces.json";
 import { LearnSidebar } from "./LearnSidebar";
 import { StageProgress } from "./StageProgress";
 import { Questions } from "./Questions";
+import { CodeWalkthrough, type Walkthrough } from "./CodeWalkthrough";
+import interviewWalkthroughs from "./interview-walkthroughs";
 import "./studio.css";
 
 const palindromeSteps = [
@@ -15,7 +17,7 @@ const palindromeSteps = [
   ["Skip punctuation and spaces", "If either end is not a letter or digit, move that pointer inward and start the next loop pass."],
   ["Compare and move inward", "Compare the lowercase letters. Return false if they differ. A matching pair lets both pointers move toward the middle."],
   ["Add keyboard input", "For a local run, add main above the method and use Scanner to read a whole line. On LeetCode, the test runner passes s directly to isPalindrome."],
-];
+] as const;
 
 const palindromeLines: [number, string][] = [
   [6, "import java.util.Scanner;"],
@@ -58,60 +60,23 @@ const palindromeLines: [number, string][] = [
   [1, "}"],
 ];
 
-function PalindromeWalkthrough({ selected }: { selected?: string }) {
-  const index = palindromeSteps.findIndex((_, i) => String(i + 1) === selected);
-  const step = index < 0 ? 0 : index;
-  const [title, explanation] = palindromeSteps[step];
-  const newLineCount = palindromeLines.filter(([added, line]) => added === step + 1 && line.trim()).length;
-  let nextLine = 0;
-
-  return <section className="studioCard" id="valid-palindrome-walkthrough">
-    <style>{`
-      .palindromeReveal { animation: palindrome-line-in 240ms ease-out both; }
-      @keyframes palindrome-line-in {
-        from { opacity: 0; transform: translateX(-5px); filter: blur(2px); }
-        to { opacity: 1; transform: translateX(0); filter: blur(0); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .palindromeReveal { animation: none; }
-      }
-    `}</style>
-    <div className="studioBar"><h2>Build Valid Palindrome in Java</h2></div>
-    <div className="lessonDetail">
-      <div className="lessonNarration">
-        <p>Try <code>A,b a</code>. The outer A and a match, the comma gets skipped, and only b remains.</p>
-        <p role="status"><strong>Step {step + 1}. {title}</strong><br />{explanation}</p>
-      </div>
-      <pre tabIndex={0} aria-label="Java code for this step"><code>
-        {palindromeLines.map(([added, line], i) => {
-          if (added > step + 1) return null;
-          const isNew = added === step + 1 && Boolean(line.trim());
-          const delay = isNew ? 760 * nextLine++ / Math.max(1, newLineCount - 1) : 0;
-          return <span key={isNew ? "reveal-" + i : i}
-            className={isNew ? "activeCodeLine palindromeReveal" : undefined}
-            style={isNew ? { animationDelay: delay + "ms" } : undefined}>
-            {line || "\u00A0"}
-          </span>;
-        })}
-      </code></pre>
-      <nav className="sceneTabs" aria-label="Valid Palindrome code steps">
-        {palindromeSteps.map(([name], i) => <Link key={name} scroll={false}
-          href={`/?pattern=two-pointers&palindrome=${i + 1}`}
-          aria-current={i === step ? "step" : undefined} aria-label={`Step ${i + 1}. ${name}`}>
-          {i + 1}
-        </Link>)}
-      </nav>
-    </div>
-  </section>;
-}
-
+const walkthroughs: Partial<Record<string, Walkthrough>> = {
+  ...interviewWalkthroughs,
+  "two-pointers": {
+    title: "Valid Palindrome",
+    example: "Try A,b a. The outer A and a match, the comma gets skipped, and only b remains.",
+    steps: palindromeSteps,
+    lines: palindromeLines,
+  },
+};
 
 const sceneName = (id: string) => ({ "big-o": "Big O", "kmp": "KMP", "top-k": "Top K" }[id] ?? id.replaceAll("-", " ").replace(/^./, c => c.toUpperCase()));
-export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; palindrome?: string}>}) {
+export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; palindrome?: string; solutionStep?: string}>}) {
   const query = await searchParams;
   const stage = stages.find(s => s.topics.some(t => t.id === query.pattern)) ?? stages.find(s => s.id === query.stage) ?? stages[0];
   const topic = stage.topics.find(t => t.id === query.pattern);
   const scene = topic?.scenes.find(id => id === query.scene) ?? topic?.scenes[0];
+  const walkthrough = topic && walkthroughs[topic.id];
   const items = topic ? questionsFor(topic.id) : [];
   return <div className="studio"><aside><p className="studioLabel">Learning path</p><h2>Your roadmap</h2>
     <LearnSidebar key={`${stage.id}:${Boolean(topic)}`} stageId={stage.id} topicId={topic?.id}/>
@@ -125,7 +90,10 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
       {Object.hasOwn(traces, scene) ? <OriginalTrace key={scene} scene={scene as keyof typeof traces}/> : <AnimationViewer key={scene} lesson={scene} title={sceneName(scene)}/>}
       <section className="studioCard"><div className="studioBar"><h2>Practise this topic</h2><span>{items.length} problems</span></div><Questions items={items}/></section>
-      {topic.id === "two-pointers" && <PalindromeWalkthrough selected={query.palindrome}/>}
+      {walkthrough && <CodeWalkthrough key={topic.id} lesson={walkthrough}
+        id={topic.id === "two-pointers" ? "valid-palindrome-walkthrough" : "solution-walkthrough"}
+        selected={topic.id === "two-pointers" ? query.palindrome : query.solutionStep}
+        stepHref={`/?pattern=${topic.id}&scene=${scene}&${topic.id === "two-pointers" ? "palindrome" : "solutionStep"}=`}/>}
       <div className="topicActions"><StageProgress stageId={stage.id} topic={topic.id}/><Link href={topic.id === "arrays" ? "/pattern-guide#arrays" : "/pattern-guide#pattern-index"}>Compare approaches →</Link></div>
     </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id}>
       <span className="topicIndex">{String(i + 1).padStart(2,"0")}</span><h2>{t.title}</h2><p>{t.scenes.map(sceneName).join(" · ")}</p>
