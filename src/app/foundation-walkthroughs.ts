@@ -85,6 +85,36 @@ const foundationWalkthroughs = {
       [1,"}"],
     ],
   },
+  "hashing": {
+    title: "Two Sum",
+    example: "Try [3, 2, 4] with target 6. When you read 4, you need 2 to complete the pair. The map remembers that 2 was at index 1, so return [1, 2].",
+    steps: [
+      ["Build a lookup for earlier values","The result needs indices. Store each number as a map key and its index as the value. At the beginning, no earlier numbers have been seen."],
+      ["Ask what number would complete the pair","At index i, subtract nums[i] from target. The difference is the number that would make the right sum."],
+      ["Check the map before adding the current number","If the needed number is already in the map, return its earlier index and i. Checking first keeps you from using the same slot twice, while still allowing two equal values in different slots."],
+      ["Remember the current number for later","Store the number and its index before moving to the next position. The problem guarantees a pair, so the fallback is only reached for input outside that guarantee."],
+    ],
+    lines: [
+      [1,"import java.util.HashMap;"],
+      [1,"import java.util.Map;"],
+      [1,""],
+      [1,"class Solution {"],
+      [1,"    public int[] twoSum(int[] nums, int target) {"],
+      [1,"        Map<Integer, Integer> seen = new HashMap<>();"],
+      [2,"        for (int i = 0; i < nums.length; i++) {"],
+      [2,"            int needed = target - nums[i];"],
+      [3,"            // Search earlier positions so the two indices are different."],
+      [3,"            Integer earlierIndex = seen.get(needed);"],
+      [3,"            if (earlierIndex != null) {"],
+      [3,"                return new int[]{earlierIndex, i};"],
+      [3,"            }"],
+      [4,"            seen.put(nums[i], i);"],
+      [2,"        }"],
+      [4,"        return new int[0]; // The problem guarantees a pair."],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default foundationWalkthroughs;
