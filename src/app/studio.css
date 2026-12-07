@@ -59,8 +59,8 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 .stageProgress progress {width:8rem;height:.6rem;accent-color:#146a53;}
 .stageProgress a,.sceneTabs a[aria-current] {color:#155d4d;font-weight:650;}
 .sceneTabs {display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem;}
-.sceneTabs a,.completionButton {padding:.5rem .95rem;border-radius:8px;border:1px solid #bccbc7;background:white;}
-.sceneTabs a[aria-current],.completionButton[aria-pressed=true] {background:#dff1e9;border-color:#317761;}
+.sceneTabs a,.sceneTabs button,.completionButton {padding:.5rem .95rem;border-radius:8px;border:1px solid #bccbc7;background:white;}
+.sceneTabs a[aria-current],.sceneTabs button[aria-pressed=true],.completionButton[aria-pressed=true] {background:#dff1e9;border-color:#317761;}
 .completionButton {cursor:pointer;color:#155d4d;font-weight:650;}
 
 .traceCells {display:flex;justify-content:center;gap:.65rem;margin:0;padding:2rem .5rem;list-style:none;background:#eef3fb;border-radius:10px}
@@ -147,3 +147,4 @@ a.topicTile:hover {border-color:#176956;box-shadow:0 4px 14px #123e3310;}
 @media (prefers-reduced-motion: reduce) {
   .learnTopics, .learnChevron { transition: none; }
 }
+.sceneTabs button {cursor:pointer}

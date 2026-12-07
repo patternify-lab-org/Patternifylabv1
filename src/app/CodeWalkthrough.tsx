@@ -1,4 +1,6 @@
-import Link from "next/link";
+"use client";
+
+import { useState } from "react";
 
 export type Walkthrough = {
   title: string;
@@ -7,15 +9,13 @@ export type Walkthrough = {
   lines: readonly (readonly [number, string])[];
 };
 
-export function CodeWalkthrough({ lesson, selected, stepHref, id }: {
+export function CodeWalkthrough({ lesson, selected, id }: {
   lesson: Walkthrough;
   selected?: string;
-  stepHref: string;
   id: string;
 }) {
   const { title: problem, example, steps, lines } = lesson;
-  const index = steps.findIndex((_, i) => String(i + 1) === selected);
-  const step = index < 0 ? 0 : index;
+  const [step, setStep] = useState(() => Math.max(0, steps.findIndex((_, i) => String(i + 1) === selected)));
   const [title, explanation] = steps[step];
   const newLineCount = lines.filter(([added, line]) => added === step + 1 && line.trim()).length;
   let nextLine = 0;
@@ -50,11 +50,11 @@ export function CodeWalkthrough({ lesson, selected, stepHref, id }: {
         })}
       </code></pre>
       <nav className="sceneTabs" aria-label={problem + " code steps"}>
-        {steps.map(([name], i) => <Link key={name} scroll={false}
-          href={stepHref + (i + 1)}
-          aria-current={i === step ? "step" : undefined} aria-label={`Step ${i + 1}. ${name}`}>
+        {steps.map(([name], i) => <button key={name} type="button"
+          onClick={() => setStep(i)}
+          aria-pressed={i === step} aria-label={`Step ${i + 1}. ${name}`}>
           {i + 1}
-        </Link>)}
+        </button>)}
       </nav>
     </div>
   </section>;
