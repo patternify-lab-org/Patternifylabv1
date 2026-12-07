@@ -259,6 +259,37 @@ const prepWalkthroughs = {
       [1,"}"],
     ],
   },
+  "greedy": {
+    title: "Assign Cookies",
+    example: "Try children with needs [1, 2] and cookies [1, 3]. Give size 1 to the child who needs 1. Size 3 still fits the child who needs 2, so both are satisfied.",
+    steps: [
+      ["Start with the smallest needs and cookies","Sort both arrays. The child index points to the smallest remaining need. The cookie index points to the smallest remaining cookie. Sorting changes the order of the input arrays."],
+      ["Give the smallest cookie that fits to the current child","If the cookie is too small for the least demanding child, it is too small for everyone left. If it fits, assign it. Using this cookie leaves the bigger cookies available for children who may need them."],
+      ["Move past the cookie and count assigned children","Once examined, the cookie has been used or is too small to help. Always advance the cookie index. Advance the child index only on a match, so it also counts how many children are satisfied."],
+    ],
+    lines: [
+      [1,"import java.util.Arrays;"],
+      [1,""],
+      [1,"class Solution {"],
+      [1,"    public int findContentChildren(int[] greed, int[] sizes) {"],
+      [1,"        Arrays.sort(greed);"],
+      [1,"        Arrays.sort(sizes);"],
+      [1,"        int child = 0;"],
+      [1,"        int cookie = 0;"],
+      [2,""],
+      [2,"        while (child < greed.length && cookie < sizes.length) {"],
+      [2,"            // Use the smallest cookie that can satisfy this child's need."],
+      [2,"            if (sizes[cookie] >= greed[child]) {"],
+      [2,"                child++;"],
+      [2,"            }"],
+      [3,"            // A used cookie or a too-small cookie is finished either way."],
+      [3,"            cookie++;"],
+      [2,"        }"],
+      [3,"        return child;"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default prepWalkthroughs;
