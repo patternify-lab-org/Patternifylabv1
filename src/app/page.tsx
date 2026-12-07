@@ -6,6 +6,7 @@ import { StageProgress } from "./StageProgress";
 import { Questions } from "./Questions";
 import { CodeWalkthrough, type Walkthrough } from "./CodeWalkthrough";
 import interviewWalkthroughs from "./interview-walkthroughs";
+import structureWalkthroughs from "./structure-walkthroughs";
 import "./studio.css";
 
 const palindromeSteps = [
@@ -60,6 +61,7 @@ const palindromeLines: [number, string][] = [
 
 const walkthroughs: Partial<Record<string, Walkthrough>> = {
   ...interviewWalkthroughs,
+  ...structureWalkthroughs,
   "two-pointers": {
     title: "Valid Palindrome",
     example: "Try A,b a. The outer A and a match, the comma gets skipped, and only b remains.",
