@@ -139,6 +139,33 @@ const interviewWalkthroughs = {
       [1, "}"],
     ],
   },
+  "maximum-subarray": {
+    title: "Maximum Subarray",
+    example: "Try [-2, 3, -1, 4, -5]. Start a new run at 3. After adding -1 and 4, the run reaches 6. The final -5 lowers the current run but leaves 6 as the best.",
+    steps: [
+      ["Define what we are looking for", "Return the greatest sum of a nonempty contiguous subarray. Contiguous means you cannot skip a value in the middle."],
+      ["Keep two separate sums", "endingHere is the best sum whose last position is the current index. best is the greatest sum seen at any index. Start both at nums[0] so the answer contains at least one number."],
+      ["Extend or restart", "At each index, either extend the best run that ended one index earlier or start a new run at the current number. A negative previous sum makes extending worse than starting fresh."],
+      ["Remember the best anywhere", "The best run ending here can become smaller at the next index. Keep the greatest one in best, then return it when the scan is done."],
+    ],
+    lines: [
+      [1, "class Solution {"],
+      [1, "    public int maxSubArray(int[] nums) {"],
+      [2, "        // Start with a real subarray so an all-negative input works."],
+      [2, "        int endingHere = nums[0];"],
+      [2, "        int best = nums[0];"],
+      [3, "        for (int i = 1; i < nums.length; i++) {"],
+      [3, "            int extend = endingHere + nums[i];"],
+      [3, "            int restart = nums[i];"],
+      [3, "            // The chosen run must end at this index."],
+      [3, "            endingHere = Math.max(extend, restart);"],
+      [4, "            best = Math.max(best, endingHere);"],
+      [3, "        }"],
+      [4, "        return best;"],
+      [1, "    }"],
+      [1, "}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default interviewWalkthroughs;
