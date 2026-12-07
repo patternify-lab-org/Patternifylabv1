@@ -7,6 +7,7 @@ import { Questions } from "./Questions";
 import { CodeWalkthrough, type Walkthrough } from "./CodeWalkthrough";
 import interviewWalkthroughs from "./interview-walkthroughs";
 import structureWalkthroughs from "./structure-walkthroughs";
+import prepWalkthroughs from "./prep-walkthroughs";
 import "./studio.css";
 
 const palindromeSteps = [
@@ -61,6 +62,7 @@ const palindromeLines: [number, string][] = [
 
 const walkthroughs: Partial<Record<string, Walkthrough>> = {
   ...interviewWalkthroughs,
+  ...prepWalkthroughs,
   ...structureWalkthroughs,
   "two-pointers": {
     title: "Valid Palindrome",
