@@ -8,8 +8,79 @@ import { StageProgress } from "./StageProgress";
 import { Questions } from "./Questions";
 import "./studio.css";
 
+const palindromeSteps = [
+  ["Start with the method", "The method receives the text in s. It will return true or false."],
+  ["Place both pointers", "left starts at index 0. right starts at the last index."],
+  ["Write the while loop", "Keep comparing while left is before right. When they meet or cross, there are no pairs left."],
+  ["Skip punctuation and spaces", "If either end is not a letter or digit, move that pointer inward and start the next loop pass."],
+  ["Compare and move inward", "Compare the lowercase letters. Return false if they differ. A matching pair lets both pointers move toward the middle."],
+  ["Add keyboard input", "For a local run, add main above the method and use Scanner to read a whole line. On LeetCode, the test runner passes s directly to isPalindrome."],
+];
+
+const palindromeLines: [number, string][] = [
+  [6, "import java.util.Scanner;"],
+  [6, ""],
+  [1, "class Solution {"],
+  [6, "    public static void main(String[] args) {"],
+  [6, "        Scanner input = new Scanner(System.in);"],
+  [6, "        String text = input.nextLine();"],
+  [6, "        System.out.println(new Solution().isPalindrome(text));"],
+  [6, "    }"],
+  [6, ""],
+  [1, "    public boolean isPalindrome(String s) {"],
+  [2, "        int left = 0;"],
+  [2, "        int right = s.length() - 1;"],
+  [3, "        while (left < right) {"],
+  [4, "            if (!Character.isLetterOrDigit(s.charAt(left))) {"],
+  [4, "                left++;"],
+  [4, "                continue;"],
+  [4, "            }"],
+  [4, "            if (!Character.isLetterOrDigit(s.charAt(right))) {"],
+  [4, "                right--;"],
+  [4, "                continue;"],
+  [4, "            }"],
+  [5, "            if (Character.toLowerCase(s.charAt(left))"],
+  [5, "                    != Character.toLowerCase(s.charAt(right))) {"],
+  [5, "                return false;"],
+  [5, "            }"],
+  [5, "            left++;"],
+  [5, "            right--;"],
+  [3, "        }"],
+  [5, "        return true;"],
+  [1, "    }"],
+  [1, "}"],
+];
+
+function PalindromeWalkthrough({ selected }: { selected?: string }) {
+  const index = palindromeSteps.findIndex((_, i) => String(i + 1) === selected);
+  const step = index < 0 ? 0 : index;
+  const [title, explanation] = palindromeSteps[step];
+
+  return <section className="studioCard" id="valid-palindrome-walkthrough">
+    <div className="studioBar"><h2>Build Valid Palindrome in Java</h2></div>
+    <div className="lessonDetail">
+      <div className="lessonNarration">
+        <p>Try <code>A,b a</code>. The outer A and a match, the comma gets skipped, and only b remains.</p>
+        <p role="status"><strong>Step {step + 1}. {title}</strong><br />{explanation}</p>
+      </div>
+      <pre tabIndex={0} aria-label="Java code for this step"><code>
+        {palindromeLines.filter(([added]) => added <= step + 1).map(([added, line], i) =>
+          <span key={i} className={added === step + 1 ? "activeCodeLine" : undefined}>{line || "\u00A0"}</span>)}
+      </code></pre>
+      <nav className="sceneTabs" aria-label="Valid Palindrome code steps">
+        {palindromeSteps.map(([name], i) => <Link key={name} scroll={false}
+          href={`/?pattern=two-pointers&palindrome=${i + 1}`}
+          aria-current={i === step ? "step" : undefined} aria-label={`Step ${i + 1}. ${name}`}>
+          {i + 1}
+        </Link>)}
+      </nav>
+    </div>
+  </section>;
+}
+
+
 const sceneName = (id: string) => ({ "big-o": "Big O", "kmp": "KMP", "top-k": "Top K" }[id] ?? id.replaceAll("-", " ").replace(/^./, c => c.toUpperCase()));
-export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string}>}) {
+export default async function Home({searchParams}: {searchParams: Promise<{stage?: string; pattern?: string; scene?: string; palindrome?: string}>}) {
   const query = await searchParams;
   const stage = stages.find(s => s.topics.some(t => t.id === query.pattern)) ?? stages.find(s => s.id === query.stage) ?? stages[0];
   const topic = stage.topics.find(t => t.id === query.pattern);
@@ -27,6 +98,7 @@ export default async function Home({searchParams}: {searchParams: Promise<{stage
         <Link aria-current={scene === id ? "page" : undefined} href={`/?pattern=${topic.id}&scene=${id}`} key={id}>{sceneName(id)}</Link>)}</nav>}
       {Object.hasOwn(traces, scene) ? <OriginalTrace key={scene} scene={scene as keyof typeof traces}/> : <AnimationViewer key={scene} lesson={scene} title={sceneName(scene)}/>}
       <section className="studioCard"><div className="studioBar"><h2>Practise this topic</h2><span>{items.length} problems</span></div><Questions items={items}/></section>
+      {topic.id === "two-pointers" && <PalindromeWalkthrough selected={query.palindrome}/>}
       <div className="topicActions"><StageProgress stageId={stage.id} topic={topic.id}/><Link href={topic.id === "arrays" ? "/pattern-guide#arrays" : "/pattern-guide#pattern-index"}>Compare approaches →</Link></div>
     </> : <div className="topicGrid">{stage.topics.map((t,i) => <Link className="topicTile" href={"/?pattern=" + t.id} key={t.id}>
       <span className="topicIndex">{String(i + 1).padStart(2,"0")}</span><h2>{t.title}</h2><p>{t.scenes.map(sceneName).join(" · ")}</p>
