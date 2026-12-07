@@ -27,6 +27,30 @@ const structureWalkthroughs = {
       [1,"}"],
     ],
   },
+  "fast-slow-pointers": {
+    title: "Middle of the Linked List",
+    example: "Try 1 → 2 → 3 → 4. After two moves, slow is at 3 and fast is past the end. Return 3, the second of the two middle nodes.",
+    steps: [
+      ["Start both pointers at the head","Both pointers refer to nodes. The difference is how many links each follows per loop."],
+      ["Check that the fast pointer can move","Check fast first. Only read fast.next if fast is a real node. The loop continues when there is a next node to move through."],
+      ["Move one and two links","slow takes one link, fast takes two. With each move, fast covers twice as many links. Once fast reaches the last node or goes past it, slow has reached the middle."],
+      ["Return the node at slow","Return the node itself so the result includes the list from that node onward. For an even length, this loop stops on the second middle."],
+    ],
+    lines: [
+      [1,"class Solution {"],
+      [1,"    public ListNode middleNode(ListNode head) {"],
+      [1,"        ListNode slow = head;"],
+      [1,"        ListNode fast = head;"],
+      [2,"        // Check fast before looking at the node after it."],
+      [2,"        while (fast != null && fast.next != null) {"],
+      [3,"            slow = slow.next;"],
+      [3,"            fast = fast.next.next;"],
+      [2,"        }"],
+      [4,"        return slow;"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default structureWalkthroughs;
