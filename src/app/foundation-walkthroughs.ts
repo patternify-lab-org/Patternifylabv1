@@ -174,6 +174,34 @@ const foundationWalkthroughs = {
       [1,"}"],
     ],
   },
+  "recursion": {
+    title: "Power of Two",
+    example: "Try 8. Halve it to 4, then 2, then 1. Reaching 1 gives true. For 12, the chain reaches 3, which is odd and greater than 1, so the answer is false.",
+    steps: [
+      ["Reject inputs outside the positive powers","Powers of two are positive. Return false for zero and negative numbers before calling the method again."],
+      ["Give recursion a successful stopping point","Return true at 1 because 1 is 2 raised to the power 0. This is where repeated halving stops for a power of two."],
+      ["Give recursion a stopping point for odd values","An odd number greater than 1 has a remainder when divided by two. It cannot be a power of two, so return false."],
+      ["Ask the same question about a smaller number","For a positive even number, divide it by two and return the recursive answer. The input gets smaller at each call, and the result travels back through the earlier calls."],
+    ],
+    lines: [
+      [1,"class Solution {"],
+      [1,"    public boolean isPowerOfTwo(int n) {"],
+      [1,"        // Zero would stay zero if we kept halving it."],
+      [1,"        if (n <= 0) {"],
+      [1,"            return false;"],
+      [1,"        }"],
+      [2,"        if (n == 1) {"],
+      [2,"            return true;"],
+      [2,"        }"],
+      [3,"        if (n % 2 != 0) {"],
+      [3,"            return false;"],
+      [3,"        }"],
+      [4,"        // Removing one factor of two leaves the same question on a smaller input."],
+      [4,"        return isPowerOfTwo(n / 2);"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default foundationWalkthroughs;
