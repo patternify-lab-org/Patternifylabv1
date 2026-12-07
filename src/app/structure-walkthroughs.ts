@@ -116,6 +116,32 @@ const structureWalkthroughs = {
       [1,"}"],
     ],
   },
+  "heaps": {
+    title: "Kth Largest Element in an Array",
+    example: "Try [3, 2, 5, 4] with k = 2. Keep the two largest values seen so far. At the end they are 4 and 5, so the heap's smallest value, 4, is the answer.",
+    steps: [
+      ["Choose what the heap will remember","Use a min-heap to hold up to k values. Its top is the smallest number among the values it holds. Duplicates count as separate positions in the ranking."],
+      ["Add each value and trim the heap","Once the heap contains more than k numbers, remove the smallest. The removed number cannot outrank the k values left in the heap."],
+      ["Read the kth largest value","After processing every input, the heap holds the k largest values. peek reads the smallest of those without removing it."],
+    ],
+    lines: [
+      [1,"import java.util.PriorityQueue;"],
+      [1,""],
+      [1,"class Solution {"],
+      [1,"    public int findKthLargest(int[] nums, int k) {"],
+      [1,"        PriorityQueue<Integer> largest = new PriorityQueue<>();"],
+      [2,"        for (int value : nums) {"],
+      [2,"            largest.offer(value);"],
+      [2,"            if (largest.size() > k) {"],
+      [2,"                // Only the smallest candidate can fall out of the top k."],
+      [2,"                largest.poll();"],
+      [2,"            }"],
+      [2,"        }"],
+      [3,"        return largest.peek();"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default structureWalkthroughs;
