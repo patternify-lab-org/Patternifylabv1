@@ -56,6 +56,35 @@ const foundationWalkthroughs = {
       [1,"}"],
     ],
   },
+  "strings": {
+    title: "Find the Index of the First Occurrence in a String",
+    example: "Look for sad in missad. Starting at index 2 matches the first s but fails on the next letter. Starting at index 3 matches all three letters, so return 3.",
+    steps: [
+      ["Name the two strings","haystack is the text we search. needle is the piece we want to find. Keep the needle length so we can tell when every character has matched."],
+      ["Try only starting positions with enough room","At each possible start, check whether the whole needle can fit. The final possible start is the text length minus the needle length."],
+      ["Compare the two strings one character at a time","offset measures how far into the current match you are. Compare haystack at start + offset with needle at offset. Advance only while the characters agree."],
+      ["Return the first complete match","If offset reaches the needle length, all its characters matched. Because starts were checked from left to right, return this start. If every candidate fails, return -1."],
+    ],
+    lines: [
+      [1,"class Solution {"],
+      [1,"    public int strStr(String haystack, String needle) {"],
+      [1,"        int length = needle.length();"],
+      [2,"        // A candidate start needs room for the entire needle."],
+      [2,"        for (int start = 0; start <= haystack.length() - length; start++) {"],
+      [3,"            int offset = 0;"],
+      [3,"            while (offset < length"],
+      [3,"                    && haystack.charAt(start + offset) == needle.charAt(offset)) {"],
+      [3,"                offset++;"],
+      [3,"            }"],
+      [4,"            if (offset == length) {"],
+      [4,"                return start;"],
+      [4,"            }"],
+      [2,"        }"],
+      [4,"        return -1;"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default foundationWalkthroughs;
