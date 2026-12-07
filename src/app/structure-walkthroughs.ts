@@ -185,6 +185,30 @@ const structureWalkthroughs = {
       [1,"}"],
     ],
   },
+  "trees": {
+    title: "Maximum Depth of Binary Tree",
+    example: "Try a root 1 with left child 2 and a right chain 3 → 4. The left subtree has depth 1 and the right subtree has depth 2. Count the root as one more level, giving 3.",
+    steps: [
+      ["Ask for the depth from one node","LeetCode provides TreeNode with left and right child references. The method counts nodes along the longest path from the root to a leaf."],
+      ["Stop at an empty subtree","An empty subtree contains zero levels. This base case also stops the recursion when a leaf has no child."],
+      ["Ask both children for their depths","Each child gets the same question on a smaller tree. Once both calls return, you know the two candidate path depths."],
+      ["Count this node and choose the deeper side","A single root-to-leaf path follows either the left side or the right side. Take the larger child depth and add one for the current node."],
+    ],
+    lines: [
+      [1,"class Solution {"],
+      [1,"    public int maxDepth(TreeNode root) {"],
+      [2,"        // A missing child contributes no levels."],
+      [2,"        if (root == null) {"],
+      [2,"            return 0;"],
+      [2,"        }"],
+      [3,"        int leftDepth = maxDepth(root.left);"],
+      [3,"        int rightDepth = maxDepth(root.right);"],
+      [4,"        // Use one branch and count the current node above it."],
+      [4,"        return 1 + Math.max(leftDepth, rightDepth);"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default structureWalkthroughs;
