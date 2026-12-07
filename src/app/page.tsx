@@ -21,6 +21,7 @@ const palindromeLines: [number, string][] = [
   [6, "import java.util.Scanner;"],
   [6, ""],
   [1, "class Solution {"],
+  [6, "    // Read a line and print the result when running locally."],
   [6, "    public static void main(String[] args) {"],
   [6, "        Scanner input = new Scanner(System.in);"],
   [6, "        String text = input.nextLine();"],
@@ -28,9 +29,12 @@ const palindromeLines: [number, string][] = [
   [6, "    }"],
   [6, ""],
   [1, "    public boolean isPalindrome(String s) {"],
+  [2, "        // Start at opposite ends of the text."],
   [2, "        int left = 0;"],
   [2, "        int right = s.length() - 1;"],
+  [3, "        // Stop once there are no pairs left to compare."],
   [3, "        while (left < right) {"],
+  [4, "            // Skip anything that is neither a letter nor a digit."],
   [4, "            if (!Character.isLetterOrDigit(s.charAt(left))) {"],
   [4, "                left++;"],
   [4, "                continue;"],
@@ -39,13 +43,16 @@ const palindromeLines: [number, string][] = [
   [4, "                right--;"],
   [4, "                continue;"],
   [4, "            }"],
+  [5, "            // Ignore case when comparing the two characters."],
   [5, "            if (Character.toLowerCase(s.charAt(left))"],
   [5, "                    != Character.toLowerCase(s.charAt(right))) {"],
   [5, "                return false;"],
   [5, "            }"],
+  [5, "            // This pair matched. Move both pointers inward."],
   [5, "            left++;"],
   [5, "            right--;"],
   [3, "        }"],
+  [5, "        // Every pair we checked matched."],
   [5, "        return true;"],
   [1, "    }"],
   [1, "}"],
@@ -55,8 +62,20 @@ function PalindromeWalkthrough({ selected }: { selected?: string }) {
   const index = palindromeSteps.findIndex((_, i) => String(i + 1) === selected);
   const step = index < 0 ? 0 : index;
   const [title, explanation] = palindromeSteps[step];
+  const newLineCount = palindromeLines.filter(([added, line]) => added === step + 1 && line.trim()).length;
+  let nextLine = 0;
 
   return <section className="studioCard" id="valid-palindrome-walkthrough">
+    <style>{`
+      .palindromeReveal { animation: palindrome-line-in 240ms ease-out both; }
+      @keyframes palindrome-line-in {
+        from { opacity: 0; transform: translateX(-5px); filter: blur(2px); }
+        to { opacity: 1; transform: translateX(0); filter: blur(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .palindromeReveal { animation: none; }
+      }
+    `}</style>
     <div className="studioBar"><h2>Build Valid Palindrome in Java</h2></div>
     <div className="lessonDetail">
       <div className="lessonNarration">
@@ -64,8 +83,16 @@ function PalindromeWalkthrough({ selected }: { selected?: string }) {
         <p role="status"><strong>Step {step + 1}. {title}</strong><br />{explanation}</p>
       </div>
       <pre tabIndex={0} aria-label="Java code for this step"><code>
-        {palindromeLines.filter(([added]) => added <= step + 1).map(([added, line], i) =>
-          <span key={i} className={added === step + 1 ? "activeCodeLine" : undefined}>{line || "\u00A0"}</span>)}
+        {palindromeLines.map(([added, line], i) => {
+          if (added > step + 1) return null;
+          const isNew = added === step + 1 && Boolean(line.trim());
+          const delay = isNew ? 760 * nextLine++ / Math.max(1, newLineCount - 1) : 0;
+          return <span key={isNew ? "reveal-" + i : i}
+            className={isNew ? "activeCodeLine palindromeReveal" : undefined}
+            style={isNew ? { animationDelay: delay + "ms" } : undefined}>
+            {line || "\u00A0"}
+          </span>;
+        })}
       </code></pre>
       <nav className="sceneTabs" aria-label="Valid Palindrome code steps">
         {palindromeSteps.map(([name], i) => <Link key={name} scroll={false}
