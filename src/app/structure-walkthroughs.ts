@@ -85,6 +85,37 @@ const structureWalkthroughs = {
       [1,"}"],
     ],
   },
+  "monotonic-stack": {
+    title: "Daily Temperatures",
+    example: "Try [73, 72, 75, 71]. Day 2 at 75 answers both waiting days. Day 1 waited one day and day 0 waited two. The result is [2, 1, 0, 0].",
+    steps: [
+      ["Store answers and waiting indices","The result array starts at zero, which means no warmer day has been found. Store indices on the stack so we can measure how many days passed."],
+      ["Look at each day in order","A temperature today can answer one or more earlier days. Compare it with the most recent day still waiting."],
+      ["Resolve every cooler day on top","While today's temperature is strictly warmer than the top, pop that index and subtract it from today. Use > because an equally warm day does not count."],
+      ["Save today for a future answer","Push today after resolving the older days. The stack's temperatures now go from warmer or equal at the bottom to cooler or equal at the top. Any day left at the end keeps zero."],
+    ],
+    lines: [
+      [1,"import java.util.ArrayDeque;"],
+      [1,"import java.util.Deque;"],
+      [1,""],
+      [1,"class Solution {"],
+      [1,"    public int[] dailyTemperatures(int[] temperatures) {"],
+      [1,"        int[] wait = new int[temperatures.length];"],
+      [1,"        Deque<Integer> waiting = new ArrayDeque<>();"],
+      [2,"        for (int today = 0; today < temperatures.length; today++) {"],
+      [3,"            // One warm day can resolve several days without rescanning the array."],
+      [3,"            while (!waiting.isEmpty()"],
+      [3,"                    && temperatures[today] > temperatures[waiting.peek()]) {"],
+      [3,"                int earlier = waiting.pop();"],
+      [3,"                wait[earlier] = today - earlier;"],
+      [3,"            }"],
+      [4,"            waiting.push(today);"],
+      [2,"        }"],
+      [4,"        return wait;"],
+      [1,"    }"],
+      [1,"}"],
+    ],
+  },
 } satisfies Record<string, Walkthrough>;
 
 export default structureWalkthroughs;
