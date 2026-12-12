@@ -31,8 +31,11 @@ function save(change: (state: State) => void) {
     window.dispatchEvent(new Event("roadmap-update"));
   } catch { /* Storage may be unavailable in private browsing. */ }
 }
+export function useRoadmapProgress() {
+  return read(useSyncExternalStore(subscribe, snapshot, () => ""));
+}
 export function StageProgress({stageId, topic}: {stageId: string; topic?: string}) {
-  const state = read(useSyncExternalStore(subscribe, snapshot, () => ""));
+  const state = useRoadmapProgress();
   const stage = stages.find(s => s.id === stageId)!;
   useEffect(() => {
     if (topic && read(snapshot()).last[stageId] !== topic) save(s => { s.last[stageId] = topic; });

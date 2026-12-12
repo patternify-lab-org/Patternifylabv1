@@ -8,18 +8,22 @@ export const metadata: Metadata = {
 
 const topics = [
   {
+    id: "linear-structures",
     title: "Linear structures",
     description: "Arrays, linked lists, stacks, and queues, explored through the operations they support."
   },
   {
+    id: "trees-and-graphs",
     title: "Trees and graphs",
     description: "See how relationships, traversals, and changing frontiers shape non-linear data."
   },
   {
+    id: "search-and-sorting",
     title: "Search and sorting",
     description: "Follow comparisons and rearrangements one deliberate step at a time."
   },
   {
+    id: "recursion-and-dp",
     title: "Recursion and dynamic programming",
     description: "Make the flow of smaller subproblems and reused results easier to follow."
   }
@@ -39,7 +43,7 @@ export default function LibraryPage() {
       <section className="pageSectionTight">
         <div className="futureGrid">
           {topics.map((topic) => (
-            <article className="futureCard" key={topic.title}>
+            <article className="futureCard" id={topic.id} key={topic.id}>
               <h3>{topic.title}</h3>
               <p>{topic.description}</p>
               <span className="futureCardStatus">Planned learning track</span>
